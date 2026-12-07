@@ -1,0 +1,465 @@
+(function () {
+    "use strict";
+
+    var parentHub = null;
+    try {
+        if (window.parent && window.parent !== window && window.parent.AFO_HUB) parentHub = window.parent.AFO_HUB;
+    } catch (_) {
+        parentHub = null;
+    }
+
+    function createHub() {
+        var ORIGIN = "https://203-7-6-56.sslip.io";
+        var SLUG = "allforone-main";
+        var KEY = "pk_live_fWfSL2SUnV8zUhu8R9j6YiIx";
+        var API = ORIGIN + "/api/v1/" + SLUG;
+        var SDK_URL = ORIGIN + "/sdk/bread-client.js";
+        var POLL_FALLBACK_MS = 30000;
+        var PROBE_OFFLINE_MS = 20000;
+        var PROBE_ONLINE_MS = 120000;
+
+        var hub = {
+            ORIGIN: ORIGIN,
+            SLUG: SLUG,
+            KEY: KEY,
+            API: API,
+            MAX_UPLOAD_BYTES: 50 * 1024 * 1024
+        };
+
+        var status = { state: "checking", message: "" };
+        var statusListeners = [];
+        var authListeners = [];
+        var watches = {};
+        var probeTimer = null;
+        var probing = null;
+        var sdkPromise = null;
+        var client = null;
+        var adminCache = { uid: null, value: null, promise: null };
+
+        var MESSAGES = {
+            online: "",
+            checking: "",
+            offline: "You appear to be offline. Check your internet connection.",
+            blocked: "The backend is blocked on this network, so some features will not work here.",
+            down: "The backend is not connecting right now, so some features may not work.",
+            error: "The backend is having problems right now, so some features may not work."
+        };
+
+        function setStatus(state) {
+            if (status.state === state) return;
+            status = { state: state, message: MESSAGES[state] || "" };
+            statusListeners.slice().forEach(function (fn) {
+                safeCall(fn, status);
+            });
+            scheduleProbe();
+        }
+
+        function safeCall(fn, arg) {
+            try {
+                fn(arg);
+            } catch (e) {
+                console.error("[afo-backend]", e);
+            }
+        }
+
+        function scheduleProbe() {
+            if (probeTimer) clearTimeout(probeTimer);
+            var wait = status.state === "online" ? PROBE_ONLINE_MS : PROBE_OFFLINE_MS;
+            probeTimer = setTimeout(function () {
+                hub.probe();
+            }, wait);
+        }
+
+        function timeoutFetch(url, opts, ms) {
+            var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+            var t = setTimeout(function () {
+                if (ctrl) ctrl.abort();
+            }, ms || 10000);
+            var o = Object.assign({}, opts || {});
+            if (ctrl) o.signal = ctrl.signal;
+            return fetch(url, o).finally(function () {
+                clearTimeout(t);
+            });
+        }
+
+        hub.probe = function () {
+            if (probing) return probing;
+            probing = (async function () {
+                if (typeof navigator !== "undefined" && navigator.onLine === false) {
+                    setStatus("offline");
+                    return status;
+                }
+                try {
+                    var res = await timeoutFetch(API + "/auth/providers", { headers: { "x-api-key": KEY }, cache: "no-store" }, 10000);
+                    if (res.status >= 500) setStatus("error");
+                    else setStatus("online");
+                    return status;
+                } catch (_) {}
+                var reachedSomething = false;
+                try {
+                    await timeoutFetch(SDK_URL + "?probe=" + Date.now(), { mode: "no-cors", cache: "no-store" }, 10000);
+                    reachedSomething = true;
+                } catch (_) {}
+                if (reachedSomething) {
+                    setStatus("blocked");
+                    return status;
+                }
+                var internetOk = false;
+                try {
+                    await timeoutFetch("/robots.txt?probe=" + Date.now(), { cache: "no-store" }, 8000);
+                    internetOk = true;
+                } catch (_) {}
+                setStatus(internetOk ? "down" : "offline");
+                return status;
+            })().finally(function () {
+                probing = null;
+            });
+            return probing;
+        };
+
+        hub.getStatus = function () {
+            return status;
+        };
+
+        hub.onStatus = function (fn) {
+            statusListeners.push(fn);
+            safeCall(fn, status);
+            return function () {
+                statusListeners = statusListeners.filter(function (f) {
+                    return f !== fn;
+                });
+            };
+        };
+
+        hub.request = async function (path, opts) {
+            var o = Object.assign({}, opts || {});
+            o.headers = Object.assign({ "x-api-key": KEY }, o.headers || {});
+            var res;
+            try {
+                res = await timeoutFetch(API + path, o, 15000);
+            } catch (e) {
+                hub.probe();
+                throw { status: 0, error: "Could not reach the backend." };
+            }
+            var text = await res.text().catch(function () {
+                return "";
+            });
+            var body = null;
+            if (text) {
+                try {
+                    body = JSON.parse(text);
+                } catch (_) {
+                    body = null;
+                }
+            }
+            if (!res.ok) {
+                if (res.status >= 500) setStatus("error");
+                throw { status: res.status, error: (body && body.error) || "HTTP " + res.status };
+            }
+            if (status.state !== "online") setStatus("online");
+            return body;
+        };
+
+        hub.list = function (collection, limit) {
+            return hub.request(
+                "/collections/" + encodeURIComponent(collection) + "?limit=" + (limit || 500) + "&orderBy=createdAt&order=desc",
+                { cache: "no-store" }
+            );
+        };
+
+        function sortDocs(docs) {
+            return docs.sort(function (a, b) {
+                return String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+            });
+        }
+
+        function emitWatch(w) {
+            var docs = sortDocs(Object.keys(w.docs).map(function (k) {
+                return w.docs[k];
+            }));
+            w.listeners.slice().forEach(function (fn) {
+                safeCall(fn, docs);
+            });
+        }
+
+        async function refetch(w) {
+            try {
+                var docs = await hub.list(w.collection);
+                w.docs = {};
+                (Array.isArray(docs) ? docs : []).forEach(function (d) {
+                    w.docs[d.id] = d;
+                });
+                w.loaded = true;
+                emitWatch(w);
+            } catch (e) {
+                if (!w.loaded) {
+                    w.listeners.slice().forEach(function (fn) {
+                        safeCall(fn, null);
+                    });
+                }
+            }
+        }
+
+        function stopStream(w) {
+            if (w.es) {
+                try {
+                    w.es.close();
+                } catch (_) {}
+                w.es = null;
+            }
+            if (w.retryTimer) {
+                clearTimeout(w.retryTimer);
+                w.retryTimer = null;
+            }
+            if (w.pollTimer) {
+                clearInterval(w.pollTimer);
+                w.pollTimer = null;
+            }
+        }
+
+        function startStream(w) {
+            stopStream(w);
+            if (typeof EventSource === "undefined") {
+                w.pollTimer = setInterval(function () {
+                    refetch(w);
+                }, POLL_FALLBACK_MS);
+                return;
+            }
+            var url =
+                API + "/realtime?collection=" + encodeURIComponent(w.collection) + "&apiKey=" + encodeURIComponent(KEY);
+            var es;
+            try {
+                es = new EventSource(url);
+            } catch (_) {
+                w.pollTimer = setInterval(function () {
+                    refetch(w);
+                }, POLL_FALLBACK_MS);
+                return;
+            }
+            w.es = es;
+            es.onopen = function () {
+                w.failures = 0;
+                if (w.pollTimer) {
+                    clearInterval(w.pollTimer);
+                    w.pollTimer = null;
+                }
+                setStatus("online");
+                refetch(w);
+            };
+            es.addEventListener("change", function (ev) {
+                var data;
+                try {
+                    data = JSON.parse(ev.data);
+                } catch (_) {
+                    return;
+                }
+                if (!data) return;
+                if (data.collection && data.collection !== w.collection) return;
+                if (data.action === "delete") delete w.docs[data.docId];
+                else if (data.doc) w.docs[data.docId || data.doc.id] = data.doc;
+                else {
+                    refetch(w);
+                    return;
+                }
+                emitWatch(w);
+            });
+            es.onerror = function () {
+                try {
+                    es.close();
+                } catch (_) {}
+                if (w.es !== es) return;
+                w.es = null;
+                w.failures = (w.failures || 0) + 1;
+                hub.probe();
+                if (!w.pollTimer) {
+                    w.pollTimer = setInterval(function () {
+                        refetch(w);
+                    }, POLL_FALLBACK_MS);
+                }
+                var delay = Math.min(60000, 2000 * Math.pow(2, Math.min(w.failures, 5)));
+                w.retryTimer = setTimeout(function () {
+                    if (w.listeners.length) startStream(w);
+                }, delay);
+            };
+        }
+
+        hub.watch = function (collection, fn) {
+            var w = watches[collection];
+            if (!w) {
+                w = watches[collection] = { collection: collection, listeners: [], docs: {}, loaded: false, es: null, failures: 0 };
+            }
+            w.listeners.push(fn);
+            if (w.listeners.length === 1) {
+                refetch(w);
+                startStream(w);
+            } else if (w.loaded) {
+                var docs = sortDocs(Object.keys(w.docs).map(function (k) {
+                    return w.docs[k];
+                }));
+                safeCall(fn, docs);
+            }
+            return function () {
+                w.listeners = w.listeners.filter(function (f) {
+                    return f !== fn;
+                });
+                if (!w.listeners.length) {
+                    stopStream(w);
+                    delete watches[collection];
+                }
+            };
+        };
+
+        hub.refresh = function (collection) {
+            var w = watches[collection];
+            if (w) return refetch(w);
+            return Promise.resolve();
+        };
+
+        hub.client = function () {
+            if (client) return Promise.resolve(client);
+            if (sdkPromise) return sdkPromise;
+            sdkPromise = new Promise(function (resolve) {
+                function make() {
+                    try {
+                        client = new window.BreadClient({ baseUrl: ORIGIN, projectSlug: SLUG, apiKey: KEY });
+                        resolve(client);
+                    } catch (e) {
+                        console.error("[afo-backend] SDK init failed", e);
+                        resolve(null);
+                    }
+                }
+                if (window.BreadClient) return make();
+                var s = document.createElement("script");
+                s.src = SDK_URL;
+                s.async = true;
+                s.onload = make;
+                s.onerror = function () {
+                    hub.probe();
+                    resolve(null);
+                };
+                document.head.appendChild(s);
+            }).then(function (c) {
+                if (!c) sdkPromise = null;
+                return c;
+            });
+            return sdkPromise;
+        };
+
+        hub.currentUser = async function () {
+            var c = await hub.client();
+            if (!c || !c.auth.isSignedIn()) return null;
+            try {
+                var res = await c.auth.me();
+                return (res && res.user) || null;
+            } catch (e) {
+                if (e && e.status === 401) {
+                    try {
+                        await c.auth.logout();
+                    } catch (_) {}
+                }
+                return null;
+            }
+        };
+
+        hub.isAdmin = async function (user) {
+            if (!user) return false;
+            if (adminCache.uid === user.id && adminCache.value !== null) return adminCache.value;
+            if (adminCache.uid === user.id && adminCache.promise) return adminCache.promise;
+            adminCache = { uid: user.id, value: null, promise: null };
+            adminCache.promise = (async function () {
+                var c = await hub.client();
+                if (!c) return false;
+                var col = c.collection("admin");
+                try {
+                    await col.getById("access");
+                    return true;
+                } catch (e) {
+                    if (e && e.status === 404) {
+                        try {
+                            await col.create({ granted: true }, "access");
+                            return true;
+                        } catch (e2) {
+                            return !!(e2 && e2.status === 409);
+                        }
+                    }
+                    return false;
+                }
+            })().then(function (v) {
+                if (adminCache.uid === user.id) {
+                    adminCache.value = v;
+                    adminCache.promise = null;
+                }
+                return v;
+            });
+            return adminCache.promise;
+        };
+
+        hub.onAuth = function (fn) {
+            authListeners.push(fn);
+            return function () {
+                authListeners = authListeners.filter(function (f) {
+                    return f !== fn;
+                });
+            };
+        };
+
+        hub.authChanged = function () {
+            adminCache = { uid: null, value: null, promise: null };
+            authListeners.slice().forEach(function (fn) {
+                safeCall(fn);
+            });
+        };
+
+        hub.errorText = function (e) {
+            if (!e) return "Something went wrong.";
+            if (typeof e === "string") return e;
+            if (e.error) return e.error;
+            if (e.message) return e.message;
+            return "Something went wrong.";
+        };
+
+        window.addEventListener("online", function () {
+            hub.probe();
+        });
+        window.addEventListener("offline", function () {
+            setStatus("offline");
+        });
+
+        hub.probe();
+        return hub;
+    }
+
+    var hub = parentHub || createHub();
+    window.AFO_HUB = hub;
+
+    var localUnsubs = [];
+    window.AFO = {
+        hub: hub,
+        watch: function (collection, fn) {
+            var un = hub.watch(collection, fn);
+            if (parentHub) localUnsubs.push(un);
+            return un;
+        },
+        onStatus: function (fn) {
+            var un = hub.onStatus(fn);
+            if (parentHub) localUnsubs.push(un);
+            return un;
+        },
+        onAuth: function (fn) {
+            var un = hub.onAuth(fn);
+            if (parentHub) localUnsubs.push(un);
+            return un;
+        }
+    };
+
+    if (parentHub) {
+        window.addEventListener("pagehide", function () {
+            localUnsubs.forEach(function (un) {
+                try {
+                    un();
+                } catch (_) {}
+            });
+            localUnsubs = [];
+        });
+    }
+})();

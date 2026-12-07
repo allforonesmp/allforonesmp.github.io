@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>AllForOne SMP</title>
@@ -1280,17 +1288,9 @@
             })();
         </script>
 
+        <script src="/js/afo-backend.js"></script>
         <script>
             "use strict";
-
-            const STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
-
-            
-            async function apiGet(path) {
-                const res = await fetch(`${STATS_API_BASE}${path}`);
-                if (!res.ok) throw new Error(`HTTP ${res.status} on ${path}`);
-                return res.json();
-            }
 
             
             function escapeHtml(str) {
@@ -1316,7 +1316,6 @@
 
             
             const NEWS_QUEUE_KEY = "afo_news_queue";
-            const NEWS_POLL_MS = 15 * 1000;
             let carouselIndex = 0;
             let slides = [];
             let newsItems = [];
@@ -1374,19 +1373,18 @@
                 });
             };
 
-            async function loadNews() {
-                async function refresh() {
-                    try {
-                        const data = await apiGet("/api/news");
-                        newsItems = data.news || [];
-                        renderCarousel();
-                    } catch (e) {
-                        document.getElementById("newsLoadingSpinner").style.display = "none";
-                        document.getElementById("newsEmpty").style.display = "block";
+            function loadNews() {
+                window.AFO.watch("news", (docs) => {
+                    if (!docs) {
+                        if (!newsItems.length) {
+                            document.getElementById("newsLoadingSpinner").style.display = "none";
+                            document.getElementById("newsEmpty").style.display = "block";
+                        }
+                        return;
                     }
-                }
-                await refresh();
-                setInterval(refresh, NEWS_POLL_MS);
+                    newsItems = docs;
+                    renderCarousel();
+                });
             }
 
             function toYouTubeEmbed(url) {
@@ -1523,17 +1521,28 @@
                     dots.appendChild(dot);
                 });
 
-                const startStoryId = pickStartStoryId(newsItems);
-                const startIdx = Math.max(
-                    0,
-                    slides.findIndex((s) => s.newsId === startStoryId)
-                );
+                let startIdx = -1;
+                if (currentSlideKey) {
+                    startIdx = slides.findIndex(
+                        (s) => s.newsId === currentSlideKey.newsId && s.mediaIndex === currentSlideKey.mediaIndex
+                    );
+                    if (startIdx === -1) startIdx = slides.findIndex((s) => s.newsId === currentSlideKey.newsId);
+                }
+                if (startIdx === -1) {
+                    const startStoryId = pickStartStoryId(newsItems);
+                    startIdx = Math.max(
+                        0,
+                        slides.findIndex((s) => s.newsId === startStoryId)
+                    );
+                }
                 goToSlide(startIdx);
             }
 
+            let currentSlideKey = null;
             function goToSlide(idx) {
                 if (slides.length === 0) return;
                 carouselIndex = (idx + slides.length) % slides.length;
+                currentSlideKey = { newsId: slides[carouselIndex].newsId, mediaIndex: slides[carouselIndex].mediaIndex };
                 document.getElementById("carouselTrack").style.transform = `translateX(-${carouselIndex * 100}%)`;
                 document
                     .querySelectorAll(".carousel-dot")
@@ -1656,39 +1665,38 @@
             }
 
             
-            const SERVER_INFO_POLL_MS = 15 * 1000;
+            let latestDowntimes = [];
 
-            async function loadServerInfo() {
-                async function refresh() {
-                    try {
-                        const info = await apiGet("/api/server-info");
-
-                        const ipBox = document.getElementById("serverIpBox");
-                        const ipEl = document.getElementById("serverIpValue");
-                        const ip = (info.serverIp || "").trim();
-                        if (ip) {
-                            ipEl.textContent = ip;
-                            ipBox.style.display = "block";
-                        } else {
-                            ipBox.style.display = "none";
-                        }
-                    } catch (_) {}
-
-                    try {
-                        const dtData = await apiGet("/api/downtimes");
-                        const downtimes = dtData.downtimes || [];
-                        const active = checkServerOnlineStatus(downtimes);
-                        applyServerOnlineState(active);
-                        renderDowntimes(downtimes);
-                    } catch (_) {}
-
-                    try {
-                        const info = await apiGet("/api/info-message");
-                        renderInfoCard(info);
-                    } catch (_) {}
+            function applyServerDoc(info) {
+                const ipBox = document.getElementById("serverIpBox");
+                const ipEl = document.getElementById("serverIpValue");
+                const ip = ((info && info.serverIp) || "").trim();
+                if (ip) {
+                    ipEl.textContent = ip;
+                    ipBox.style.display = "block";
+                } else {
+                    ipBox.style.display = "none";
                 }
-                await refresh();
-                setInterval(refresh, SERVER_INFO_POLL_MS);
+            }
+
+            function applyDowntimes() {
+                applyServerOnlineState(checkServerOnlineStatus(latestDowntimes));
+                renderDowntimes(latestDowntimes);
+                window.toggleCodeReveal();
+            }
+
+            function loadServerInfo() {
+                window.AFO.watch("site", (docs) => {
+                    if (!docs) return;
+                    const byId = {};
+                    docs.forEach((d) => (byId[d.id] = d));
+                    applyServerDoc(byId.server);
+                    renderInfoCard(byId.info);
+                    const dt = byId.downtimes;
+                    latestDowntimes = dt && Array.isArray(dt.items) ? dt.items : [];
+                    applyDowntimes();
+                });
+                setInterval(applyDowntimes, 30 * 1000);
             }
 
             

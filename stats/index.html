@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>AllForOne | Server Stats</title>

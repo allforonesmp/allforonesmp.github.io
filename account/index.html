@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>AllForOne SMP | Account</title>
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.github.io/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Spectral:wght@600;700&display=swap"
+            rel="stylesheet" />
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme";
+                function getStored() {
+                    try {
+                        return localStorage.getItem(STORAGE_KEY);
+                    } catch (_) {
+                        return null;
+                    }
+                }
+                function setStored(v) {
+                    try {
+                        localStorage.setItem(STORAGE_KEY, v);
+                    } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "light");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "light");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+        <style>
+            :root {
+                --primary-blue: #4a90e2;
+                --light-blue: #e8f4f8;
+                --lighter-blue: #f5fbfd;
+                --dark-blue: #2c5f8d;
+                --text-dark: #1a2332;
+                --text-medium: #4a5568;
+                --text-light: #718096;
+                --border-color: #d4e8f0;
+                --white: #ffffff;
+                --error: #e74c3c;
+                --success: #27ae60;
+                --shadow-lg: 0 10px 30px rgba(74, 144, 226, 0.15);
+            }
+            :root[data-theme="dark"] {
+                --primary-blue: #5ba3f5;
+                --light-blue: #1e2a38;
+                --lighter-blue: #141c26;
+                --dark-blue: #7db8f8;
+                --text-dark: #eef2f7;
+                --text-medium: #b7c2cf;
+                --text-light: #8a97a6;
+                --border-color: #2c3b4a;
+                --white: #1a232e;
+                --error: #ff6b5b;
+                --success: #3ecf7e;
+                --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "DM Sans", sans-serif;
+                background: linear-gradient(135deg, var(--lighter-blue) 0%, var(--light-blue) 100%);
+                color: var(--text-dark);
+                min-height: 100vh;
+                line-height: 1.6;
+            }
+            h2 {
+                font-family: "Spectral", serif;
+                font-weight: 700;
+                color: var(--primary-blue);
+                font-size: 1.8rem;
+                margin-bottom: 0.4rem;
+            }
+            .wrap {
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 1.5rem;
+            }
+            .card {
+                background: var(--white);
+                border-radius: 20px;
+                padding: 2.5rem;
+                width: 100%;
+                max-width: 440px;
+                box-shadow: var(--shadow-lg);
+                border: 1px solid var(--border-color);
+                text-align: center;
+            }
+            .sub {
+                color: var(--text-medium);
+                margin-bottom: 1.75rem;
+            }
+            .tabs {
+                display: flex;
+                gap: 0.4rem;
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 0.3rem;
+                margin-bottom: 1.5rem;
+            }
+            .tabs button {
+                flex: 1;
+                border: none;
+                background: none;
+                padding: 0.6rem;
+                border-radius: 9px;
+                font-family: inherit;
+                font-size: 0.95rem;
+                font-weight: 600;
+                color: var(--text-medium);
+                cursor: pointer;
+            }
+            .tabs button.active {
+                background: var(--white);
+                color: var(--primary-blue);
+                box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+            }
+            input {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                font-size: 1rem;
+                font-family: inherit;
+                background: var(--lighter-blue);
+                color: var(--text-dark);
+                margin-bottom: 0.9rem;
+            }
+            input:focus {
+                outline: none;
+                border-color: var(--primary-blue);
+            }
+            .btn {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                border-radius: 10px;
+                border: 2px solid transparent;
+                font-family: inherit;
+                font-size: 1rem;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--primary-blue);
+                color: #fff;
+                margin-top: 0.25rem;
+            }
+            .btn:disabled {
+                opacity: 0.6;
+                cursor: default;
+            }
+            .btn-outline {
+                background: var(--lighter-blue);
+                color: var(--text-medium);
+                border-color: var(--border-color);
+                margin-top: 0.6rem;
+            }
+            .link-btn {
+                background: none;
+                border: none;
+                color: var(--primary-blue);
+                font-family: inherit;
+                font-size: 0.9rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 0.9rem;
+            }
+            .link-btn:hover {
+                text-decoration: underline;
+            }
+            .msg {
+                font-size: 0.92rem;
+                margin-top: 0.9rem;
+                display: none;
+            }
+            .msg.error {
+                color: var(--error);
+                display: block;
+            }
+            .msg.ok {
+                color: var(--success);
+                display: block;
+            }
+            .hint {
+                color: var(--text-light);
+                font-size: 0.85rem;
+                text-align: left;
+                margin: -0.4rem 0 0.9rem;
+            }
+            .row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+                padding: 0.8rem 0;
+                border-bottom: 1px solid var(--border-color);
+                text-align: left;
+            }
+            .row span:first-child {
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+            .row strong {
+                overflow-wrap: anywhere;
+            }
+            .badge {
+                font-size: 0.8rem;
+                font-weight: 700;
+                padding: 0.2rem 0.65rem;
+                border-radius: 999px;
+            }
+            .badge.yes {
+                background: rgba(39, 174, 96, 0.15);
+                color: var(--success);
+            }
+            .badge.no {
+                background: rgba(231, 76, 60, 0.12);
+                color: var(--error);
+            }
+            .note {
+                margin-top: 1.25rem;
+                color: var(--text-light);
+                font-size: 0.88rem;
+            }
+            .panel {
+                display: none;
+            }
+            .panel.visible {
+                display: block;
+            }
+            .spinner {
+                width: 34px;
+                height: 34px;
+                border: 3px solid var(--border-color);
+                border-top-color: var(--primary-blue);
+                border-radius: 50%;
+                margin: 1rem auto;
+                animation: spin 0.8s linear infinite;
+            }
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="/css/refresh.css" />
+    </head>
+    <body class="afo-page">
+        <div class="wrap">
+            <div class="card">
+                <div class="panel visible" id="panelLoading">
+                    <h2>Account</h2>
+                    <div class="spinner"></div>
+                </div>
+
+                <div class="panel" id="panelAuth">
+                    <h2 id="authTitle">Sign In</h2>
+                    <p class="sub">Your AllForOne SMP account</p>
+                    <div class="tabs">
+                        <button id="tabSignIn" class="active" onclick="setMode('signin')">Sign In</button>
+                        <button id="tabSignUp" onclick="setMode('signup')">Create Account</button>
+                    </div>
+                    <input type="email" id="email" placeholder="Email" autocomplete="email" />
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        onkeydown="if(event.key==='Enter')submitAuth()" />
+                    <div id="signupExtra" style="display: none">
+                        <input
+                            type="password"
+                            id="password2"
+                            placeholder="Confirm password"
+                            autocomplete="new-password"
+                            onkeydown="if(event.key==='Enter')submitAuth()" />
+                        <p class="hint">Password must be 8 to 72 characters.</p>
+                    </div>
+                    <button class="btn" id="authBtn" onclick="submitAuth()">Sign In</button>
+                    <button class="link-btn" id="forgotBtn" onclick="forgotPassword()">Forgot password?</button>
+                    <div class="msg" id="authMsg"></div>
+                </div>
+
+                <div class="panel" id="panelMfa">
+                    <h2>Two-Step Code</h2>
+                    <p class="sub">Enter the 6-digit code from your authenticator app.</p>
+                    <input
+                        type="text"
+                        id="mfaCode"
+                        inputmode="numeric"
+                        maxlength="6"
+                        autocomplete="one-time-code"
+                        placeholder="123456"
+                        onkeydown="if(event.key==='Enter')verifyMfa()" />
+                    <button class="btn" onclick="verifyMfa()">Verify</button>
+                    <button class="link-btn" onclick="showPanel('panelAuth')">Back</button>
+                    <div class="msg" id="mfaMsg"></div>
+                </div>
+
+                <div class="panel" id="panelAccount">
+                    <h2>My Account</h2>
+                    <p class="sub">You are signed in.</p>
+                    <div class="row"><span>Email</span><strong id="accEmail"></strong></div>
+                    <div class="row"><span>Email verified</span><span class="badge" id="accVerified"></span></div>
+                    <div class="row"><span>Member since</span><strong id="accSince"></strong></div>
+                    <button class="btn btn-outline" id="resendBtn" onclick="resendVerification()" style="display: none">
+                        Resend verification email
+                    </button>
+                    <button class="btn btn-outline" onclick="signOutOthers()">Sign out on all other devices</button>
+                    <button class="btn" onclick="signOut()" style="margin-top: 0.9rem">Sign out</button>
+                    <div class="msg" id="accMsg"></div>
+                    <p class="note">Profiles and social features are coming soon.</p>
+                </div>
+
+                <div class="panel" id="panelOffline">
+                    <h2>Account</h2>
+                    <p class="sub" id="offlineText">The backend is not connected.</p>
+                    <button class="btn" onclick="init()">Try again</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="/js/afo-backend.js"></script>
+        <script>
+            "use strict";
+
+            const hub = window.AFO_HUB;
+            let bread = null;
+            let mode = "signin";
+            let mfaToken = null;
+            let user = null;
+
+            function showPanel(id) {
+                document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("visible", p.id === id));
+            }
+            window.showPanel = showPanel;
+
+            function setMsg(id, text, kind) {
+                const el = document.getElementById(id);
+                el.textContent = text || "";
+                el.className = "msg" + (text ? " " + (kind || "error") : "");
+            }
+
+            window.setMode = function (m) {
+                mode = m;
+                const up = m === "signup";
+                document.getElementById("tabSignIn").classList.toggle("active", !up);
+                document.getElementById("tabSignUp").classList.toggle("active", up);
+                document.getElementById("signupExtra").style.display = up ? "block" : "none";
+                document.getElementById("forgotBtn").style.display = up ? "none" : "inline-block";
+                document.getElementById("authTitle").textContent = up ? "Create Account" : "Sign In";
+                document.getElementById("authBtn").textContent = up ? "Create Account" : "Sign In";
+                document.getElementById("password").autocomplete = up ? "new-password" : "current-password";
+                setMsg("authMsg", "");
+            };
+
+            function renderAccount() {
+                document.getElementById("accEmail").textContent = user.email || "";
+                const v = document.getElementById("accVerified");
+                v.textContent = user.isVerified ? "Verified" : "Not verified";
+                v.className = "badge " + (user.isVerified ? "yes" : "no");
+                document.getElementById("resendBtn").style.display = user.isVerified ? "none" : "block";
+                const since = user.createdAt ? new Date(user.createdAt) : null;
+                document.getElementById("accSince").textContent = since && !isNaN(since) ? since.toLocaleDateString() : "";
+                setMsg("accMsg", "");
+                showPanel("panelAccount");
+            }
+
+            async function init() {
+                showPanel("panelLoading");
+                bread = await hub.client();
+                if (!bread) {
+                    const st = await hub.probe();
+                    document.getElementById("offlineText").textContent = st.message || "The backend is not connected.";
+                    showPanel("panelOffline");
+                    return;
+                }
+                user = await hub.currentUser();
+                if (user) renderAccount();
+                else showPanel("panelAuth");
+            }
+            window.init = init;
+
+            async function afterSignIn() {
+                hub.authChanged();
+                user = await hub.currentUser();
+                if (user) renderAccount();
+                else showPanel("panelAuth");
+            }
+
+            window.submitAuth = async function () {
+                const email = document.getElementById("email").value.trim();
+                const pw = document.getElementById("password").value;
+                setMsg("authMsg", "");
+                if (!email || !pw) {
+                    setMsg("authMsg", "Enter your email and password.");
+                    return;
+                }
+                if (mode === "signup") {
+                    if (pw.length < 8 || pw.length > 72) {
+                        setMsg("authMsg", "Password must be 8 to 72 characters.");
+                        return;
+                    }
+                    if (pw !== document.getElementById("password2").value) {
+                        setMsg("authMsg", "Passwords do not match.");
+                        return;
+                    }
+                }
+                const btn = document.getElementById("authBtn");
+                btn.disabled = true;
+                try {
+                    if (mode === "signup") {
+                        await bread.auth.signup(email, pw);
+                    } else {
+                        const res = await bread.auth.login(email, pw);
+                        if (res && res.mfaRequired) {
+                            mfaToken = res.mfaToken;
+                            document.getElementById("mfaCode").value = "";
+                            setMsg("mfaMsg", "");
+                            showPanel("panelMfa");
+                            return;
+                        }
+                    }
+                    document.getElementById("password").value = "";
+                    document.getElementById("password2").value = "";
+                    await afterSignIn();
+                    if (mode === "signup") setMsg("accMsg", "Account created. Check your email for a verification link.", "ok");
+                } catch (e) {
+                    setMsg("authMsg", hub.errorText(e));
+                } finally {
+                    btn.disabled = false;
+                }
+            };
+
+            window.verifyMfa = async function () {
+                const code = document.getElementById("mfaCode").value.trim();
+                if (!/^\d{6}$/.test(code)) {
+                    setMsg("mfaMsg", "Enter the 6-digit code.");
+                    return;
+                }
+                try {
+                    await bread.auth.mfa.verify(mfaToken, code);
+                    mfaToken = null;
+                    document.getElementById("password").value = "";
+                    await afterSignIn();
+                } catch (e) {
+                    setMsg("mfaMsg", hub.errorText(e));
+                }
+            };
+
+            window.forgotPassword = async function () {
+                const email = document.getElementById("email").value.trim();
+                if (!email) {
+                    setMsg("authMsg", "Type your email above first, then click Forgot password.");
+                    return;
+                }
+                try {
+                    await bread.auth.forgotPassword(email);
+                    setMsg("authMsg", "If that email has an account, a reset link is on its way.", "ok");
+                } catch (e) {
+                    setMsg("authMsg", hub.errorText(e));
+                }
+            };
+
+            window.resendVerification = async function () {
+                try {
+                    await bread.auth.resendVerification(user.email);
+                    setMsg("accMsg", "Verification email sent.", "ok");
+                } catch (e) {
+                    setMsg("accMsg", hub.errorText(e));
+                }
+            };
+
+            window.signOutOthers = async function () {
+                try {
+                    await bread.auth.revokeOtherSessions();
+                    setMsg("accMsg", "Signed out on all other devices.", "ok");
+                } catch (e) {
+                    setMsg("accMsg", hub.errorText(e));
+                }
+            };
+
+            window.signOut = async function () {
+                try {
+                    await bread.auth.logout();
+                } catch (_) {}
+                user = null;
+                hub.authChanged();
+                setMode("signin");
+                showPanel("panelAuth");
+            };
+
+            window.AFO.onAuth(async () => {
+                if (!bread) return;
+                const u = await hub.currentUser();
+                if ((u && u.id) === (user && user.id)) return;
+                user = u;
+                if (user) renderAccount();
+                else showPanel("panelAuth");
+            });
+
+            init();
+        </script>
+    </body>
+</html>

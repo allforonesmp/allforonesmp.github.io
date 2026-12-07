@@ -1,6 +1,14 @@
 <!doctype html>
 <html lang="en">
     <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>AllForOne SMP | Admin</title>
@@ -188,6 +196,39 @@
             }
 
             #adminApp {
+                display: none;
+            }
+            .link-btn {
+                background: none;
+                border: none;
+                color: var(--primary-blue);
+                font-family: "DM Sans", sans-serif;
+                font-size: 0.9rem;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 0.9rem;
+                padding: 0.25rem;
+            }
+            .link-btn:hover {
+                text-decoration: underline;
+            }
+            .no-access-text {
+                margin-bottom: 1.25rem !important;
+            }
+            .signed-in-as {
+                color: var(--text-light);
+                font-size: 0.9rem;
+                overflow-wrap: anywhere;
+            }
+            .import-log {
+                margin-top: 1rem;
+                font-size: 0.85rem;
+                color: var(--text-medium);
+                white-space: pre-wrap;
+                max-height: 260px;
+                overflow-y: auto;
+            }
+            .import-log:empty {
                 display: none;
             }
 
@@ -797,16 +838,58 @@
         <div class="login-screen" id="loginScreen">
             <div class="login-card">
                 <h2>Admin Panel</h2>
-                <p>AllForOne SMP Server Management</p>
-                <input
-                    type="password"
-                    id="passwordInput"
-                    placeholder="Enter admin password"
-                    onkeydown="if(event.key==='Enter')checkPassword()" />
-                <button class="btn btn-primary" style="width: 100%; margin-top: 0.25rem" onclick="checkPassword()">
-                    Access Admin Panel
-                </button>
-                <div class="login-error" id="loginError">Incorrect password.</div>
+                <p id="loginSubtitle">Sign in with your admin account</p>
+
+                <div id="loginChecking"><div class="spinner"></div></div>
+
+                <div id="loginForm" style="display: none">
+                    <input type="email" id="emailInput" placeholder="Email" autocomplete="username" />
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Password"
+                        autocomplete="current-password"
+                        onkeydown="if(event.key==='Enter')signIn()" />
+                    <button class="btn btn-primary" id="signInBtn" style="width: 100%; margin-top: 0.25rem" onclick="signIn()">
+                        Sign In
+                    </button>
+                    <button class="link-btn" onclick="forgotPassword()">Forgot password?</button>
+                </div>
+
+                <div id="mfaForm" style="display: none">
+                    <input
+                        type="text"
+                        id="mfaInput"
+                        inputmode="numeric"
+                        maxlength="6"
+                        placeholder="6-digit code from your authenticator app"
+                        autocomplete="one-time-code"
+                        onkeydown="if(event.key==='Enter')verifyMfa()" />
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 0.25rem" onclick="verifyMfa()">
+                        Verify
+                    </button>
+                    <button class="link-btn" onclick="showLoginForm()">Back</button>
+                </div>
+
+                <div id="noAccess" style="display: none">
+                    <p class="no-access-text">
+                        You are signed in as <strong id="noAccessEmail"></strong>, which does not have admin access.
+                    </p>
+                    <div id="noAccessVerify" style="display: none">
+                        <p class="hint" style="margin-bottom: 1rem">
+                            This email is not verified yet. Admin access needs a verified email.
+                        </p>
+                        <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.6rem" onclick="resendVerification()">
+                            Resend verification email
+                        </button>
+                        <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.6rem" onclick="recheckAccess()">
+                            I have verified, check again
+                        </button>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%" onclick="logout()">Sign out</button>
+                </div>
+
+                <div class="login-error" id="loginError"></div>
             </div>
         </div>
 
@@ -815,6 +898,7 @@
             <div class="admin-header">
                 <span class="logo">AllForOne SMP<span>Admin Panel</span></span>
                 <div class="header-actions">
+                    <span class="signed-in-as" id="signedInAs"></span>
                     <button class="logout-btn" onclick="logout()">Log out</button>
                 </div>
             </div>
@@ -914,14 +998,14 @@
                                 <button class="page-check-btn" data-page="/rules" onclick="togglePage(this)">
                                     Rules
                                 </button>
-                                <button class="page-check-btn" data-page="/profile" onclick="togglePage(this)">
-                                    Profile
+                                <button class="page-check-btn" data-page="/make-skin" onclick="togglePage(this)">
+                                    Create A Skin
                                 </button>
-                                <button class="page-check-btn" data-page="/post" onclick="togglePage(this)">
-                                    Post
+                                <button class="page-check-btn" data-page="/stats" onclick="togglePage(this)">
+                                    Server Stats
                                 </button>
-                                <button class="page-check-btn" data-page="/messages" onclick="togglePage(this)">
-                                    Messages
+                                <button class="page-check-btn" data-page="/account" onclick="togglePage(this)">
+                                    Account
                                 </button>
                             </div>
                         </div>
@@ -1015,7 +1099,22 @@
                             is case-insensitive.
                         </p>
 
-                        <div class="hidden-add-row">
+                        <div id="hpConnectRow">
+                            <p class="hint" style="margin-bottom: 0.6rem">
+                                Hidden players are still stored on the live stats backend, so this section needs that
+                                backend's admin password.
+                            </p>
+                            <div class="hidden-add-row">
+                                <input
+                                    type="password"
+                                    id="hpPassword"
+                                    placeholder="Live stats backend password"
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault();connectHiddenPlayers();}" />
+                                <button class="btn btn-primary" onclick="connectHiddenPlayers()">Connect</button>
+                            </div>
+                        </div>
+
+                        <div class="hidden-add-row" id="hpAddRow" style="display: none">
                             <input
                                 type="text"
                                 id="hiddenPlayerInput"
@@ -1125,7 +1224,8 @@
                             <p class="hint" style="margin-bottom: 0.6rem">
                                 Images must be exactly 16:9 (for example 1920×1080 or 1280×720). Images that aren't that
                                 exact ratio will be rejected. Each image or video becomes its own slide in the carousel,
-                                sharing this title and description.
+                                sharing this title and description. Files are uploaded to the backend when you publish,
+                                up to 50 MB each.
                             </p>
 
                             <div class="upload-zone" onclick="document.getElementById('newsImageInput').click()">
@@ -1188,40 +1288,45 @@
                         </div>
                     </div>
                 </div>
+
+                <div>
+                    <div class="section-title">Import From Old Backend</div>
+                    <div class="card">
+                        <p class="hint" style="margin-bottom: 1.25rem">
+                            Copies the banner, info message, server IP, downtimes and news posts from the old backend
+                            into the new one. News images and videos hosted on Cloudinary are downloaded and uploaded to
+                            the new backend. Posts that were already imported are skipped, so it is safe to run more than
+                            once. Your browser needs to be able to reach the old backend for this to work.
+                        </p>
+                        <button class="btn btn-primary" id="importBtn" onclick="importFromOldBackend()">Start Import</button>
+                        <div class="import-log" id="importLog"></div>
+                    </div>
+                </div>
             </div>
         </div>
 
         
         <div id="toast" class="toast"></div>
 
+        <script src="/js/afo-backend.js"></script>
         <script>
-            
-            
-            
-            
-            
             "use strict";
 
-            const STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
+            const hub = window.AFO_HUB;
+            const OLD_STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
+            const OLD_BANNER_API_BASE = "https://a1-backend.tail1b131d.ts.net";
 
-            const CLOUDINARY_CLOUD_NAME = "dgrmpcha9";
-            const CLOUDINARY_UPLOAD_PRESET = "AllForOne Posts";
-
-            
             const REQUIRED_RATIO = 16 / 9;
-            const RATIO_TOLERANCE = 0.01; 
-
-            
-            
-            let authToken = null;
-
-            
-            
-            
+            const RATIO_TOLERANCE = 0.01;
             const HIDDEN_PLAYERS_POLL_MS = 5 * 1000;
-            const DOWNTIMES_POLL_MS = 10 * 1000;
-            const NEWS_POLL_MS = 10 * 1000;
-            let pollTimers = [];
+
+            let bread = null;
+            let currentUser = null;
+            let pendingMfaToken = null;
+            let adminStarted = false;
+            let adminUnsubs = [];
+            let siteDocs = {};
+            let siteFormsFilled = false;
 
             function formatDateTime(date) {
                 return date.toLocaleString([], {
@@ -1236,127 +1341,212 @@
                 return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
             }
 
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            
-            async function apiFetch(path, options = {}) {
-                const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
-                if (authToken) headers.Authorization = `Bearer ${authToken}`;
-
-                let res;
-                try {
-                    res = await fetch(`${STATS_API_BASE}${path}`, { ...options, headers });
-                } catch (networkErr) {
-                    
-                    
-                    
-                    throw new Error(`Could not reach server: ${networkErr.message}`);
-                }
-
-                if (res.status === 401) {
-                    showToast("Your session expired. Please log in again.", "error");
-                    window.logout();
-                    throw new Error("Unauthorized");
-                }
-
-                const rawText = await res.text().catch(() => "");
-                let parsed = null;
-                if (rawText) {
-                    try {
-                        parsed = JSON.parse(rawText);
-                    } catch (_) {
-                        
-                        
-                    }
-                }
-
-                if (!res.ok) {
-                    const errMsg = (parsed && parsed.error) || rawText || `HTTP ${res.status}`;
-                    throw new Error(errMsg);
-                }
-
-                
-                
-                
-                return parsed;
+            function errText(e) {
+                return hub.errorText(e);
             }
 
-            
-            
-            
-            window.checkPassword = async function () {
-                const pw = document.getElementById("passwordInput").value.trim();
-                if (!pw) return;
+            function showLoginPanel(which) {
+                ["loginChecking", "loginForm", "mfaForm", "noAccess"].forEach((id) => {
+                    document.getElementById(id).style.display = id === which ? "block" : "none";
+                });
+                document.getElementById("loginSubtitle").style.display = which === "noAccess" ? "none" : "block";
+            }
+
+            function showLoginError(msg) {
+                const el = document.getElementById("loginError");
+                el.textContent = msg || "";
+                el.style.display = msg ? "block" : "none";
+            }
+
+            window.showLoginForm = function () {
+                pendingMfaToken = null;
+                showLoginError("");
+                showLoginPanel("loginForm");
+            };
+
+            async function resolveAccess() {
+                showLoginPanel("loginChecking");
+                showLoginError("");
+                bread = await hub.client();
+                if (!bread) {
+                    showLoginPanel("loginForm");
+                    const st = await hub.probe();
+                    showLoginError(st.message || "The backend is not connected.");
+                    return;
+                }
+                currentUser = await hub.currentUser();
+                if (!currentUser) {
+                    showLoginForm();
+                    return;
+                }
+                const admin = await hub.isAdmin(currentUser);
+                if (!admin) {
+                    document.getElementById("noAccessEmail").textContent = currentUser.email || "";
+                    document.getElementById("noAccessVerify").style.display = currentUser.isVerified ? "none" : "block";
+                    showLoginPanel("noAccess");
+                    return;
+                }
+                document.getElementById("signedInAs").textContent = currentUser.email || "";
+                document.getElementById("loginScreen").style.display = "none";
+                document.getElementById("adminApp").style.display = "block";
+                initAdmin();
+            }
+
+            window.signIn = async function () {
+                const email = document.getElementById("emailInput").value.trim();
+                const pw = document.getElementById("passwordInput").value;
+                if (!email || !pw) {
+                    showLoginError("Enter your email and password.");
+                    return;
+                }
+                const btn = document.getElementById("signInBtn");
+                btn.disabled = true;
+                btn.textContent = "Signing in…";
+                showLoginError("");
                 try {
-                    const res = await fetch(`${STATS_API_BASE}/api/admin/login`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ password: pw })
-                    });
-                    if (!res.ok) {
-                        document.getElementById("loginError").style.display = "block";
+                    bread = bread || (await hub.client());
+                    if (!bread) throw { error: (await hub.probe()).message || "The backend is not connected." };
+                    const res = await bread.auth.login(email, pw);
+                    document.getElementById("passwordInput").value = "";
+                    if (res && res.mfaRequired) {
+                        pendingMfaToken = res.mfaToken;
+                        showLoginPanel("mfaForm");
+                        document.getElementById("mfaInput").value = "";
+                        document.getElementById("mfaInput").focus();
                         return;
                     }
-                    const data = await res.json();
-                    authToken = data.token;
-                    document.getElementById("loginError").style.display = "none";
-                    document.getElementById("loginScreen").style.display = "none";
-                    document.getElementById("adminApp").style.display = "block";
-                    initAdmin();
+                    hub.authChanged();
+                    await resolveAccess();
                 } catch (e) {
-                    showToast("Could not reach the admin backend: " + e.message, "error");
+                    showLoginError(errText(e));
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Sign In";
                 }
             };
 
-            window.logout = function () {
-                authToken = null;
-                pollTimers.forEach(clearInterval);
-                pollTimers = [];
+            window.verifyMfa = async function () {
+                const code = document.getElementById("mfaInput").value.trim();
+                if (!/^\d{6}$/.test(code)) {
+                    showLoginError("Enter the 6-digit code.");
+                    return;
+                }
+                try {
+                    await bread.auth.mfa.verify(pendingMfaToken, code);
+                    pendingMfaToken = null;
+                    hub.authChanged();
+                    await resolveAccess();
+                } catch (e) {
+                    showLoginError(errText(e));
+                }
+            };
+
+            window.forgotPassword = async function () {
+                const email = document.getElementById("emailInput").value.trim();
+                if (!email) {
+                    showLoginError("Type your email above first, then click Forgot password.");
+                    return;
+                }
+                try {
+                    bread = bread || (await hub.client());
+                    if (!bread) throw { error: "The backend is not connected." };
+                    await bread.auth.forgotPassword(email);
+                    showToast("If that email has an account, a reset link is on its way.", "success");
+                } catch (e) {
+                    showLoginError(errText(e));
+                }
+            };
+
+            window.resendVerification = async function () {
+                if (!currentUser) return;
+                try {
+                    await bread.auth.resendVerification(currentUser.email);
+                    showToast("Verification email sent.", "success");
+                } catch (e) {
+                    showToast(errText(e), "error");
+                }
+            };
+
+            window.recheckAccess = function () {
+                hub.authChanged();
+                resolveAccess();
+            };
+
+            window.logout = async function () {
+                adminUnsubs.forEach((un) => {
+                    try {
+                        un();
+                    } catch (_) {}
+                });
+                adminUnsubs = [];
+                adminStarted = false;
+                siteFormsFilled = false;
+                disconnectHiddenPlayers();
+                try {
+                    if (bread) await bread.auth.logout();
+                } catch (_) {}
+                currentUser = null;
+                hub.authChanged();
                 document.getElementById("loginScreen").style.display = "flex";
                 document.getElementById("adminApp").style.display = "none";
                 document.getElementById("passwordInput").value = "";
+                showLoginForm();
             };
 
             function initAdmin() {
-                loadCurrentServerInfo();
-                loadDowntimes();
-                loadNews();
-                loadHiddenPlayers();
+                if (adminStarted) return;
+                adminStarted = true;
+                adminUnsubs.push(
+                    window.AFO.watch("site", (docs) => {
+                        if (!docs) return;
+                        siteDocs = {};
+                        docs.forEach((d) => (siteDocs[d.id] = d));
+                        if (!siteFormsFilled) {
+                            siteFormsFilled = true;
+                            fillBannerForm(siteDocs.banner);
+                            fillInfoForm(siteDocs.info);
+                            document.getElementById("serverIp").value = (siteDocs.server && siteDocs.server.serverIp) || "";
+                        }
+                        currentDowntimes = (siteDocs.downtimes && Array.isArray(siteDocs.downtimes.items) && siteDocs.downtimes.items) || [];
+                        renderDowntimeList();
+                    })
+                );
+                adminUnsubs.push(
+                    window.AFO.watch("news", (docs) => {
+                        if (!docs) return;
+                        currentNewsList = docs;
+                        renderNewsList();
+                    })
+                );
             }
 
-            
-            async function uploadToCloudinary(file, resourceType) {
-                const fd = new FormData();
-                fd.append("file", file);
-                fd.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
-                const type = resourceType || "auto";
-                const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`, {
-                    method: "POST",
-                    body: fd
-                });
-                const data = await res.json();
-                if (!data.secure_url) throw new Error("Cloudinary upload failed");
-                return data.secure_url;
+            async function saveSiteDoc(id, data) {
+                const col = bread.collection("site");
+                try {
+                    return await col.put(id, data);
+                } catch (e) {
+                    if (e && e.status === 404) return await col.create(data, id);
+                    throw e;
+                }
             }
 
-            
+            async function uploadFile(file) {
+                if (file.size > hub.MAX_UPLOAD_BYTES) {
+                    throw { error: `${file.name} is larger than 50 MB.` };
+                }
+                const res = await bread.files.upload(file);
+                const url = res.fullUrl || bread.files.url(res.filename);
+                return { url, filename: res.filename };
+            }
+
+            async function deleteFiles(filenames) {
+                for (const f of filenames) {
+                    try {
+                        await bread.files.delete(f);
+                    } catch (_) {}
+                }
+            }
+
             window.togglePage = function (btn) {
                 btn.classList.toggle("selected");
             };
@@ -1385,8 +1575,6 @@
                 }
             };
 
-            
-            
             window.saveBanner = async function () {
                 const btn = document.querySelector('[onclick="saveBanner()"]');
                 btn.textContent = "Saving…";
@@ -1404,82 +1592,62 @@
                         btnLink: document.getElementById("bannerBtnLink").value.trim(),
                         pages
                     };
-                    await apiFetch("/api/banner", { method: "PUT", body: JSON.stringify(bannerData) });
+                    await saveSiteDoc("banner", bannerData);
                     showToast("Banner saved.", "success");
                     flashStatus("bannerSaveStatus");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 } finally {
                     btn.textContent = "Save Banner";
                     btn.disabled = false;
                 }
             };
 
-            async function loadBannerConfig() {
-                try {
-                    const cfg = await apiFetch("/api/banner");
-                    if (!cfg) return;
-                    document.getElementById("bannerEnabled").checked = !!cfg.enabled;
-                    document.getElementById("bannerText").value = cfg.text || "";
-                    if (cfg.bgColor) document.getElementById("bannerBgColor").value = cfg.bgColor;
-                    if (cfg.textColor) document.getElementById("bannerTextColor").value = cfg.textColor;
-                    if (cfg.btnBgColor) document.getElementById("bannerBtnBgColor").value = cfg.btnBgColor;
-                    if (cfg.btnTextColor) document.getElementById("bannerBtnTextColor").value = cfg.btnTextColor;
-                    document.getElementById("bannerBtnLabel").value = cfg.btnLabel || "";
-                    document.getElementById("bannerBtnLink").value = cfg.btnLink || "";
-                    if (cfg.pages && cfg.pages.length) {
-                        document.querySelectorAll(".page-check-btn").forEach((btn) => {
-                            if (cfg.pages.includes(btn.dataset.page)) btn.classList.add("selected");
-                        });
-                    }
+            function fillBannerForm(cfg) {
+                if (!cfg) {
                     window.updateBannerPreview();
-                } catch (e) {
-                    showToast("Could not load banner config: " + e.message, "error");
+                    return;
                 }
+                document.getElementById("bannerEnabled").checked = !!cfg.enabled;
+                document.getElementById("bannerText").value = cfg.text || "";
+                if (cfg.bgColor) document.getElementById("bannerBgColor").value = cfg.bgColor;
+                if (cfg.textColor) document.getElementById("bannerTextColor").value = cfg.textColor;
+                if (cfg.btnBgColor) document.getElementById("bannerBtnBgColor").value = cfg.btnBgColor;
+                if (cfg.btnTextColor) document.getElementById("bannerBtnTextColor").value = cfg.btnTextColor;
+                document.getElementById("bannerBtnLabel").value = cfg.btnLabel || "";
+                document.getElementById("bannerBtnLink").value = cfg.btnLink || "";
+                const pages = Array.isArray(cfg.pages) ? cfg.pages : [];
+                document.querySelectorAll(".page-check-btn").forEach((btn) => {
+                    btn.classList.toggle("selected", pages.includes(btn.dataset.page));
+                });
+                window.updateBannerPreview();
             }
 
-            
             window.saveInfoMessage = async function () {
                 const btn = document.querySelector('[onclick="saveInfoMessage()"]');
                 btn.textContent = "Saving…";
                 btn.disabled = true;
                 try {
-                    const infoData = {
+                    await saveSiteDoc("info", {
                         enabled: document.getElementById("infoEnabled").checked,
                         title: document.getElementById("infoTitle").value.trim(),
                         text: document.getElementById("infoText").value.trim()
-                    };
-                    await apiFetch("/api/info-message", { method: "PUT", body: JSON.stringify(infoData) });
+                    });
                     showToast("Info message saved.", "success");
                     flashStatus("infoSaveStatus");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 } finally {
                     btn.textContent = "Save Info Message";
                     btn.disabled = false;
                 }
             };
 
-            async function loadInfoMessage() {
-                try {
-                    const info = await apiFetch("/api/info-message");
-                    if (!info) return;
-                    document.getElementById("infoEnabled").checked = !!info.enabled;
-                    document.getElementById("infoTitle").value = info.title || "";
-                    document.getElementById("infoText").value = info.text || "";
-                } catch (e) {
-                    showToast("Could not load info message: " + e.message, "error");
-                }
-            }
-
-            
-            async function loadCurrentServerInfo() {
-                try {
-                    const d = await apiFetch("/api/server-info");
-                    document.getElementById("serverIp").value = (d && d.serverIp) || "";
-                } catch (_) {}
-                loadBannerConfig();
-                loadInfoMessage();
+            function fillInfoForm(info) {
+                if (!info) return;
+                document.getElementById("infoEnabled").checked = !!info.enabled;
+                document.getElementById("infoTitle").value = info.title || "";
+                document.getElementById("infoText").value = info.text || "";
             }
 
             window.saveServerInfo = async function () {
@@ -1487,36 +1655,88 @@
                 btn.textContent = "Saving…";
                 btn.disabled = true;
                 try {
-                    await apiFetch("/api/server-info", {
-                        method: "PUT",
-                        body: JSON.stringify({
-                            serverIp: document.getElementById("serverIp").value.trim()
-                        })
-                    });
+                    await saveSiteDoc("server", { serverIp: document.getElementById("serverIp").value.trim() });
                     showToast("Server info saved.", "success");
                     flashStatus("serverInfoStatus");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 } finally {
                     btn.textContent = "Save Server Info";
                     btn.disabled = false;
                 }
             };
 
-            
+            let hpToken = null;
+            let hpTimer = null;
             let currentHiddenPlayers = [];
+
+            async function hpFetch(path, options = {}) {
+                const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
+                if (hpToken) headers.Authorization = `Bearer ${hpToken}`;
+                let res;
+                try {
+                    res = await fetch(`${OLD_STATS_API_BASE}${path}`, { ...options, headers });
+                } catch (networkErr) {
+                    throw new Error(`Could not reach the live stats backend: ${networkErr.message}`);
+                }
+                if (res.status === 401) {
+                    disconnectHiddenPlayers();
+                    throw new Error("Live stats backend session expired. Connect again.");
+                }
+                const rawText = await res.text().catch(() => "");
+                let parsed = null;
+                if (rawText) {
+                    try {
+                        parsed = JSON.parse(rawText);
+                    } catch (_) {}
+                }
+                if (!res.ok) throw new Error((parsed && parsed.error) || rawText || `HTTP ${res.status}`);
+                return parsed;
+            }
+
+            window.connectHiddenPlayers = async function () {
+                const pw = document.getElementById("hpPassword").value.trim();
+                if (!pw) return;
+                try {
+                    const res = await fetch(`${OLD_STATS_API_BASE}/api/admin/login`, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ password: pw })
+                    });
+                    if (!res.ok) {
+                        showToast("Incorrect live stats backend password.", "error");
+                        return;
+                    }
+                    const data = await res.json();
+                    hpToken = data.token;
+                    document.getElementById("hpPassword").value = "";
+                    document.getElementById("hpConnectRow").style.display = "none";
+                    document.getElementById("hpAddRow").style.display = "";
+                    loadHiddenPlayers();
+                } catch (e) {
+                    showToast("Could not reach the live stats backend: " + e.message, "error");
+                }
+            };
+
+            function disconnectHiddenPlayers() {
+                hpToken = null;
+                if (hpTimer) clearInterval(hpTimer);
+                hpTimer = null;
+                document.getElementById("hpConnectRow").style.display = "";
+                document.getElementById("hpAddRow").style.display = "none";
+            }
+
             function loadHiddenPlayers() {
                 async function refresh() {
                     try {
-                        const data = await apiFetch("/api/hidden-players");
+                        const data = await hpFetch("/api/hidden-players");
                         currentHiddenPlayers = (data && data.hiddenPlayers) || [];
                         renderHiddenPlayerList();
-                    } catch (_) {
-                        
-                    }
+                    } catch (_) {}
                 }
                 refresh();
-                pollTimers.push(setInterval(refresh, HIDDEN_PLAYERS_POLL_MS));
+                if (hpTimer) clearInterval(hpTimer);
+                hpTimer = setInterval(refresh, HIDDEN_PLAYERS_POLL_MS);
             }
             function renderHiddenPlayerList() {
                 const list = document.getElementById("hiddenPlayerList");
@@ -1541,13 +1761,12 @@
                     showToast("Enter a username first.", "error");
                     return;
                 }
-                const exists = currentHiddenPlayers.some((n) => n.toLowerCase() === name.toLowerCase());
-                if (exists) {
+                if (currentHiddenPlayers.some((n) => n.toLowerCase() === name.toLowerCase())) {
                     showToast("That player is already hidden.", "error");
                     return;
                 }
                 try {
-                    await apiFetch("/api/hidden-players", { method: "POST", body: JSON.stringify({ name }) });
+                    await hpFetch("/api/hidden-players", { method: "POST", body: JSON.stringify({ name }) });
                     currentHiddenPlayers.push(name);
                     renderHiddenPlayerList();
                     input.value = "";
@@ -1558,7 +1777,7 @@
             };
             async function removeHiddenPlayer(name) {
                 try {
-                    await apiFetch(`/api/hidden-players/${encodeURIComponent(name)}`, { method: "DELETE" });
+                    await hpFetch(`/api/hidden-players/${encodeURIComponent(name)}`, { method: "DELETE" });
                     currentHiddenPlayers = currentHiddenPlayers.filter((n) => n.toLowerCase() !== name.toLowerCase());
                     renderHiddenPlayerList();
                     showToast(`${name} is no longer hidden.`, "success");
@@ -1567,19 +1786,7 @@
                 }
             }
 
-            
             let currentDowntimes = [];
-            function loadDowntimes() {
-                async function refresh() {
-                    try {
-                        const data = await apiFetch("/api/downtimes");
-                        currentDowntimes = (data && data.downtimes) || [];
-                        renderDowntimeList();
-                    } catch (_) {}
-                }
-                refresh();
-                pollTimers.push(setInterval(refresh, DOWNTIMES_POLL_MS));
-            }
             function renderDowntimeList() {
                 const list = document.getElementById("downtimeList");
                 list.innerHTML = "";
@@ -1606,6 +1813,16 @@
                     list.appendChild(el);
                 });
             }
+
+            async function saveDowntimes(items) {
+                const sorted = items
+                    .slice()
+                    .sort((a, b) => String(a.startTimestamp).localeCompare(String(b.startTimestamp)));
+                await saveSiteDoc("downtimes", { items: sorted });
+                currentDowntimes = sorted;
+                renderDowntimeList();
+            }
+
             window.addDowntime = async function () {
                 const label = document.getElementById("dtLabel").value.trim();
                 const startVal = document.getElementById("dtStart").value;
@@ -1615,7 +1832,11 @@
                     return;
                 }
                 const startDate = new Date(startVal);
-                const entry = { label, startTimestamp: startDate.toISOString() };
+                const entry = {
+                    id: "dt_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                    label,
+                    startTimestamp: startDate.toISOString()
+                };
                 if (endVal) {
                     const endDate = new Date(endVal);
                     if (endDate <= startDate) {
@@ -1625,34 +1846,27 @@
                     entry.endTimestamp = endDate.toISOString();
                 }
                 try {
-                    await apiFetch("/api/downtimes", { method: "POST", body: JSON.stringify(entry) });
+                    await saveDowntimes(currentDowntimes.concat([entry]));
                     document.getElementById("dtLabel").value = "";
                     document.getElementById("dtStart").value = "";
                     document.getElementById("dtEnd").value = "";
                     showToast("Downtime added.", "success");
-                    const data = await apiFetch("/api/downtimes");
-                    currentDowntimes = (data && data.downtimes) || [];
-                    renderDowntimeList();
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 }
             };
             async function removeDowntime(id) {
                 try {
-                    await apiFetch(`/api/downtimes/${id}`, { method: "DELETE" });
-                    currentDowntimes = currentDowntimes.filter((d) => d.id !== id);
-                    renderDowntimeList();
+                    await saveDowntimes(currentDowntimes.filter((d) => d.id !== id));
                     showToast("Downtime removed.", "success");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 }
             }
 
-            
-            
-            
             let pendingMedia = [];
-            let editingNewsId = null; 
+            let editingNewsId = null;
+            let editingOriginalFiles = [];
             let currentNewsList = [];
 
             function getImageDimensions(file) {
@@ -1674,6 +1888,10 @@
                 const file = e.target.files[0];
                 e.target.value = "";
                 if (!file) return;
+                if (file.size > hub.MAX_UPLOAD_BYTES) {
+                    showToast("That image is larger than 50 MB.", "error");
+                    return;
+                }
                 try {
                     const { width, height, objectUrl } = await getImageDimensions(file);
                     const ratio = width / height;
@@ -1696,6 +1914,10 @@
                 const file = e.target.files[0];
                 e.target.value = "";
                 if (!file) return;
+                if (file.size > hub.MAX_UPLOAD_BYTES) {
+                    showToast("That video is larger than 50 MB. Upload it to YouTube and add the link instead.", "error");
+                    return;
+                }
                 const previewUrl = URL.createObjectURL(file);
                 pendingMedia.push({ type: "video-file", file, previewUrl });
                 renderMediaItemList();
@@ -1730,40 +1952,20 @@
 
                     let thumbHtml = "";
                     if (item.type === "image") {
-                        thumbHtml = `<img class="thumb" src="${item.previewUrl}" alt="">`;
+                        thumbHtml = `<img class="thumb" src="${escapeHtml(item.previewUrl)}" alt="">`;
                     } else if (item.type === "video-file") {
                         thumbHtml = `<div class="thumb-icon">VIDEO</div>`;
                     } else {
                         thumbHtml = `<div class="thumb-icon">LINK</div>`;
                     }
 
-                    const labelText =
-                        item.type === "image"
-                            ? item.file
-                                ? item.file.name
-                                : "Image"
-                            : item.type === "video-file"
-                              ? item.file.name
-                              : item.url;
+                    const labelText = item.file ? item.file.name : item.type === "image" ? "Image" : item.type === "video-file" ? "Video" : item.url;
 
                     el.innerHTML = `${thumbHtml}<span class="label">${escapeHtml(labelText)}</span>
                         <button class="btn btn-danger btn-small">Remove</button>`;
                     el.querySelector("button").addEventListener("click", () => removeMediaItem(i));
                     list.appendChild(el);
                 });
-            }
-
-            
-            function loadNews() {
-                async function refresh() {
-                    try {
-                        const data = await apiFetch("/api/news");
-                        currentNewsList = (data && data.news) || [];
-                        renderNewsList();
-                    } catch (_) {}
-                }
-                refresh();
-                pollTimers.push(setInterval(refresh, NEWS_POLL_MS));
             }
 
             function renderNewsList() {
@@ -1780,7 +1982,7 @@
                     const el = document.createElement("div");
                     el.className = "news-entry";
                     const mediaCount = Array.isArray(n.media) ? n.media.length : 0;
-                    el.innerHTML = `${thumbSrc ? `<img src="${thumbSrc}" alt="">` : `<div class="thumb-icon" style="width:80px;height:45px">NO IMG</div>`}
+                    el.innerHTML = `${thumbSrc ? `<img src="${escapeHtml(thumbSrc)}" alt="">` : `<div class="thumb-icon" style="width:80px;height:45px">NO IMG</div>`}
                         <div class="info"><strong>${escapeHtml(n.title || "Untitled")}</strong><small>${mediaCount} media item${mediaCount === 1 ? "" : "s"}</small></div>
                         <div class="actions">
                             <button class="btn btn-outline btn-small" data-action="edit">Edit</button>
@@ -1792,30 +1994,31 @@
                 });
             }
 
-            window.editNews = async function (id) {
-                try {
-                    const n = await apiFetch(`/api/news/${id}`);
-                    editingNewsId = id;
-                    document.getElementById("newsTitle").value = n.title || "";
-                    document.getElementById("newsDescription").value = n.description || "";
-
-                    pendingMedia = [];
-                    const mediaList = Array.isArray(n.media) ? n.media : [];
-                    mediaList.forEach((m) => {
-                        if (m.type === "image") pendingMedia.push({ type: "image", url: m.url, previewUrl: m.url });
-                        else if (m.type === "video-file")
-                            pendingMedia.push({ type: "video-file", url: m.url, previewUrl: m.url });
-                        else if (m.type === "video-link") pendingMedia.push({ type: "video-link", url: m.url });
-                    });
-                    renderMediaItemList();
-
-                    document.getElementById("newsFormHeading").textContent = "Edit News Item";
-                    document.getElementById("newsSubmitBtn").textContent = "Save Changes";
-                    document.getElementById("newsCancelEditBtn").style.display = "inline-block";
-                    document.getElementById("newsTitle").scrollIntoView({ behavior: "smooth", block: "center" });
-                } catch (e) {
-                    showToast("Error loading news item: " + e.message, "error");
+            window.editNews = function (id) {
+                const n = currentNewsList.find((x) => x.id === id);
+                if (!n) {
+                    showToast("That news item no longer exists.", "error");
+                    return;
                 }
+                editingNewsId = id;
+                document.getElementById("newsTitle").value = n.title || "";
+                document.getElementById("newsDescription").value = n.description || "";
+
+                pendingMedia = [];
+                const mediaList = Array.isArray(n.media) ? n.media : [];
+                editingOriginalFiles = mediaList.map((m) => m.filename).filter(Boolean);
+                mediaList.forEach((m) => {
+                    if (m.type === "image") pendingMedia.push({ type: "image", url: m.url, filename: m.filename, previewUrl: m.url });
+                    else if (m.type === "video-file")
+                        pendingMedia.push({ type: "video-file", url: m.url, filename: m.filename, previewUrl: m.url });
+                    else if (m.type === "video-link") pendingMedia.push({ type: "video-link", url: m.url });
+                });
+                renderMediaItemList();
+
+                document.getElementById("newsFormHeading").textContent = "Edit News Item";
+                document.getElementById("newsSubmitBtn").textContent = "Save Changes";
+                document.getElementById("newsCancelEditBtn").style.display = "inline-block";
+                document.getElementById("newsTitle").scrollIntoView({ behavior: "smooth", block: "center" });
             };
 
             window.cancelEditNews = function () {
@@ -1824,6 +2027,7 @@
 
             function resetNewsForm() {
                 editingNewsId = null;
+                editingOriginalFiles = [];
                 document.getElementById("newsTitle").value = "";
                 document.getElementById("newsDescription").value = "";
                 pendingMedia.forEach((item) => {
@@ -1836,11 +2040,6 @@
                 document.getElementById("newsCancelEditBtn").style.display = "none";
             }
 
-            
-            
-            
-            
-            
             window.submitNews = async function () {
                 const title = document.getElementById("newsTitle").value.trim();
                 const description = document.getElementById("newsDescription").value.trim();
@@ -1849,63 +2048,186 @@
                     return;
                 }
                 const btn = document.getElementById("newsSubmitBtn");
-                const wasEditing = !!editingNewsId;
-                btn.textContent = "Publishing…";
                 btn.disabled = true;
+                const uploadedNow = [];
                 try {
-                    
                     const resolvedMedia = [];
+                    let n = 0;
                     for (const item of pendingMedia) {
-                        if (item.type === "image") {
-                            const url = item.file ? await uploadToCloudinary(item.file, "image") : item.url;
-                            resolvedMedia.push({ type: "image", url });
-                        } else if (item.type === "video-file") {
-                            const url = item.file ? await uploadToCloudinary(item.file, "video") : item.url;
-                            resolvedMedia.push({ type: "video-file", url });
+                        n++;
+                        if ((item.type === "image" || item.type === "video-file") && item.file) {
+                            btn.textContent = `Uploading ${n} of ${pendingMedia.length}…`;
+                            const up = await uploadFile(item.file);
+                            uploadedNow.push(up.filename);
+                            resolvedMedia.push({ type: item.type, url: up.url, filename: up.filename });
+                        } else if (item.type === "image" || item.type === "video-file") {
+                            const m = { type: item.type, url: item.url };
+                            if (item.filename) m.filename = item.filename;
+                            resolvedMedia.push(m);
                         } else if (item.type === "video-link") {
                             resolvedMedia.push({ type: "video-link", url: item.url });
                         }
                     }
-
+                    btn.textContent = "Publishing…";
+                    const news = bread.collection("news");
                     if (editingNewsId) {
-                        await apiFetch(`/api/news/${editingNewsId}`, {
-                            method: "PUT",
-                            body: JSON.stringify({ title, description, media: resolvedMedia })
-                        });
+                        await news.update(editingNewsId, { title, description, media: resolvedMedia });
+                        const keep = new Set(resolvedMedia.map((m) => m.filename).filter(Boolean));
+                        await deleteFiles(editingOriginalFiles.filter((f) => !keep.has(f)));
                         showToast("News item updated.", "success");
                     } else {
-                        await apiFetch("/api/news", {
-                            method: "POST",
-                            body: JSON.stringify({ title, description, media: resolvedMedia })
-                        });
+                        await news.create({ title, description, media: resolvedMedia });
                         showToast("News published.", "success");
                     }
                     resetNewsForm();
-                    const data = await apiFetch("/api/news");
-                    currentNewsList = (data && data.news) || [];
-                    renderNewsList();
+                    hub.refresh("news");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    await deleteFiles(uploadedNow);
+                    showToast("Error: " + errText(e), "error");
                 } finally {
-                    btn.textContent = wasEditing ? "Save Changes" : "Publish News";
+                    btn.textContent = editingNewsId ? "Save Changes" : "Publish News";
                     btn.disabled = false;
                 }
             };
 
             window.deleteNews = async function (id) {
                 if (!confirm("Delete this news item?")) return;
+                const n = currentNewsList.find((x) => x.id === id);
                 try {
-                    await apiFetch(`/api/news/${id}`, { method: "DELETE" });
+                    await bread.collection("news").delete(id);
+                    if (n && Array.isArray(n.media)) await deleteFiles(n.media.map((m) => m.filename).filter(Boolean));
                     if (editingNewsId === id) resetNewsForm();
-                    currentNewsList = currentNewsList.filter((n) => n.id !== id);
+                    currentNewsList = currentNewsList.filter((x) => x.id !== id);
                     renderNewsList();
                     showToast("News deleted.", "success");
                 } catch (e) {
-                    showToast("Error: " + e.message, "error");
+                    showToast("Error: " + errText(e), "error");
                 }
             };
 
-            
+            function importLog(line) {
+                const el = document.getElementById("importLog");
+                el.textContent += line + "\n";
+                el.scrollTop = el.scrollHeight;
+            }
+
+            async function oldGet(path) {
+                const bases = path === "/api/banner" ? [OLD_BANNER_API_BASE, OLD_STATS_API_BASE] : [OLD_STATS_API_BASE, OLD_BANNER_API_BASE];
+                let lastErr = null;
+                for (const base of bases) {
+                    try {
+                        const res = await fetch(base + path, { cache: "no-store" });
+                        if (res.ok) return await res.json();
+                        lastErr = new Error(`HTTP ${res.status}`);
+                    } catch (e) {
+                        lastErr = e;
+                    }
+                }
+                throw lastErr || new Error("Unknown error");
+            }
+
+            function isCloudinary(url) {
+                return typeof url === "string" && /(^|\.)cloudinary\.com\//i.test(url.replace(/^https?:\/\//, ""));
+            }
+
+            async function rehostCloudinary(url) {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error(`download failed (HTTP ${res.status})`);
+                const blob = await res.blob();
+                const name = decodeURIComponent(url.split("?")[0].split("/").pop() || "media");
+                const file = new File([blob], name, { type: blob.type || "application/octet-stream" });
+                return uploadFile(file);
+            }
+
+            window.importFromOldBackend = async function () {
+                if (!confirm("Import data from the old backend? Existing banner, info message, server IP and downtimes on the new backend will be replaced.")) return;
+                const btn = document.getElementById("importBtn");
+                btn.disabled = true;
+                btn.textContent = "Importing…";
+                document.getElementById("importLog").textContent = "";
+                try {
+                    const steps = [
+                        ["/api/banner", "banner", (d) => d],
+                        ["/api/info-message", "info", (d) => ({ enabled: !!d.enabled, title: d.title || "", text: d.text || "" })],
+                        ["/api/server-info", "server", (d) => ({ serverIp: (d.serverIp || "").trim() })]
+                    ];
+                    for (const [path, id, map] of steps) {
+                        try {
+                            const d = await oldGet(path);
+                            if (d && typeof d === "object") {
+                                const clean = Object.assign({}, map(d));
+                                ["id", "docId", "ownerId", "createdAt", "updatedAt", "created", "updated"].forEach((k) => delete clean[k]);
+                                await saveSiteDoc(id, clean);
+                                importLog(`Imported ${id}.`);
+                            }
+                        } catch (e) {
+                            importLog(`Could not import ${id}: ${errText(e)}`);
+                        }
+                    }
+
+                    try {
+                        const d = await oldGet("/api/downtimes");
+                        const items = (d.downtimes || []).filter((x) => x && x.startTimestamp).map((x, i) => {
+                            const item = { id: "dt_old_" + (x.id != null ? x.id : i), label: x.label || "Maintenance", startTimestamp: x.startTimestamp };
+                            if (x.endTimestamp) item.endTimestamp = x.endTimestamp;
+                            return item;
+                        });
+                        await saveDowntimes(items);
+                        importLog(`Imported ${items.length} downtime${items.length === 1 ? "" : "s"}.`);
+                    } catch (e) {
+                        importLog(`Could not import downtimes: ${errText(e)}`);
+                    }
+
+                    let oldNews = [];
+                    try {
+                        const d = await oldGet("/api/news");
+                        oldNews = d.news || [];
+                    } catch (e) {
+                        importLog(`Could not load old news: ${errText(e)}`);
+                    }
+                    const news = bread.collection("news");
+                    for (const item of oldNews.slice().reverse()) {
+                        const docId = "old-" + String(item.id).replace(/\//g, "_");
+                        if (currentNewsList.some((x) => x.id === docId)) {
+                            importLog(`Skipped "${item.title || "Untitled"}" (already imported).`);
+                            continue;
+                        }
+                        let media = Array.isArray(item.media) ? item.media : item.imageUrl ? [{ type: "image", url: item.imageUrl }] : [];
+                        const outMedia = [];
+                        const uploaded = [];
+                        let failed = false;
+                        for (const m of media) {
+                            if ((m.type === "image" || m.type === "video-file") && isCloudinary(m.url)) {
+                                try {
+                                    const up = await rehostCloudinary(m.url);
+                                    uploaded.push(up.filename);
+                                    outMedia.push({ type: m.type, url: up.url, filename: up.filename });
+                                } catch (e) {
+                                    importLog(`  Media in "${item.title || "Untitled"}" failed: ${errText(e)}`);
+                                    failed = true;
+                                }
+                            } else if (m && m.url) {
+                                outMedia.push({ type: m.type || "image", url: m.url });
+                            }
+                        }
+                        try {
+                            await news.create({ title: item.title || "Untitled", description: item.description || "", media: outMedia }, docId);
+                            importLog(`Imported "${item.title || "Untitled"}"${failed ? " (some media missing)" : ""}.`);
+                        } catch (e) {
+                            await deleteFiles(uploaded);
+                            importLog(`Could not import "${item.title || "Untitled"}": ${errText(e)}`);
+                        }
+                    }
+                    siteFormsFilled = false;
+                    hub.refresh("site");
+                    hub.refresh("news");
+                    importLog("Done.");
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Start Import";
+                }
+            };
+
             function escapeHtml(str) {
                 const div = document.createElement("div");
                 div.textContent = str == null ? "" : String(str);
@@ -1927,6 +2249,15 @@
                     t.style.display = "none";
                 }, 3500);
             }
+
+            window.AFO.onAuth(() => {
+                if (document.getElementById("adminApp").style.display !== "block") return;
+                hub.currentUser().then((u) => {
+                    if (!u) window.logout();
+                });
+            });
+
+            resolveAccess();
         </script>
     </body>
 </html>
