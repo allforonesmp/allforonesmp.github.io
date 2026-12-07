@@ -649,7 +649,7 @@
     <body>
         <nav>
             <div class="nav-inner">
-                <a href="/" style="display: contents">
+                <a href="/" style="display: contents" onclick="event.preventDefault()">
                     <span class="logo" onclick="navigate('/', event)">
                         <img src="https://allforonesmp.github.io/images/logo.png" alt="AllForOne SMP Logo" />
                     </span>
@@ -660,7 +660,8 @@
                     <li><button data-path="/rules" onclick="navigate('/rules', event)">Rules</button></li>
                     <li><button data-path="/make-skin" onclick="navigate('/make-skin', event)">Create A Skin</button></li>
                     <li><button data-path="/stats" onclick="navigate('/stats', event)">Server Stats</button></li>
-                    <li><button data-path="/admin" onclick="navigate('/admin', event)">Admin Page</button></li>
+                    <li><button data-path="/account" onclick="navigate('/account', event)">Sign In</button></li>
+                    <li class="nav-admin-item" style="display: none"><button data-path="/admin" onclick="navigate('/admin', event)">Admin Page</button></li>
                 </ul>
 
                 <div class="theme-toggle-row nav-theme-toggle" title="Toggle dark mode">
@@ -705,6 +706,9 @@
                     <button data-path="/stats" onclick="navigate('/stats', event); closeDrawer()">Server Stats</button>
                 </li>
                 <li>
+                    <button data-path="/account" onclick="navigate('/account', event); closeDrawer()">Sign In</button>
+                </li>
+                <li class="nav-admin-item" style="display: none">
                     <button data-path="/admin" onclick="navigate('/admin', event); closeDrawer()">Admin Page</button>
                 </li>
             </ul>
@@ -755,28 +759,19 @@
             })();
         </script>
 
+        <script src="/js/afo-backend.js"></script>
         <script>
             (function () {
                 "use strict";
-                const STATS_API_BASE = "https://a1-backend.tail1b131d.ts.net";
-                const BANNER_POLL_MS = 15 * 1000;
-
-                async function pollBanner() {
-                    try {
-                        const res = await fetch(`${STATS_API_BASE}/api/banner`);
-                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                        const data = await res.json();
-                        window._bannerConfig = data || null;
-                        if (window.reportBackendStatus) window.reportBackendStatus(true);
-                        if (window.applyBanner) window.applyBanner(window._currentPath);
-                    } catch (err) {
-                        console.error("[banner] poll failed:", err);
-                        if (window.reportBackendStatus) window.reportBackendStatus(false);
-                    }
-                }
-
-                pollBanner();
-                setInterval(pollBanner, BANNER_POLL_MS);
+                window.AFO.watch("site", function (docs) {
+                    if (!docs) return;
+                    const banner = docs.find((d) => d.id === "banner");
+                    window._bannerConfig = banner || null;
+                    if (window.applyBanner) window.applyBanner(window._currentPath);
+                });
+                window.AFO.onStatus(function (st) {
+                    if (window.reportBackendStatus) window.reportBackendStatus(st);
+                });
             })();
         </script>
         <script>
@@ -786,6 +781,7 @@
                 "/rules": BASE + "rules/index.html",
                 "/make-skin": BASE + "make-skin/index.html",
                 "/stats": BASE + "stats/index.html",
+                "/account": BASE + "account/index.html",
                 "/admin": BASE + "admin/index.html"
             };
             const PAGE_TITLES = {
@@ -793,6 +789,7 @@
                 "/rules": "Rules | AllForOne SMP",
                 "/make-skin": "Create Skin | AllForOne SMP",
                 "/stats": "Server Stats | AllForOne SMP",
+                "/account": "Account | AllForOne SMP",
                 "/admin": "Admin | AllForOne SMP"
             };
             const REFRESH_INTERVAL = 2 * 60 * 1000;
@@ -851,6 +848,7 @@
             });
             // Shown whenever the stats/banner backend can't be reached. Takes over the
             // existing banner slot and ignores the remote-configured banner while offline.
+            let backendMessage = "The backend is not connected.";
             function showOfflineBanner() {
                 const bannerText = document.getElementById("bannerText");
                 const bannerBtn = document.getElementById("bannerBtn");
@@ -859,7 +857,7 @@
                 bannerInner.style.backgroundColor = "#d9534f";
                 bannerInner.style.color = "#ffffff";
                 bannerClose.style.color = "#ffffff";
-                bannerText.textContent = "Backend server is offline, some features may not work right now.";
+                bannerText.textContent = backendMessage;
                 bannerBtn.style.display = "none";
 
                 notifBanner.classList.add("visible");
@@ -870,7 +868,11 @@
             }
 
             // Called by the polling script whenever a request to the backend succeeds or fails.
-            window.reportBackendStatus = function (isOnline) {
+            window.reportBackendStatus = function (st) {
+                const state = st && st.state;
+                if (state === "checking") return;
+                const isOnline = state === "online";
+                if (!isOnline) backendMessage = (st && st.message) || "The backend is not connected.";
                 if (isOnline) {
                     if (backendOffline) {
                         backendOffline = false;
@@ -1065,11 +1067,23 @@
                 });
             }
 
-            window.navigate = function (path, e) {
-                if (!ROUTES[path]) return;
+            function normalizePath(p) {
+                let path = String(p || "/").split("?")[0].split("#")[0];
+                path = path.replace(/\/index\.html$/, "").replace(/\.html$/, "");
+                if (path.length > 1) path = path.replace(/\/+$/, "");
+                if (path === "" || path === "/main") path = "/";
+                return path;
+            }
+
+            window.navigate = function (path, e, fromHistory) {
+                path = normalizePath(path);
+                if (!ROUTES[path]) path = "/";
                 if (path === currentPath) {
                     closeDrawer();
                     return;
+                }
+                if (!fromHistory && currentPath !== null) {
+                    history.pushState({ path: path }, "", path);
                 }
                 spawnRipple(e);
                 bannerDismissed = false;
@@ -1141,7 +1155,41 @@
                 }
             });
 
-            navigate("/", null);
+            window.addEventListener("popstate", () => {
+                navigate(location.pathname, null, true);
+            });
+
+            (function startRouter() {
+                const params = new URLSearchParams(location.search);
+                const requested = normalizePath(params.get("p") || location.pathname);
+                const start = ROUTES[requested] ? requested : "/";
+                history.replaceState({ path: start }, "", start + location.hash);
+                navigate(start, null, true);
+            })();
+
+            async function refreshAccountNav() {
+                const hub = window.AFO_HUB;
+                const accountBtns = document.querySelectorAll('[data-path="/account"]');
+                const adminItems = document.querySelectorAll(".nav-admin-item");
+                let user = null;
+                try {
+                    user = await hub.currentUser();
+                } catch (_) {
+                    user = null;
+                }
+                accountBtns.forEach((b) => (b.textContent = user ? "My Account" : "Sign In"));
+                let admin = false;
+                if (user) {
+                    try {
+                        admin = await hub.isAdmin(user);
+                    } catch (_) {
+                        admin = false;
+                    }
+                }
+                adminItems.forEach((li) => (li.style.display = admin ? "" : "none"));
+            }
+            window.AFO.onAuth(refreshAccountNav);
+            refreshAccountNav();
         </script>
     </body>
 </html>
