@@ -343,6 +343,7 @@
                     <button class="btn btn-outline" id="resendBtn" onclick="resendVerification()" style="display: none">
                         Resend verification email
                     </button>
+                    <p class="note" id="verifyDelayNote" style="display: none">Email verification can take a while. If you do not see the email, check your spam folder before resending.</p>
                     <button class="btn btn-outline" onclick="signOutOthers()">Sign out on all other devices</button>
                     <button class="btn" onclick="signOut()" style="margin-top: 0.9rem">Sign out</button>
                     <div class="msg" id="accMsg"></div>
@@ -397,6 +398,7 @@
                 v.textContent = user.isVerified ? "Verified" : "Not verified";
                 v.className = "badge " + (user.isVerified ? "yes" : "no");
                 document.getElementById("resendBtn").style.display = user.isVerified ? "none" : "block";
+                document.getElementById("verifyDelayNote").style.display = user.isVerified ? "none" : "block";
                 const since = user.createdAt ? new Date(user.createdAt) : null;
                 document.getElementById("accSince").textContent = since && !isNaN(since) ? since.toLocaleDateString() : "";
                 setMsg("accMsg", "");
@@ -461,7 +463,7 @@
                     document.getElementById("password").value = "";
                     document.getElementById("password2").value = "";
                     await afterSignIn();
-                    if (mode === "signup") setMsg("accMsg", "Account created. Check your email for a verification link.", "ok");
+                    if (mode === "signup") setMsg("accMsg", "Account created. Check your email for a verification link. Verification emails can take a while to arrive, so please be patient and check your spam folder.", "ok");
                 } catch (e) {
                     setMsg("authMsg", hub.errorText(e));
                 } finally {
@@ -502,7 +504,7 @@
             window.resendVerification = async function () {
                 try {
                     await bread.auth.resendVerification(user.email);
-                    setMsg("accMsg", "Verification email sent.", "ok");
+                    setMsg("accMsg", "Verification email sent. It can take a while to arrive, so please be patient and check your spam folder.", "ok");
                 } catch (e) {
                     setMsg("accMsg", hub.errorText(e));
                 }

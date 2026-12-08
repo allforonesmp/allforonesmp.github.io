@@ -877,7 +877,7 @@
                     </p>
                     <div id="noAccessVerify" style="display: none">
                         <p class="hint" style="margin-bottom: 1rem">
-                            This email is not verified yet. Admin access needs a verified email.
+                            This email is not verified yet. Admin access needs a verified email. Email verification can take a while, so please be patient and check your spam folder.
                         </p>
                         <button class="btn btn-outline" style="width: 100%; margin-bottom: 0.6rem" onclick="resendVerification()">
                             Resend verification email
@@ -1461,7 +1461,7 @@
                 if (!currentUser) return;
                 try {
                     await bread.auth.resendVerification(currentUser.email);
-                    showToast("Verification email sent.", "success");
+                    showToast("Verification email sent. It can take a while to arrive.", "success");
                 } catch (e) {
                     showToast(errText(e), "error");
                 }
