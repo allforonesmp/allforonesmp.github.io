@@ -394,6 +394,87 @@
             return adminCache.promise;
         };
 
+        hub.ACCOUNTS = "accounts";
+
+        function unwrapList(res) {
+            if (!res) return [];
+            if (Array.isArray(res)) return res;
+            var keys = ["documents", "docs", "items", "data", "results", "records"];
+            for (var i = 0; i < keys.length; i++) {
+                if (Array.isArray(res[keys[i]])) return res[keys[i]];
+            }
+            return [];
+        }
+
+        function flatDoc(doc) {
+            if (!doc || typeof doc !== "object") return null;
+            var inner = doc.document || doc.doc || doc;
+            var payload = inner.data && typeof inner.data === "object" && !Array.isArray(inner.data) ? inner.data : null;
+            var flat = Object.assign({}, payload || inner);
+            delete flat.data;
+            flat.id = String(inner.id || inner._id || flat.id || "");
+            if (!flat.createdAt && inner.createdAt) flat.createdAt = inner.createdAt;
+            return flat;
+        }
+        hub.flatDoc = flatDoc;
+
+        hub.accountStatus = async function (user) {
+            if (!user) return "signed-out";
+            if (await hub.isAdmin(user)) return "approved";
+            var c = await hub.client();
+            if (!c) return "unknown";
+            var col = c.collection(hub.ACCOUNTS);
+            var uid = String(user.id);
+            try {
+                var doc = flatDoc(await col.getById(uid));
+                return (doc && doc.status) || "pending";
+            } catch (e) {
+                if (!e || e.status !== 404) return "unknown";
+            }
+            try {
+                await col.create(
+                    { uid: uid, email: user.email || "", status: "pending", requestedAt: new Date().toISOString() },
+                    uid
+                );
+            } catch (e2) {
+                if (!e2 || e2.status !== 409) return "unknown";
+            }
+            return "pending";
+        };
+
+        hub.isApproved = async function (user) {
+            return (await hub.accountStatus(user)) === "approved";
+        };
+
+        hub.listAccounts = async function () {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            var res = await c.collection(hub.ACCOUNTS).get({ limit: 500, orderBy: "createdAt", order: "desc" });
+            return unwrapList(res).map(flatDoc).filter(Boolean);
+        };
+
+        hub.setAccountStatus = async function (uid, status, byEmail) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            return c.collection(hub.ACCOUNTS).update(String(uid), {
+                status: status,
+                decidedAt: new Date().toISOString(),
+                decidedBy: byEmail || ""
+            });
+        };
+
+        hub.deleteAccount = async function (uid, byEmail) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            return c.collection(hub.ACCOUNTS).put(String(uid), {
+                uid: String(uid),
+                email: "",
+                status: "deleted",
+                deletedAt: new Date().toISOString(),
+                deletedBy: byEmail || ""
+            });
+        };
+
         hub.onAuth = function (fn) {
             authListeners.push(fn);
             return function () {

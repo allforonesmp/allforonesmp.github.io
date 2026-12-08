@@ -904,7 +904,27 @@
             </div>
 
             <div class="admin-layout">
-                
+                <div>
+                    <div class="section-title">Accounts</div>
+                    <div class="card">
+                        <p class="hint" style="margin-bottom: 1rem">
+                            New accounts must be approved by an admin before they can use the site freely. Deleting an
+                            account blocks it and removes its saved data.
+                        </p>
+                        <div class="hidden-add-row" style="margin-bottom: 1rem">
+                            <select id="accountFilter" onchange="renderAccountList()">
+                                <option value="pending">Waiting for approval</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Not approved</option>
+                                <option value="deleted">Deleted</option>
+                                <option value="all">All</option>
+                            </select>
+                            <button class="btn btn-outline" onclick="loadAccounts()">Refresh</button>
+                        </div>
+                        <div id="accountList"><div class="empty-state">Loading accounts...</div></div>
+                    </div>
+                </div>
+
                 <div>
                     <div class="section-title">Notification Banner</div>
                     <div class="card">
@@ -1480,6 +1500,9 @@
                 });
                 adminUnsubs = [];
                 adminStarted = false;
+                if (accountsTimer) clearInterval(accountsTimer);
+                accountsTimer = null;
+                currentAccounts = [];
                 siteFormsFilled = false;
                 disconnectHiddenPlayers();
                 try {
@@ -1493,9 +1516,71 @@
                 showLoginForm();
             };
 
+            let currentAccounts = [];
+            let accountsTimer = null;
+            const ACCOUNT_LABELS = { pending: "Waiting for approval", approved: "Approved", rejected: "Not approved", deleted: "Deleted" };
+
+            window.loadAccounts = async function () {
+                try {
+                    currentAccounts = await hub.listAccounts();
+                    renderAccountList();
+                } catch (e) {
+                    document.getElementById("accountList").innerHTML =
+                        '<div class="empty-state">Could not load accounts: ' + escapeHtml(hub.errorText(e)) + "</div>";
+                }
+            };
+
+            window.renderAccountList = function () {
+                const list = document.getElementById("accountList");
+                const filter = document.getElementById("accountFilter").value;
+                const rows = currentAccounts.filter((a) => filter === "all" || (a.status || "pending") === filter);
+                list.innerHTML = "";
+                if (!rows.length) {
+                    list.innerHTML = '<div class="empty-state">No accounts here.</div>';
+                    return;
+                }
+                rows.forEach((a) => {
+                    const status = a.status || "pending";
+                    const when = a.requestedAt || a.createdAt;
+                    const date = when && !isNaN(new Date(when)) ? new Date(when).toLocaleDateString() : "";
+                    const buttons = [];
+                    if (status !== "approved") buttons.push('<button class="btn btn-primary btn-small" data-action="approve">Approve</button>');
+                    if (status === "pending") buttons.push('<button class="btn btn-outline btn-small" data-action="reject">Reject</button>');
+                    if (status !== "deleted") buttons.push('<button class="btn btn-danger" data-action="delete">Delete</button>');
+                    const el = document.createElement("div");
+                    el.className = "news-entry";
+                    el.innerHTML = `<div class="info"><strong>${escapeHtml(a.email || "(removed)")}</strong><small>${escapeHtml(ACCOUNT_LABELS[status] || status)}${date ? " &middot; " + escapeHtml(date) : ""}</small></div>
+                        <div class="actions">${buttons.join("")}</div>`;
+                    el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => accountAction(a, b.dataset.action)));
+                    list.appendChild(el);
+                });
+            };
+
+            async function accountAction(account, action) {
+                const name = account.email || "this account";
+                const by = (currentUser && currentUser.email) || "";
+                try {
+                    if (action === "delete") {
+                        if (!confirm(`Delete ${name}? It will be blocked from the site and its saved data will be removed.`)) return;
+                        await hub.deleteAccount(account.id, by);
+                        showToast(`${name} was deleted.`, "success");
+                    } else {
+                        const status = action === "approve" ? "approved" : "rejected";
+                        await hub.setAccountStatus(account.id, status, by);
+                        showToast(`${name} is now ${ACCOUNT_LABELS[status].toLowerCase()}.`, "success");
+                    }
+                    await loadAccounts();
+                } catch (e) {
+                    showToast("Error: " + hub.errorText(e), "error");
+                }
+            }
+
             function initAdmin() {
                 if (adminStarted) return;
                 adminStarted = true;
+                loadAccounts();
+                if (accountsTimer) clearInterval(accountsTimer);
+                accountsTimer = setInterval(loadAccounts, 30000);
                 adminUnsubs.push(
                     window.AFO.watch("site", (docs) => {
                         if (!docs) return;

@@ -340,6 +340,10 @@
                     <div class="row"><span>Email</span><strong id="accEmail"></strong></div>
                     <div class="row"><span>Email verified</span><span class="badge" id="accVerified"></span></div>
                     <div class="row"><span>Member since</span><strong id="accSince"></strong></div>
+                    <div class="row"><span>Account status</span><span class="badge" id="accApproval">Checking</span></div>
+                    <p class="note" id="approvalNote" style="display: none">
+                        Your account is waiting for an admin to approve it. You can stay signed in while you wait.
+                    </p>
                     <button class="btn btn-outline" id="resendBtn" onclick="resendVerification()" style="display: none">
                         Resend verification email
                     </button>
@@ -347,6 +351,12 @@
                     <button class="btn" onclick="signOut()" style="margin-top: 0.9rem">Sign out</button>
                     <div class="msg" id="accMsg"></div>
                     <p class="note">Profiles and social features are coming soon.</p>
+                </div>
+
+                <div class="panel" id="panelRemoved">
+                    <h2>Account Removed</h2>
+                    <p class="sub">This account has been removed by an admin and can no longer be used on this site.</p>
+                    <button class="btn" onclick="showPanel('panelAuth')">Back to sign in</button>
                 </div>
 
                 <div class="panel" id="panelOffline">
@@ -401,6 +411,38 @@
                 document.getElementById("accSince").textContent = since && !isNaN(since) ? since.toLocaleDateString() : "";
                 setMsg("accMsg", "");
                 showPanel("panelAccount");
+                checkApproval();
+            }
+
+            async function checkApproval() {
+                const forUser = user;
+                const badge = document.getElementById("accApproval");
+                const note = document.getElementById("approvalNote");
+                badge.textContent = "Checking";
+                badge.className = "badge";
+                note.style.display = "none";
+                const status = await hub.accountStatus(forUser);
+                if (forUser !== user) return;
+                if (status === "deleted") {
+                    try {
+                        await bread.auth.logout();
+                    } catch (_) {}
+                    user = null;
+                    hub.authChanged();
+                    showPanel("panelRemoved");
+                    return;
+                }
+                const labels = { approved: "Approved", pending: "Waiting for approval", rejected: "Not approved", unknown: "Unknown" };
+                badge.textContent = labels[status] || "Waiting for approval";
+                badge.className = "badge " + (status === "approved" ? "yes" : "no");
+                if (status === "pending") {
+                    note.textContent = "Your account is waiting for an admin to approve it. You can stay signed in while you wait.";
+                    note.style.display = "block";
+                }
+                if (status === "rejected") {
+                    note.textContent = "An admin did not approve this account.";
+                    note.style.display = "block";
+                }
             }
 
             async function init() {
@@ -461,7 +503,7 @@
                     document.getElementById("password").value = "";
                     document.getElementById("password2").value = "";
                     await afterSignIn();
-                    if (mode === "signup") setMsg("accMsg", "Account created. Check your email for a verification link.", "ok");
+                    if (mode === "signup") setMsg("accMsg", "Account created. Check your email for a verification link. An admin also needs to approve your account.", "ok");
                 } catch (e) {
                     setMsg("authMsg", hub.errorText(e));
                 } finally {
