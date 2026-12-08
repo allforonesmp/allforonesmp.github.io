@@ -2598,7 +2598,24 @@
                     toast("Verify your email first. Check your inbox or resend it from the Account page.", "error");
                     return false;
                 }
+                if (state.approval === "deleted") {
+                    toast("This account has been removed by an admin.", "error");
+                    return false;
+                }
+                if (state.approval !== "approved") {
+                    const msgs = { rejected: "An admin did not approve this account.", pending: "Your account is waiting for an admin to approve it." };
+                    toast(msgs[state.approval] || "Checking your account. Try again in a moment.", "error");
+                    refreshApproval();
+                    return false;
+                }
                 return true;
+            }
+
+            async function refreshApproval() {
+                const u = state.user;
+                const status = u ? await hub.accountStatus(u) : "signed-out";
+                if (u === state.user) state.approval = status;
+                return status;
             }
             function requireProfile() {
                 if (!requireUser()) return false;
@@ -3639,6 +3656,8 @@
                 state.bread = await hub.client();
                 state.user = state.bread ? await hub.currentUser() : null;
                 state.admin = state.user ? await hub.isAdmin(state.user) : false;
+                state.approval = null;
+                if (state.user) await refreshApproval();
                 if (!state.admin && state.view === "reports") state.view = "feed";
                 loadReports();
                 scheduleRender();

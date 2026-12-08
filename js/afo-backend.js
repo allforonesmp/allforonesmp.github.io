@@ -394,6 +394,231 @@
             return adminCache.promise;
         };
 
+        hub.ACCOUNTS = "accounts";
+
+        function unwrapList(res) {
+            if (!res) return [];
+            if (Array.isArray(res)) return res;
+            var keys = ["documents", "docs", "items", "data", "results", "records"];
+            for (var i = 0; i < keys.length; i++) {
+                if (Array.isArray(res[keys[i]])) return res[keys[i]];
+            }
+            return [];
+        }
+
+        function flatDoc(doc) {
+            if (!doc || typeof doc !== "object") return null;
+            var inner = doc.document || doc.doc || doc;
+            var payload = inner.data && typeof inner.data === "object" && !Array.isArray(inner.data) ? inner.data : null;
+            var flat = Object.assign({}, payload || inner);
+            delete flat.data;
+            flat.id = String(inner.id || inner._id || flat.id || "");
+            if (!flat.createdAt && inner.createdAt) flat.createdAt = inner.createdAt;
+            return flat;
+        }
+        hub.flatDoc = flatDoc;
+
+        hub.accountStatus = async function (user) {
+            if (!user) return "signed-out";
+            if (await hub.isAdmin(user)) return "approved";
+            var c = await hub.client();
+            if (!c) return "unknown";
+            var col = c.collection(hub.ACCOUNTS);
+            var uid = String(user.id);
+            try {
+                var doc = flatDoc(await col.getById(uid));
+                return (doc && doc.status) || "pending";
+            } catch (e) {
+                if (!e || e.status !== 404) return "unknown";
+            }
+            try {
+                await col.create(
+                    { uid: uid, email: user.email || "", status: "pending", requestedAt: new Date().toISOString() },
+                    uid
+                );
+            } catch (e2) {
+                if (!e2 || e2.status !== 409) return "unknown";
+            }
+            return "pending";
+        };
+
+        hub.isApproved = async function (user) {
+            return (await hub.accountStatus(user)) === "approved";
+        };
+
+        hub.listAccounts = async function () {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            var res = await c.collection(hub.ACCOUNTS).get({ limit: 500, orderBy: "createdAt", order: "desc" });
+            return unwrapList(res).map(flatDoc).filter(Boolean);
+        };
+
+        hub.setAccountStatus = async function (uid, status, byEmail) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            return c.collection(hub.ACCOUNTS).update(String(uid), {
+                status: status,
+                decidedAt: new Date().toISOString(),
+                decidedBy: byEmail || ""
+            });
+        };
+
+        var USER_DATA = [
+            { collection: "social_posts", field: "authorId" },
+            { collection: "social_comments", field: "authorId" },
+            { collection: "social_reactions", field: "userId" },
+            { collection: "social_votes", field: "userId" },
+            { collection: "social_reports", field: "userId" },
+            { collection: "social_profiles", field: "userId" }
+        ];
+
+        hub.removeUserData = async function (uid) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            uid = String(uid);
+            var result = { removed: 0, failed: 0 };
+            for (var i = 0; i < USER_DATA.length; i++) {
+                var spec = USER_DATA[i];
+                var docs;
+                try {
+                    docs = unwrapList(await hub.list(spec.collection)).map(flatDoc).filter(Boolean);
+                } catch (_) {
+                    try {
+                        docs = unwrapList(await c.collection(spec.collection).get({ limit: 500 })).map(flatDoc).filter(Boolean);
+                    } catch (e) {
+                        if (!e || e.status !== 404) result.failed++;
+                        continue;
+                    }
+                }
+                var mine = docs.filter(function (d) {
+                    return String(d[spec.field] || "") === uid || (spec.collection === "social_profiles" && d.id === uid);
+                });
+                for (var j = 0; j < mine.length; j++) {
+                    var d = mine[j];
+                    try {
+                        await c.collection(spec.collection).delete(d.id);
+                        result.removed++;
+                    } catch (_) {
+                        result.failed++;
+                        continue;
+                    }
+                    var files = (d.images || []).map(function (img) {
+                        return img && img.filename;
+                    });
+                    if (d.avatarFile) files.push(d.avatarFile);
+                    for (var k = 0; k < files.length; k++) {
+                        if (!files[k]) continue;
+                        try {
+                            await c.files.delete(files[k]);
+                        } catch (_) {}
+                    }
+                }
+                if (mine.length) hub.refresh(spec.collection);
+            }
+            return result;
+        };
+
+        hub.deleteAccount = async function (uid, byEmail) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            var data = await hub.removeUserData(uid);
+            await c.collection(hub.ACCOUNTS).put(String(uid), {
+                uid: String(uid),
+                email: "",
+                status: "deleted",
+                deletedAt: new Date().toISOString(),
+                deletedBy: byEmail || ""
+            });
+            return data;
+        };
+
+        hub.ADMIN_EMAILS = ["kaioliver111@gmail.com"];
+
+        hub.rulesFor = function (approvedEmails, adminEmails) {
+            function q(e) {
+                return "'" + String(e).trim().toLowerCase().replace(/'/g, "") + "'";
+            }
+            function anyEmail(list) {
+                var parts = list.map(function (e) {
+                    return "request.auth.email == " + q(e);
+                });
+                return parts.length ? "(" + parts.join(" || ") + ")" : "false";
+            }
+            var admins = Array.from(new Set((adminEmails || hub.ADMIN_EMAILS).map(function (e) {
+                return String(e).trim().toLowerCase();
+            }))).filter(Boolean).sort();
+            var approvedList = Array.from(new Set(admins.concat((approvedEmails || []).map(function (e) {
+                return String(e).trim().toLowerCase();
+            })))).filter(Boolean).sort();
+            var admin = anyEmail(admins);
+            var approved = anyEmail(approvedList);
+            var signedIn = "request.auth.uid != null";
+            function owned(field) {
+                return "(" + signedIn + " && resource.data." + field + " == request.auth.uid)";
+            }
+            function creates(field) {
+                return approved + " && request.data." + field + " == request.auth.uid";
+            }
+            return {
+                version: 1,
+                default: {
+                    read: { expr: admin },
+                    write: { expr: admin }
+                },
+                collections: {
+                    site: { read: { expr: "true" }, write: { expr: admin } },
+                    news: { read: { expr: "true" }, write: { expr: admin } },
+                    admin: { read: { expr: admin }, write: { expr: admin } },
+                    accounts: {
+                        read: { expr: owned("uid") + " || " + admin },
+                        create: {
+                            expr:
+                                signedIn +
+                                " && request.data.uid == request.auth.uid && request.data.email == request.auth.email && request.data.status == 'pending'"
+                        },
+                        update: { expr: admin },
+                        delete: { expr: admin }
+                    },
+                    social_profiles: {
+                        read: { expr: "true" },
+                        create: { expr: signedIn + " && request.data.userId == request.auth.uid" },
+                        update: { expr: owned("userId") + " || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_posts: {
+                        read: { expr: "true" },
+                        create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
+                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        delete: { expr: owned("authorId") + " || " + admin }
+                    },
+                    social_comments: {
+                        read: { expr: "true" },
+                        create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
+                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        delete: { expr: owned("authorId") + " || " + owned("postAuthorId") + " || " + admin }
+                    },
+                    social_reactions: {
+                        read: { expr: "true" },
+                        create: { expr: creates("userId") },
+                        update: { expr: owned("userId") + " || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_votes: {
+                        read: { expr: "true" },
+                        create: { expr: creates("userId") },
+                        update: { expr: "(" + approved + " && " + owned("userId") + ") || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_reports: {
+                        read: { expr: admin },
+                        create: { expr: creates("userId") + " && request.data.resolved == false" },
+                        update: { expr: admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    }
+                }
+            };
+        };
+
         hub.onAuth = function (fn) {
             authListeners.push(fn);
             return function () {
