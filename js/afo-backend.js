@@ -463,16 +463,73 @@
             });
         };
 
+        var USER_DATA = [
+            { collection: "social_posts", field: "authorId" },
+            { collection: "social_comments", field: "authorId" },
+            { collection: "social_reactions", field: "userId" },
+            { collection: "social_votes", field: "userId" },
+            { collection: "social_reports", field: "userId" },
+            { collection: "social_profiles", field: "userId" }
+        ];
+
+        hub.removeUserData = async function (uid) {
+            var c = await hub.client();
+            if (!c) throw { error: "The backend is not connected." };
+            uid = String(uid);
+            var result = { removed: 0, failed: 0 };
+            for (var i = 0; i < USER_DATA.length; i++) {
+                var spec = USER_DATA[i];
+                var docs;
+                try {
+                    docs = unwrapList(await hub.list(spec.collection)).map(flatDoc).filter(Boolean);
+                } catch (_) {
+                    try {
+                        docs = unwrapList(await c.collection(spec.collection).get({ limit: 500 })).map(flatDoc).filter(Boolean);
+                    } catch (e) {
+                        if (!e || e.status !== 404) result.failed++;
+                        continue;
+                    }
+                }
+                var mine = docs.filter(function (d) {
+                    return String(d[spec.field] || "") === uid || (spec.collection === "social_profiles" && d.id === uid);
+                });
+                for (var j = 0; j < mine.length; j++) {
+                    var d = mine[j];
+                    try {
+                        await c.collection(spec.collection).delete(d.id);
+                        result.removed++;
+                    } catch (_) {
+                        result.failed++;
+                        continue;
+                    }
+                    var files = (d.images || []).map(function (img) {
+                        return img && img.filename;
+                    });
+                    if (d.avatarFile) files.push(d.avatarFile);
+                    for (var k = 0; k < files.length; k++) {
+                        if (!files[k]) continue;
+                        try {
+                            await c.files.delete(files[k]);
+                        } catch (_) {}
+                    }
+                }
+                if (mine.length) hub.refresh(spec.collection);
+            }
+            return result;
+        };
+
         hub.deleteAccount = async function (uid, byEmail) {
             var c = await hub.client();
             if (!c) throw { error: "The backend is not connected." };
-            return c.collection(hub.ACCOUNTS).put(String(uid), {
+            var data = await hub.removeUserData(uid);
+            await c.collection(hub.ACCOUNTS).put(String(uid), {
                 uid: String(uid),
                 email: "",
                 status: "deleted",
                 deletedAt: new Date().toISOString(),
                 deletedBy: byEmail || ""
             });
+            return data;
         };
 
         hub.onAuth = function (fn) {

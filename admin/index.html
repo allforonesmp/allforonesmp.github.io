@@ -1018,11 +1018,8 @@
                                 <button class="page-check-btn" data-page="/rules" onclick="togglePage(this)">
                                     Rules
                                 </button>
-                                <button class="page-check-btn" data-page="/make-skin" onclick="togglePage(this)">
-                                    Create A Skin
-                                </button>
-                                <button class="page-check-btn" data-page="/stats" onclick="togglePage(this)">
-                                    Server Stats
+                                <button class="page-check-btn" data-page="/social" onclick="togglePage(this)">
+                                    Social
                                 </button>
                                 <button class="page-check-btn" data-page="/account" onclick="togglePage(this)">
                                     Account
@@ -1562,8 +1559,9 @@
                 try {
                     if (action === "delete") {
                         if (!confirm(`Delete ${name}? It will be blocked from the site and its saved data will be removed.`)) return;
-                        await hub.deleteAccount(account.id, by);
-                        showToast(`${name} was deleted.`, "success");
+                        const res = await hub.deleteAccount(account.id, by);
+                        if (res && res.failed) showToast(`${name} was deleted, but ${res.failed} item${res.failed === 1 ? "" : "s"} of their data could not be removed.`, "error");
+                        else showToast(`${name} was deleted.`, "success");
                     } else {
                         const status = action === "approve" ? "approved" : "rejected";
                         await hub.setAccountStatus(account.id, status, by);

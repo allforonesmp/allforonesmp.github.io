@@ -658,8 +658,7 @@
                 <ul class="nav-links" id="navLinks">
                     <li><button data-path="/" onclick="navigate('/', event)">Home</button></li>
                     <li><button data-path="/rules" onclick="navigate('/rules', event)">Rules</button></li>
-                    <li><button data-path="/make-skin" onclick="navigate('/make-skin', event)">Create A Skin</button></li>
-                    <li><button data-path="/stats" onclick="navigate('/stats', event)">Server Stats</button></li>
+                    <li><button data-path="/social" onclick="navigate('/social', event)">Social</button></li>
                     <li><button data-path="/account" onclick="navigate('/account', event)">Sign In</button></li>
                     <li class="nav-admin-item" style="display: none"><button data-path="/admin" onclick="navigate('/admin', event)">Admin Page</button></li>
                 </ul>
@@ -698,12 +697,7 @@
                 <li><button data-path="/" onclick="navigate('/', event); closeDrawer()">Home</button></li>
                 <li><button data-path="/rules" onclick="navigate('/rules', event); closeDrawer()">Rules</button></li>
                 <li>
-                    <button data-path="/make-skin" onclick="navigate('/make-skin', event); closeDrawer()">
-                        Create A Skin
-                    </button>
-                </li>
-                <li>
-                    <button data-path="/stats" onclick="navigate('/stats', event); closeDrawer()">Server Stats</button>
+                    <button data-path="/social" onclick="navigate('/social', event); closeDrawer()">Social</button>
                 </li>
                 <li>
                     <button data-path="/account" onclick="navigate('/account', event); closeDrawer()">Sign In</button>
@@ -775,20 +769,67 @@
             })();
         </script>
         <script>
+            (function () {
+                "use strict";
+                var hub = window.AFO_HUB;
+                var BEAT_MS = 3 * 60 * 1000;
+                var lastBeat = 0;
+                var busy = false;
+                async function beat(force) {
+                    if (busy || document.hidden) return;
+                    if (!force && Date.now() - lastBeat < BEAT_MS - 5000) return;
+                    busy = true;
+                    try {
+                        var bread = await hub.client();
+                        if (!bread || !bread.auth.isSignedIn()) return;
+                        var user = await hub.currentUser();
+                        if (!user) return;
+                        var col = bread.collection("social_profiles");
+                        var p;
+                        try {
+                            p = await col.getById(user.id);
+                        } catch (_) {
+                            return;
+                        }
+                        lastBeat = Date.now();
+                        if (!p || p.userId !== user.id || p.statusMode === "hidden") return;
+                        await col.update(user.id, { lastActiveAt: Date.now() });
+                    } catch (_) {
+                    } finally {
+                        busy = false;
+                    }
+                }
+                setInterval(function () {
+                    beat(false);
+                }, 30000);
+                document.addEventListener("visibilitychange", function () {
+                    if (!document.hidden) beat(false);
+                });
+                window.AFO.onAuth(function () {
+                    lastBeat = 0;
+                    beat(true);
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-profile-saved") lastBeat = Date.now();
+                });
+                setTimeout(function () {
+                    beat(true);
+                }, 4000);
+            })();
+        </script>
+        <script>
             const BASE = "";
             const ROUTES = {
                 "/": BASE + "main.html",
                 "/rules": BASE + "rules/index.html",
-                "/make-skin": BASE + "make-skin/index.html",
-                "/stats": BASE + "stats/index.html",
+                "/social": BASE + "social/index.html",
                 "/account": BASE + "account/index.html",
                 "/admin": BASE + "admin/index.html"
             };
             const PAGE_TITLES = {
                 "/": "AllForOne SMP",
                 "/rules": "Rules | AllForOne SMP",
-                "/make-skin": "Create Skin | AllForOne SMP",
-                "/stats": "Server Stats | AllForOne SMP",
+                "/social": "Social | AllForOne SMP",
                 "/account": "Account | AllForOne SMP",
                 "/admin": "Admin | AllForOne SMP"
             };
@@ -846,7 +887,7 @@
                 if (a) a.checked = isDark;
                 if (b) b.checked = isDark;
             });
-            // Shown whenever the stats/banner backend can't be reached. Takes over the
+            // Shown whenever the banner backend can't be reached. Takes over the
             // existing banner slot and ignores the remote-configured banner while offline.
             let backendMessage = "The backend is not connected.";
             function showOfflineBanner() {

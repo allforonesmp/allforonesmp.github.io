@@ -279,6 +279,188 @@
                     transform: rotate(360deg);
                 }
             }
+            .card.wide {
+                max-width: 600px;
+            }
+            .profile {
+                text-align: left;
+                margin-top: 1.75rem;
+                padding-top: 1.5rem;
+                border-top: 2px solid var(--border-color);
+            }
+            .profile h3 {
+                font-family: "Spectral", serif;
+                color: var(--primary-blue);
+                font-size: 1.35rem;
+                margin-bottom: 0.2rem;
+            }
+            .profile label.field {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: var(--text-medium);
+                margin: 0.9rem 0 0.35rem;
+            }
+            .profile input,
+            .profile textarea,
+            .profile select {
+                margin-bottom: 0;
+            }
+            textarea,
+            select {
+                width: 100%;
+                padding: 0.85rem 1rem;
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                font-size: 1rem;
+                font-family: inherit;
+                background: var(--lighter-blue);
+                color: var(--text-dark);
+            }
+            textarea {
+                resize: vertical;
+                min-height: 96px;
+                line-height: 1.5;
+            }
+            textarea:focus,
+            select:focus {
+                outline: none;
+                border-color: var(--primary-blue);
+            }
+            .pfp-row {
+                display: flex;
+                gap: 1.1rem;
+                align-items: center;
+                margin-top: 1rem;
+            }
+            .pfp-wrap {
+                position: relative;
+                flex: 0 0 auto;
+            }
+            .pfp {
+                width: 96px;
+                height: 96px;
+                border-radius: 24px;
+                background: var(--primary-blue);
+                color: #fff;
+                font-size: 2.4rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+            .pfp img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .pfp-dot {
+                position: absolute;
+                right: -4px;
+                bottom: -4px;
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                border: 4px solid var(--white);
+                background: #9aa5b1;
+            }
+            .pfp-dot.online {
+                background: #2ecc71;
+            }
+            .pfp-dot.away {
+                background: #f1c40f;
+            }
+            .pfp-dot.busy {
+                background: #e74c3c;
+            }
+            .pfp-dot.hidden {
+                display: none;
+            }
+            .pfp-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 0.45rem;
+                min-width: 0;
+            }
+            .pfp-actions .btn {
+                width: auto;
+                margin: 0;
+                padding: 0.5rem 0.9rem;
+                font-size: 0.88rem;
+            }
+            .pfp-actions .btn-outline {
+                margin: 0;
+            }
+            .pfp-hint {
+                font-size: 0.8rem;
+                color: var(--text-light);
+            }
+            .two {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.7rem;
+            }
+            @media (max-width: 520px) {
+                .two {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .counter {
+                font-size: 0.78rem;
+                color: var(--text-light);
+                text-align: right;
+                margin-top: 0.2rem;
+            }
+            .swatches {
+                display: flex;
+                gap: 0.45rem;
+                flex-wrap: wrap;
+            }
+            .swatch {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                border: 3px solid transparent;
+                cursor: pointer;
+            }
+            .swatch.active {
+                border-color: var(--text-dark);
+            }
+            .check-row {
+                display: flex;
+                align-items: center;
+                gap: 0.55rem;
+                margin-top: 0.8rem;
+                font-size: 0.93rem;
+                color: var(--text-medium);
+                cursor: pointer;
+            }
+            .check-row input {
+                width: auto;
+                margin: 0;
+            }
+            .presence-box {
+                margin-top: 0.8rem;
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 0.75rem 0.9rem;
+                font-size: 0.9rem;
+                color: var(--text-medium);
+            }
+            .presence-box b {
+                color: var(--text-dark);
+            }
+            .verify-note {
+                background: rgba(231, 76, 60, 0.08);
+                border: 1px solid rgba(231, 76, 60, 0.3);
+                border-radius: 12px;
+                padding: 0.75rem 0.9rem;
+                font-size: 0.9rem;
+                color: var(--text-medium);
+                margin-top: 0.8rem;
+            }
         </style>
         <link rel="stylesheet" href="/css/refresh.css" />
     </head>
@@ -350,7 +532,53 @@
                     <button class="btn btn-outline" onclick="signOutOthers()">Sign out on all other devices</button>
                     <button class="btn" onclick="signOut()" style="margin-top: 0.9rem">Sign out</button>
                     <div class="msg" id="accMsg"></div>
-                    <p class="note">Profiles and social features are coming soon.</p>
+
+                    <div class="profile" id="profileSection">
+                        <h3>Profile</h3>
+                        <p class="pfp-hint">This is how you show up on the Social page. Your email is never shown.</p>
+                        <div class="verify-note" id="verifyNote" style="display: none">
+                            Verify your email before setting up a profile. Use the resend button above if you did not get the link.
+                        </div>
+
+                        <div class="pfp-row">
+                            <div class="pfp-wrap">
+                                <div class="pfp" id="pfpPreview"></div>
+                                <span class="pfp-dot hidden" id="pfpDot"></span>
+                            </div>
+                            <div class="pfp-actions">
+                                <button class="btn" type="button" onclick="document.getElementById('pfpInput').click()">Upload picture</button>
+                                <button class="btn btn-outline" type="button" id="pfpRemoveBtn" onclick="removePfp()">Remove picture</button>
+                                <span class="pfp-hint">PNG, JPG, GIF or WebP. Cropped to a square.</span>
+                            </div>
+                            <input type="file" id="pfpInput" accept="image/png,image/jpeg,image/gif,image/webp" style="display: none" />
+                        </div>
+
+                        <label class="field" for="pName">Username</label>
+                        <input id="pName" maxlength="24" placeholder="3 to 24 characters" autocomplete="nickname" />
+
+                        <label class="field" for="pMc">Minecraft username</label>
+                        <input id="pMc" maxlength="32" placeholder="Used as your picture if you have not uploaded one" />
+
+                        <label class="field" for="pBio">Bio</label>
+                        <textarea id="pBio" maxlength="300" placeholder="What do you like to build?"></textarea>
+                        <div class="counter" id="pBioCount">0 / 300</div>
+
+                        <label class="field">Colour</label>
+                        <div class="swatches" id="swatches"></div>
+
+                        <label class="field" for="pStatus">Activity status</label>
+                        <select id="pStatus">
+                            <option value="auto">Active when I am on the site</option>
+                            <option value="away">Away</option>
+                            <option value="busy">Do not disturb</option>
+                            <option value="hidden">Invisible</option>
+                        </select>
+                        <label class="check-row"><input type="checkbox" id="pShowLast" checked /> Show when I was last active</label>
+                        <div class="presence-box" id="presenceBox"></div>
+
+                        <button class="btn" id="saveProfileBtn" onclick="saveProfile()" style="margin-top: 1.1rem">Save profile</button>
+                        <div class="msg" id="profileMsg"></div>
+                    </div>
                 </div>
 
                 <div class="panel" id="panelRemoved">
@@ -379,6 +607,7 @@
 
             function showPanel(id) {
                 document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("visible", p.id === id));
+                document.querySelector(".card").classList.toggle("wide", id === "panelAccount");
             }
             window.showPanel = showPanel;
 
@@ -401,6 +630,280 @@
                 setMsg("authMsg", "");
             };
 
+            const PROFILES = "social_profiles";
+            const ACTIVE_MS = 6 * 60 * 1000;
+            const COLORS = ["#4a90e2", "#27ae60", "#e67e22", "#9b59b6", "#e74c3c", "#16a085", "#d4a017", "#34495e", "#e84393", "#00a8cc"];
+            let profile = null;
+            let pfpFile = null;
+            let pfpPreviewUrl = null;
+            let pfpRemoved = false;
+            let pickedColor = COLORS[0];
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+            function agoText(t) {
+                const s = Math.max(0, (Date.now() - t) / 1000);
+                if (s < 60) return "just now";
+                if (s < 3600) return Math.round(s / 60) + " minutes ago";
+                if (s < 86400) return Math.round(s / 3600) + " hours ago";
+                if (s < 604800) return Math.round(s / 86400) + " days ago";
+                return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+            }
+            function hashStr(s) {
+                let h = 0;
+                for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+                return Math.abs(h);
+            }
+
+            async function loadProfile() {
+                profile = null;
+                try {
+                    const doc = await bread.collection(PROFILES).getById(user.id);
+                    if (doc && doc.userId === user.id && (!doc.ownerId || doc.ownerId === user.id)) profile = doc;
+                } catch (_) {}
+                fillProfile();
+            }
+
+            function fillProfile() {
+                const p = profile || {};
+                pfpFile = null;
+                pfpRemoved = false;
+                if (pfpPreviewUrl) URL.revokeObjectURL(pfpPreviewUrl);
+                pfpPreviewUrl = null;
+                $("pName").value = p.displayName || "";
+                $("pMc").value = p.mcName || "";
+                $("pBio").value = p.bio || "";
+                $("pBioCount").textContent = $("pBio").value.length + " / 300";
+                $("pStatus").value = p.statusMode || "auto";
+                $("pShowLast").checked = p.showLastActive !== false;
+                pickedColor = p.color || COLORS[hashStr(user.id) % COLORS.length];
+                renderSwatches();
+                renderPfp();
+                renderPresence();
+                const unverified = !user.isVerified;
+                $("verifyNote").style.display = unverified ? "block" : "none";
+                document.querySelectorAll("#profileSection input, #profileSection textarea, #profileSection select, #profileSection button").forEach((el) => (el.disabled = unverified));
+                $("saveProfileBtn").textContent = profile ? "Save profile" : "Create profile";
+                setMsg("profileMsg", "");
+            }
+
+            function currentPfpUrl() {
+                if (pfpPreviewUrl) return pfpPreviewUrl;
+                if (!pfpRemoved && profile && profile.avatarUrl) return profile.avatarUrl;
+                const mc = $("pMc").value.trim();
+                if (/^[A-Za-z0-9_]{2,32}$/.test(mc)) return "https://mc-heads.net/avatar/" + encodeURIComponent(mc) + "/192";
+                return "";
+            }
+
+            function renderPfp() {
+                const box = $("pfpPreview");
+                box.style.background = pickedColor;
+                const url = currentPfpUrl();
+                const letter = ($("pName").value.trim().charAt(0) || (user.email || "?").charAt(0)).toUpperCase();
+                box.textContent = letter;
+                if (url) {
+                    const img = document.createElement("img");
+                    img.alt = "";
+                    img.src = url;
+                    if (url.indexOf("mc-heads.net") !== -1) img.style.imageRendering = "pixelated";
+                    img.onerror = () => img.remove();
+                    box.textContent = "";
+                    box.appendChild(img);
+                }
+                $("pfpRemoveBtn").style.display = pfpPreviewUrl || (!pfpRemoved && profile && profile.avatarUrl) ? "" : "none";
+            }
+
+            function renderSwatches() {
+                $("swatches").innerHTML = COLORS.map((c) => '<button type="button" class="swatch' + (c === pickedColor ? " active" : "") + '" style="background:' + c + '" data-c="' + c + '" aria-label="Colour"></button>').join("");
+            }
+
+            function renderPresence() {
+                const mode = $("pStatus").value;
+                const showLast = $("pShowLast").checked;
+                const last = (profile && Number(profile.lastActiveAt)) || 0;
+                const dot = $("pfpDot");
+                let shown;
+                let key;
+                if (mode === "hidden") {
+                    shown = "Invisible. Nobody can see when you are online or when you were last active, and your activity is not recorded.";
+                    key = "hidden";
+                } else if (mode === "busy") {
+                    shown = "Others see you as <b>Do not disturb</b>.";
+                    key = "busy";
+                } else if (mode === "away") {
+                    shown = "Others see you as <b>Away</b>.";
+                    key = "away";
+                } else {
+                    shown = "Others see <b>Active now</b> while you are on the site";
+                    shown += showLast ? ", then when you were last active." : ", then Offline.";
+                    key = "online";
+                }
+                let mine = "";
+                if (mode !== "hidden") mine = last ? "<br />Last active: <b>" + (Date.now() - last < ACTIVE_MS ? "now" : agoText(last)) + "</b>" : "<br />Last active: <b>not recorded yet</b>";
+                $("presenceBox").innerHTML = shown + mine;
+                dot.className = "pfp-dot " + key;
+            }
+
+            $("swatches").addEventListener("click", (e) => {
+                const b = e.target.closest(".swatch");
+                if (!b || b.disabled) return;
+                pickedColor = b.dataset.c;
+                renderSwatches();
+                renderPfp();
+            });
+            $("pBio").addEventListener("input", () => ($("pBioCount").textContent = $("pBio").value.length + " / 300"));
+            $("pName").addEventListener("input", renderPfp);
+            $("pMc").addEventListener("input", renderPfp);
+            $("pStatus").addEventListener("change", renderPresence);
+            $("pShowLast").addEventListener("change", renderPresence);
+            $("pfpInput").addEventListener("change", (e) => {
+                const f = e.target.files[0];
+                e.target.value = "";
+                if (!f) return;
+                if (!/^image\/(png|jpeg|gif|webp)$/.test(f.type)) {
+                    setMsg("profileMsg", "Pick a PNG, JPG, GIF or WebP image.");
+                    return;
+                }
+                if (f.size > 10 * 1024 * 1024) {
+                    setMsg("profileMsg", "That picture is over 10 MB.");
+                    return;
+                }
+                pfpFile = f;
+                pfpRemoved = false;
+                if (pfpPreviewUrl) URL.revokeObjectURL(pfpPreviewUrl);
+                pfpPreviewUrl = URL.createObjectURL(f);
+                setMsg("profileMsg", "");
+                renderPfp();
+            });
+
+            window.removePfp = function () {
+                pfpFile = null;
+                if (pfpPreviewUrl) URL.revokeObjectURL(pfpPreviewUrl);
+                pfpPreviewUrl = null;
+                pfpRemoved = true;
+                renderPfp();
+            };
+
+            async function squarePfp(file) {
+                if (file.type === "image/gif") return file;
+                const bmp = await createImageBitmap(file);
+                const side = Math.min(bmp.width, bmp.height);
+                const size = Math.min(320, side);
+                const canvas = document.createElement("canvas");
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext("2d");
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+                const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
+                if (!blob) return file;
+                return new File([blob], "avatar.png", { type: "image/png" });
+            }
+
+            window.saveProfile = async function () {
+                const name = $("pName").value.trim().replace(/\s+/g, " ");
+                const mc = $("pMc").value.trim();
+                setMsg("profileMsg", "");
+                if (!user || !user.isVerified) {
+                    setMsg("profileMsg", "Verify your email first.");
+                    return;
+                }
+                if (name.length < 3 || name.length > 24) {
+                    setMsg("profileMsg", "Username must be 3 to 24 characters.");
+                    return;
+                }
+                if (!/^[A-Za-z0-9_ .-]+$/.test(name)) {
+                    setMsg("profileMsg", "Use letters, numbers, spaces, dots, dashes or underscores in your username.");
+                    return;
+                }
+                if (mc && !/^[A-Za-z0-9_]{2,32}$/.test(mc)) {
+                    setMsg("profileMsg", "That Minecraft username does not look right.");
+                    return;
+                }
+                const btn = $("saveProfileBtn");
+                btn.disabled = true;
+                let uploaded = null;
+                try {
+                    const all = await hub.list(PROFILES);
+                    const taken = (Array.isArray(all) ? all : []).find((p) => p.id !== user.id && String(p.displayName || "").toLowerCase() === name.toLowerCase());
+                    if (taken) {
+                        setMsg("profileMsg", "Someone already uses that username.");
+                        return;
+                    }
+                    const mode = $("pStatus").value;
+                    const data = {
+                        userId: user.id,
+                        displayName: name,
+                        mcName: mc,
+                        bio: $("pBio").value.trim().slice(0, 300),
+                        color: pickedColor,
+                        statusMode: mode,
+                        showLastActive: $("pShowLast").checked
+                    };
+                    if (mode === "hidden") data.lastActiveAt = 0;
+                    else data.lastActiveAt = Date.now();
+                    const oldFile = profile && profile.avatarFile;
+                    if (pfpFile) {
+                        btn.textContent = "Uploading picture";
+                        const f = await squarePfp(pfpFile);
+                        if (f.size > hub.MAX_UPLOAD_BYTES) throw { error: "That picture is too large." };
+                        const res = await bread.files.upload(f);
+                        uploaded = res.filename;
+                        data.avatarUrl = res.fullUrl || bread.files.url(res.filename);
+                        data.avatarFile = res.filename;
+                    } else if (pfpRemoved) {
+                        data.avatarUrl = "";
+                        data.avatarFile = "";
+                    }
+                    btn.textContent = "Saving";
+                    const col = bread.collection(PROFILES);
+                    if (profile) {
+                        try {
+                            await col.update(user.id, data);
+                        } catch (e) {
+                            if (e && e.status === 404) await col.create(data, user.id);
+                            else throw e;
+                        }
+                    } else {
+                        try {
+                            await col.create(data, user.id);
+                        } catch (e) {
+                            if (e && e.status === 409) await col.update(user.id, data);
+                            else throw e;
+                        }
+                    }
+                    uploaded = null;
+                    if (oldFile && (pfpFile || pfpRemoved)) {
+                        try {
+                            await bread.files.delete(oldFile);
+                        } catch (_) {}
+                    }
+                    profile = Object.assign({}, profile || {}, data);
+                    hub.refresh(PROFILES);
+                    fillProfile();
+                    setMsg("profileMsg", "Profile saved.", "ok");
+                    try {
+                        window.parent.postMessage({ type: "afo-profile-saved" }, "*");
+                    } catch (_) {}
+                } catch (e) {
+                    if (uploaded) {
+                        try {
+                            await bread.files.delete(uploaded);
+                        } catch (_) {}
+                    }
+                    const msg = e && e.status === 403 ? "Not allowed. Make sure your email is verified." : hub.errorText(e);
+                    setMsg("profileMsg", msg);
+                } finally {
+                    btn.disabled = !user || !user.isVerified;
+                    btn.textContent = profile ? "Save profile" : "Create profile";
+                }
+            };
+
+            setInterval(() => {
+                if (user && !document.hidden && $("panelAccount").classList.contains("visible")) renderPresence();
+            }, 30000);
+
             function renderAccount() {
                 document.getElementById("accEmail").textContent = user.email || "";
                 const v = document.getElementById("accVerified");
@@ -411,6 +914,8 @@
                 document.getElementById("accSince").textContent = since && !isNaN(since) ? since.toLocaleDateString() : "";
                 setMsg("accMsg", "");
                 showPanel("panelAccount");
+                fillProfile();
+                loadProfile();
                 checkApproval();
             }
 
