@@ -1,0 +1,3663 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Social | AllForOne SMP</title>
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.github.io/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Spectral:wght@600;700&family=Bebas+Neue&display=swap"
+            rel="stylesheet" />
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme";
+                function getStored() {
+                    try {
+                        return localStorage.getItem(STORAGE_KEY);
+                    } catch (_) {
+                        return null;
+                    }
+                }
+                function setStored(v) {
+                    try {
+                        localStorage.setItem(STORAGE_KEY, v);
+                    } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                }
+                apply(getStored() || "light");
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+        <style>
+            :root {
+                --primary-blue: #4a90e2;
+                --light-blue: #e8f4f8;
+                --lighter-blue: #f5fbfd;
+                --dark-blue: #2c5f8d;
+                --text-dark: #1a2332;
+                --text-medium: #4a5568;
+                --text-light: #718096;
+                --border-color: #d4e8f0;
+                --white: #ffffff;
+                --error: #e74c3c;
+                --success: #27ae60;
+                --gold: #e0a100;
+                --like: #e5484d;
+                --ann-bg: linear-gradient(135deg, #fff7e0 0%, #ffeec2 100%);
+                --ann-border: #f0c454;
+                --ann-text: #7a5200;
+            }
+            :root[data-theme="dark"] {
+                --error: #ff6b5b;
+                --success: #3ecf7e;
+                --gold: #f5c04a;
+                --like: #ff6b70;
+                --ann-bg: linear-gradient(135deg, #2b2413 0%, #2f2610 100%);
+                --ann-border: #8c6d1f;
+                --ann-text: #f5d58a;
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: "DM Sans", sans-serif;
+                color: var(--text-dark);
+                min-height: 100vh;
+                line-height: 1.55;
+            }
+            button {
+                font-family: inherit;
+            }
+            input,
+            textarea,
+            select {
+                font-family: inherit;
+                font-size: 0.95rem;
+                width: 100%;
+                padding: 0.7rem 0.9rem;
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                background: var(--lighter-blue);
+                color: var(--text-dark);
+            }
+            textarea {
+                resize: vertical;
+                min-height: 90px;
+                line-height: 1.5;
+            }
+            input:focus,
+            textarea:focus,
+            select:focus {
+                outline: none;
+                border-color: var(--primary-blue);
+            }
+            label.field {
+                display: block;
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: var(--text-medium);
+                margin: 0.8rem 0 0.35rem;
+            }
+            .hero {
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 2.5rem 1.25rem 1rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .hero h1 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 3.2rem;
+                letter-spacing: 0.02em;
+                color: var(--primary-blue);
+                line-height: 1;
+            }
+            .hero p {
+                color: var(--text-medium);
+                margin-top: 0.35rem;
+            }
+            .hero-actions {
+                display: flex;
+                gap: 0.6rem;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .layout {
+                max-width: 1240px;
+                margin: 0 auto;
+                padding: 0 1.25rem 4rem;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 320px;
+                gap: 1.5rem;
+                align-items: start;
+            }
+            @media (max-width: 980px) {
+                .layout {
+                    grid-template-columns: 1fr;
+                }
+                .sidebar {
+                    order: -1;
+                }
+                .sidebar .side-hide-mobile {
+                    display: none;
+                }
+            }
+            .card {
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 18px;
+                padding: 1.25rem;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.4rem;
+                padding: 0.6rem 1.1rem;
+                border-radius: 10px;
+                border: 2px solid transparent;
+                font-size: 0.92rem;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--primary-blue);
+                color: #fff;
+                white-space: nowrap;
+                transition:
+                    transform 0.15s,
+                    opacity 0.15s;
+            }
+            .btn:hover {
+                opacity: 0.92;
+            }
+            .btn:active {
+                transform: scale(0.97);
+            }
+            .btn:disabled {
+                opacity: 0.55;
+                cursor: default;
+            }
+            .btn-outline {
+                background: var(--lighter-blue);
+                color: var(--text-medium);
+                border-color: var(--border-color);
+            }
+            .btn-danger {
+                background: var(--error);
+            }
+            .btn-gold {
+                background: var(--gold);
+                color: #231a00;
+            }
+            .btn-sm {
+                padding: 0.35rem 0.7rem;
+                font-size: 0.82rem;
+                border-radius: 8px;
+            }
+            .tabs {
+                display: flex;
+                gap: 0.35rem;
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                padding: 0.35rem;
+                margin-bottom: 1rem;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+            .tabs button {
+                flex: 1;
+                border: none;
+                background: none;
+                padding: 0.6rem 0.9rem;
+                border-radius: 10px;
+                font-size: 0.93rem;
+                font-weight: 700;
+                color: var(--text-medium);
+                cursor: pointer;
+                white-space: nowrap;
+            }
+            .tabs button.active {
+                background: var(--primary-blue);
+                color: #fff;
+            }
+            .toolbar {
+                display: flex;
+                gap: 0.6rem;
+                flex-wrap: wrap;
+                margin-bottom: 1rem;
+                align-items: center;
+            }
+            .toolbar input {
+                flex: 1 1 220px;
+                width: auto;
+            }
+            .toolbar select {
+                width: auto;
+                flex: 0 0 auto;
+            }
+            .chips {
+                display: flex;
+                gap: 0.4rem;
+                flex-wrap: wrap;
+                margin-bottom: 1rem;
+            }
+            .chip {
+                border: 1px solid var(--border-color);
+                background: var(--white);
+                color: var(--text-medium);
+                padding: 0.35rem 0.8rem;
+                border-radius: 999px;
+                font-size: 0.83rem;
+                font-weight: 700;
+                cursor: pointer;
+            }
+            .chip.active {
+                color: #fff;
+            }
+            .tag {
+                display: inline-block;
+                font-size: 0.78rem;
+                font-weight: 700;
+                color: var(--primary-blue);
+                background: var(--light-blue);
+                border-radius: 999px;
+                padding: 0.12rem 0.6rem;
+                margin: 0 0.3rem 0.3rem 0;
+                cursor: pointer;
+                border: none;
+            }
+            .composer-trigger {
+                display: flex;
+                gap: 0.8rem;
+                align-items: center;
+                margin-bottom: 1rem;
+                cursor: pointer;
+            }
+            .composer-trigger .fake-input {
+                flex: 1;
+                padding: 0.75rem 1rem;
+                border-radius: 999px;
+                border: 2px solid var(--border-color);
+                background: var(--lighter-blue);
+                color: var(--text-light);
+            }
+            .avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 12px;
+                flex: 0 0 auto;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                color: #fff;
+                font-size: 1rem;
+                overflow: hidden;
+                background: var(--primary-blue);
+            }
+            .avatar img {
+                width: 100%;
+                height: 100%;
+                image-rendering: pixelated;
+                object-fit: cover;
+            }
+            .avatar.sm {
+                width: 30px;
+                height: 30px;
+                border-radius: 9px;
+                font-size: 0.8rem;
+            }
+            .avatar.lg {
+                width: 72px;
+                height: 72px;
+                border-radius: 18px;
+                font-size: 1.8rem;
+            }
+            .post {
+                margin-bottom: 1rem;
+                position: relative;
+                transition: box-shadow 0.3s;
+            }
+            .post.flash {
+                box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-blue) 45%, transparent);
+            }
+            .post.announcement {
+                background: var(--ann-bg);
+                border: 2px solid var(--ann-border);
+            }
+            .post.announcement .post-title {
+                color: var(--ann-text);
+            }
+            .post.announcement.level-critical {
+                border-color: var(--error);
+                background: linear-gradient(135deg, color-mix(in srgb, var(--error) 12%, var(--white)) 0%, var(--white) 100%);
+            }
+            .post.announcement.level-critical .post-title {
+                color: var(--error);
+            }
+            .post.announcement.level-info {
+                border-color: var(--primary-blue);
+                background: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            }
+            .post.announcement.level-info .post-title {
+                color: var(--primary-blue);
+            }
+            .post.pinned:not(.announcement) {
+                border: 2px solid color-mix(in srgb, var(--primary-blue) 55%, var(--border-color));
+            }
+            .ribbon {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.3rem;
+                font-size: 0.72rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                padding: 0.2rem 0.6rem;
+                border-radius: 6px;
+                background: var(--ann-border);
+                color: #2a1d00;
+                margin-right: 0.35rem;
+            }
+            .ribbon.blue {
+                background: var(--primary-blue);
+                color: #fff;
+            }
+            .ribbon.red {
+                background: var(--error);
+                color: #fff;
+            }
+            .ribbon.grey {
+                background: var(--border-color);
+                color: var(--text-medium);
+            }
+            .post-head {
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+            }
+            .post-meta {
+                flex: 1;
+                min-width: 0;
+            }
+            .author {
+                font-weight: 700;
+                color: var(--text-dark);
+                cursor: pointer;
+                background: none;
+                border: none;
+                font-size: 0.98rem;
+                padding: 0;
+            }
+            .author:hover {
+                text-decoration: underline;
+            }
+            .admin-badge {
+                font-size: 0.68rem;
+                font-weight: 800;
+                background: var(--error);
+                color: #fff;
+                border-radius: 5px;
+                padding: 0.05rem 0.4rem;
+                margin-left: 0.3rem;
+                vertical-align: middle;
+            }
+            .sub-meta {
+                color: var(--text-light);
+                font-size: 0.82rem;
+            }
+            .kind-pill {
+                font-size: 0.72rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                padding: 0.18rem 0.55rem;
+                border-radius: 6px;
+                background: var(--light-blue);
+                color: var(--primary-blue);
+                white-space: nowrap;
+            }
+            .kind-pill.build {
+                background: rgba(39, 174, 96, 0.14);
+                color: var(--success);
+            }
+            .kind-pill.poll {
+                background: rgba(155, 89, 182, 0.15);
+                color: #9b59b6;
+            }
+            .kind-pill.event {
+                background: rgba(230, 126, 34, 0.15);
+                color: #e67e22;
+            }
+            .kind-pill.challenge {
+                background: rgba(224, 161, 0, 0.16);
+                color: var(--gold);
+            }
+            .post-title {
+                font-family: "Spectral", serif;
+                font-size: 1.35rem;
+                margin: 0.7rem 0 0.25rem;
+                line-height: 1.25;
+                overflow-wrap: anywhere;
+            }
+            .post-body {
+                color: var(--text-medium);
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            .post-body.clamped {
+                display: -webkit-box;
+                -webkit-line-clamp: 6;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            .read-more {
+                background: none;
+                border: none;
+                color: var(--primary-blue);
+                font-weight: 700;
+                cursor: pointer;
+                font-size: 0.88rem;
+                padding: 0.2rem 0;
+            }
+            .post-body a,
+            .comment-body a {
+                color: var(--primary-blue);
+            }
+            .mention {
+                color: var(--primary-blue);
+                font-weight: 700;
+            }
+            .build-info {
+                display: flex;
+                gap: 1rem;
+                flex-wrap: wrap;
+                font-size: 0.85rem;
+                color: var(--text-medium);
+                margin-top: 0.6rem;
+            }
+            .build-info b {
+                color: var(--text-dark);
+            }
+            .gallery {
+                display: grid;
+                gap: 6px;
+                margin-top: 0.85rem;
+                border-radius: 14px;
+                overflow: hidden;
+            }
+            .gallery.n1 {
+                grid-template-columns: 1fr;
+            }
+            .gallery.n2 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .gallery.n3 {
+                grid-template-columns: 2fr 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+            .gallery.n3 .g-item:first-child {
+                grid-row: span 2;
+            }
+            .gallery.n4 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .g-item {
+                position: relative;
+                background: var(--light-blue);
+                cursor: zoom-in;
+                aspect-ratio: 16 / 10;
+                overflow: hidden;
+            }
+            .gallery.n1 .g-item {
+                aspect-ratio: auto;
+                max-height: 520px;
+            }
+            .gallery.n3 .g-item:first-child {
+                aspect-ratio: auto;
+            }
+            .g-item img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .gallery.n1 .g-item img {
+                max-height: 520px;
+                object-fit: contain;
+                background: #000;
+            }
+            .g-more {
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.55);
+                color: #fff;
+                font-size: 1.8rem;
+                font-weight: 700;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .post-actions {
+                display: flex;
+                gap: 0.35rem;
+                margin-top: 0.9rem;
+                padding-top: 0.7rem;
+                border-top: 1px solid var(--border-color);
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .act {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                border: none;
+                background: none;
+                color: var(--text-medium);
+                font-weight: 700;
+                font-size: 0.87rem;
+                padding: 0.45rem 0.7rem;
+                border-radius: 9px;
+                cursor: pointer;
+            }
+            .act:hover {
+                background: var(--lighter-blue);
+            }
+            .act svg {
+                width: 18px;
+                height: 18px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+            .act.liked {
+                color: var(--like);
+            }
+            .act.liked svg {
+                fill: currentColor;
+            }
+            .act.saved {
+                color: var(--gold);
+            }
+            .act.saved svg {
+                fill: currentColor;
+            }
+            .act.spacer {
+                margin-left: auto;
+            }
+            .menu-wrap {
+                position: relative;
+            }
+            .menu {
+                position: absolute;
+                right: 0;
+                top: calc(100% + 4px);
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+                min-width: 190px;
+                padding: 0.35rem;
+                z-index: 30;
+                display: none;
+            }
+            .menu.open {
+                display: block;
+            }
+            .menu button {
+                display: block;
+                width: 100%;
+                text-align: left;
+                border: none;
+                background: none;
+                padding: 0.55rem 0.75rem;
+                border-radius: 8px;
+                color: var(--text-dark);
+                font-size: 0.9rem;
+                cursor: pointer;
+            }
+            .menu button:hover {
+                background: var(--lighter-blue);
+            }
+            .menu button.danger {
+                color: var(--error);
+            }
+            .poll {
+                margin-top: 0.9rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .poll-opt {
+                position: relative;
+                border: 2px solid var(--border-color);
+                border-radius: 11px;
+                padding: 0.65rem 0.9rem;
+                cursor: pointer;
+                overflow: hidden;
+                background: var(--white);
+                text-align: left;
+                color: var(--text-dark);
+                font-size: 0.95rem;
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                width: 100%;
+            }
+            .poll-opt:hover:not(:disabled) {
+                border-color: var(--primary-blue);
+            }
+            .poll-opt:disabled {
+                cursor: default;
+            }
+            .poll-opt.mine {
+                border-color: var(--primary-blue);
+            }
+            .poll-opt .bar {
+                position: absolute;
+                inset: 0 auto 0 0;
+                background: color-mix(in srgb, var(--primary-blue) 16%, transparent);
+                transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+                z-index: 0;
+            }
+            .poll-opt.winner .bar {
+                background: color-mix(in srgb, var(--success) 22%, transparent);
+            }
+            .poll-opt span {
+                position: relative;
+                z-index: 1;
+            }
+            .poll-opt .label {
+                flex: 1;
+                font-weight: 600;
+                overflow-wrap: anywhere;
+            }
+            .poll-opt .pct {
+                font-weight: 800;
+                color: var(--text-medium);
+            }
+            .poll-opt .check {
+                width: 18px;
+                height: 18px;
+                border: 2px solid var(--border-color);
+                border-radius: 50%;
+                flex: 0 0 auto;
+            }
+            .poll-opt.multi .check {
+                border-radius: 5px;
+            }
+            .poll-opt.mine .check {
+                background: var(--primary-blue);
+                border-color: var(--primary-blue);
+            }
+            .poll-foot {
+                font-size: 0.83rem;
+                color: var(--text-light);
+                display: flex;
+                gap: 0.8rem;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .event-box {
+                margin-top: 0.9rem;
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                padding: 0.9rem;
+                flex-wrap: wrap;
+            }
+            .cal {
+                width: 62px;
+                text-align: center;
+                border-radius: 12px;
+                overflow: hidden;
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                flex: 0 0 auto;
+            }
+            .cal .m {
+                background: #e67e22;
+                color: #fff;
+                font-size: 0.72rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                padding: 0.15rem 0;
+            }
+            .cal .d {
+                font-size: 1.5rem;
+                font-weight: 800;
+                padding: 0.15rem 0;
+            }
+            .event-info {
+                flex: 1;
+                min-width: 180px;
+                font-size: 0.9rem;
+                color: var(--text-medium);
+            }
+            .event-info b {
+                color: var(--text-dark);
+            }
+            .countdown {
+                font-weight: 800;
+                color: #e67e22;
+            }
+            .rsvp {
+                display: flex;
+                gap: 0.4rem;
+                flex-wrap: wrap;
+            }
+            .rsvp .btn.on {
+                background: #e67e22;
+                color: #fff;
+                border-color: #e67e22;
+            }
+            .comments {
+                margin-top: 0.8rem;
+                border-top: 1px solid var(--border-color);
+                padding-top: 0.8rem;
+            }
+            .comment {
+                display: flex;
+                gap: 0.6rem;
+                margin-bottom: 0.75rem;
+            }
+            .comment-main {
+                flex: 1;
+                min-width: 0;
+            }
+            .comment-bubble {
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                border-radius: 4px 14px 14px 14px;
+                padding: 0.55rem 0.8rem;
+            }
+            .comment-body {
+                font-size: 0.92rem;
+                color: var(--text-medium);
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            .comment-tools {
+                display: flex;
+                gap: 0.8rem;
+                font-size: 0.78rem;
+                color: var(--text-light);
+                margin: 0.2rem 0 0 0.3rem;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+            .comment-tools button {
+                background: none;
+                border: none;
+                color: var(--text-light);
+                font-weight: 700;
+                font-size: 0.78rem;
+                cursor: pointer;
+                padding: 0;
+            }
+            .comment-tools button:hover {
+                color: var(--primary-blue);
+            }
+            .comment-tools button.liked {
+                color: var(--like);
+            }
+            .replies {
+                margin-left: 2.4rem;
+            }
+            .comment-form {
+                display: flex;
+                gap: 0.5rem;
+                align-items: flex-start;
+                margin-top: 0.4rem;
+            }
+            .comment-form textarea {
+                min-height: 42px;
+                height: 42px;
+                padding: 0.55rem 0.8rem;
+                font-size: 0.9rem;
+                resize: none;
+            }
+            .locked-note {
+                font-size: 0.85rem;
+                color: var(--text-light);
+                font-style: italic;
+                margin-top: 0.4rem;
+            }
+            .side-card {
+                margin-bottom: 1rem;
+            }
+            .side-card h3 {
+                font-family: "Bebas Neue", sans-serif;
+                font-size: 1.35rem;
+                letter-spacing: 0.03em;
+                color: var(--primary-blue);
+                margin-bottom: 0.6rem;
+            }
+            .me-card {
+                display: flex;
+                gap: 0.8rem;
+                align-items: center;
+            }
+            .me-stats {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.4rem;
+                margin-top: 0.9rem;
+                text-align: center;
+            }
+            .me-stats div {
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                border-radius: 10px;
+                padding: 0.45rem 0.2rem;
+            }
+            .me-stats b {
+                display: block;
+                font-size: 1.15rem;
+            }
+            .me-stats span {
+                font-size: 0.72rem;
+                color: var(--text-light);
+                text-transform: uppercase;
+                font-weight: 700;
+            }
+            .rank-row {
+                display: flex;
+                align-items: center;
+                gap: 0.6rem;
+                padding: 0.45rem 0;
+                border-bottom: 1px solid var(--border-color);
+                cursor: pointer;
+            }
+            .rank-row:last-child {
+                border-bottom: none;
+            }
+            .rank-num {
+                width: 22px;
+                font-weight: 800;
+                color: var(--text-light);
+                text-align: center;
+            }
+            .rank-row:nth-child(1) .rank-num {
+                color: var(--gold);
+            }
+            .rank-name {
+                flex: 1;
+                font-weight: 600;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .rank-score {
+                font-size: 0.82rem;
+                color: var(--text-light);
+                font-weight: 700;
+            }
+            .mini-item {
+                padding: 0.5rem 0;
+                border-bottom: 1px solid var(--border-color);
+                cursor: pointer;
+                font-size: 0.9rem;
+            }
+            .mini-item:last-child {
+                border-bottom: none;
+            }
+            .mini-item b {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .mini-item span {
+                font-size: 0.8rem;
+                color: var(--text-light);
+            }
+            .muted {
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+            .empty {
+                text-align: center;
+                padding: 3rem 1rem;
+                color: var(--text-light);
+            }
+            .empty h3 {
+                font-family: "Spectral", serif;
+                color: var(--text-medium);
+                margin-bottom: 0.3rem;
+            }
+            .spinner {
+                width: 34px;
+                height: 34px;
+                border: 3px solid var(--border-color);
+                border-top-color: var(--primary-blue);
+                border-radius: 50%;
+                margin: 2rem auto;
+                animation: spin 0.8s linear infinite;
+            }
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .gallery-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 0.8rem;
+            }
+            .gal-card {
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 14px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: transform 0.2s;
+            }
+            .gal-card:hover {
+                transform: translateY(-3px);
+            }
+            .gal-card .img {
+                aspect-ratio: 4 / 3;
+                background: var(--light-blue);
+                position: relative;
+            }
+            .gal-card img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+            .gal-card .count {
+                position: absolute;
+                top: 8px;
+                right: 8px;
+                background: rgba(0, 0, 0, 0.6);
+                color: #fff;
+                font-size: 0.75rem;
+                font-weight: 700;
+                border-radius: 6px;
+                padding: 0.1rem 0.45rem;
+            }
+            .gal-card .cap {
+                padding: 0.6rem 0.75rem;
+            }
+            .gal-card .cap b {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .gal-card .cap span {
+                font-size: 0.8rem;
+                color: var(--text-light);
+            }
+            .member-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+                gap: 0.8rem;
+            }
+            .member {
+                display: flex;
+                gap: 0.75rem;
+                align-items: center;
+                cursor: pointer;
+            }
+            .member .info {
+                min-width: 0;
+            }
+            .member .info b {
+                display: block;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .member .info span {
+                font-size: 0.8rem;
+                color: var(--text-light);
+            }
+            .modal-back {
+                position: fixed;
+                inset: 0;
+                background: rgba(8, 15, 28, 0.55);
+                display: none;
+                align-items: flex-start;
+                justify-content: center;
+                z-index: 100;
+                padding: 2rem 1rem;
+                overflow-y: auto;
+            }
+            .modal-back.open {
+                display: flex;
+            }
+            .modal {
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 20px;
+                width: 100%;
+                max-width: 620px;
+                padding: 1.5rem;
+                position: relative;
+                animation: pop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            @keyframes pop {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px) scale(0.98);
+                }
+                to {
+                    opacity: 1;
+                    transform: none;
+                }
+            }
+            .modal h2 {
+                font-family: "Spectral", serif;
+                color: var(--primary-blue);
+                font-size: 1.5rem;
+                margin-bottom: 0.3rem;
+            }
+            .modal-close {
+                position: absolute;
+                top: 0.9rem;
+                right: 0.9rem;
+                background: var(--lighter-blue);
+                border: 1px solid var(--border-color);
+                width: 34px;
+                height: 34px;
+                border-radius: 10px;
+                cursor: pointer;
+                color: var(--text-medium);
+                font-size: 1rem;
+            }
+            .kind-picker {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+                gap: 0.45rem;
+                margin: 0.9rem 0 0.4rem;
+            }
+            .kind-picker button {
+                border: 2px solid var(--border-color);
+                background: var(--lighter-blue);
+                border-radius: 12px;
+                padding: 0.6rem 0.4rem;
+                cursor: pointer;
+                font-weight: 700;
+                color: var(--text-medium);
+                font-size: 0.88rem;
+            }
+            .kind-picker button small {
+                display: block;
+                font-weight: 500;
+                font-size: 0.72rem;
+                color: var(--text-light);
+            }
+            .kind-picker button.active {
+                border-color: var(--primary-blue);
+                color: var(--primary-blue);
+                background: var(--light-blue);
+            }
+            .kind-picker button.ann.active {
+                border-color: var(--ann-border);
+                background: var(--ann-bg);
+                color: var(--ann-text);
+            }
+            .drop {
+                border: 2px dashed var(--border-color);
+                border-radius: 14px;
+                padding: 1.2rem;
+                text-align: center;
+                cursor: pointer;
+                color: var(--text-light);
+                background: var(--lighter-blue);
+                font-size: 0.9rem;
+            }
+            .drop.drag {
+                border-color: var(--primary-blue);
+                color: var(--primary-blue);
+            }
+            .thumbs {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+                gap: 0.45rem;
+                margin-top: 0.6rem;
+            }
+            .thumb {
+                position: relative;
+                aspect-ratio: 1;
+                border-radius: 10px;
+                overflow: hidden;
+                background: var(--light-blue);
+            }
+            .thumb img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+            .thumb button {
+                position: absolute;
+                top: 4px;
+                right: 4px;
+                width: 22px;
+                height: 22px;
+                border-radius: 6px;
+                border: none;
+                background: rgba(0, 0, 0, 0.65);
+                color: #fff;
+                cursor: pointer;
+                font-size: 0.75rem;
+            }
+            .thumb .cover {
+                position: absolute;
+                left: 4px;
+                bottom: 4px;
+                font-size: 0.65rem;
+                font-weight: 800;
+                background: var(--primary-blue);
+                color: #fff;
+                border-radius: 5px;
+                padding: 0.05rem 0.35rem;
+            }
+            .opt-row {
+                display: flex;
+                gap: 0.4rem;
+                margin-bottom: 0.4rem;
+            }
+            .opt-row button {
+                flex: 0 0 auto;
+            }
+            .row2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0.6rem;
+            }
+            @media (max-width: 520px) {
+                .row2 {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .check-row {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                margin-top: 0.7rem;
+                font-size: 0.9rem;
+                color: var(--text-medium);
+            }
+            .check-row input {
+                width: auto;
+            }
+            .modal-foot {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.6rem;
+                margin-top: 1.2rem;
+                flex-wrap: wrap;
+            }
+            .counter {
+                font-size: 0.8rem;
+                color: var(--text-light);
+            }
+            .msg {
+                font-size: 0.9rem;
+                margin-top: 0.6rem;
+                min-height: 1.2em;
+            }
+            .msg.error {
+                color: var(--error);
+            }
+            .msg.ok {
+                color: var(--success);
+            }
+            .color-row {
+                display: flex;
+                gap: 0.45rem;
+                flex-wrap: wrap;
+            }
+            .swatch {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                border: 3px solid transparent;
+                cursor: pointer;
+            }
+            .swatch.active {
+                border-color: var(--text-dark);
+            }
+            .lightbox {
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.92);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 200;
+                flex-direction: column;
+            }
+            .lightbox.open {
+                display: flex;
+            }
+            .lightbox img {
+                max-width: 92vw;
+                max-height: 82vh;
+                border-radius: 8px;
+                object-fit: contain;
+            }
+            .lb-btn {
+                position: absolute;
+                background: rgba(255, 255, 255, 0.12);
+                border: none;
+                color: #fff;
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                cursor: pointer;
+                font-size: 1.3rem;
+            }
+            .lb-btn:hover {
+                background: rgba(255, 255, 255, 0.25);
+            }
+            .lb-prev {
+                left: 1rem;
+                top: 50%;
+            }
+            .lb-next {
+                right: 1rem;
+                top: 50%;
+            }
+            .lb-close {
+                top: 1rem;
+                right: 1rem;
+            }
+            .lb-cap {
+                color: #ddd;
+                margin-top: 0.8rem;
+                font-size: 0.9rem;
+                text-align: center;
+                padding: 0 1rem;
+            }
+            .toast-wrap {
+                position: fixed;
+                bottom: 1.2rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 300;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+                pointer-events: none;
+            }
+            .toast {
+                background: var(--text-dark);
+                color: var(--white);
+                padding: 0.65rem 1.1rem;
+                border-radius: 10px;
+                font-size: 0.9rem;
+                font-weight: 600;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+                animation: pop 0.2s ease;
+            }
+            .toast.error {
+                background: var(--error);
+                color: #fff;
+            }
+            .new-pill {
+                position: fixed;
+                top: 1rem;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 50;
+                display: none;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+                border-radius: 999px;
+            }
+            .new-pill.show {
+                display: inline-flex;
+            }
+            .signin-banner {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                margin-bottom: 1rem;
+            }
+            .report-item {
+                border: 1px solid var(--border-color);
+                border-radius: 12px;
+                padding: 0.7rem 0.85rem;
+                margin-bottom: 0.5rem;
+                font-size: 0.9rem;
+            }
+            .report-item .tools {
+                display: flex;
+                gap: 0.4rem;
+                margin-top: 0.5rem;
+                flex-wrap: wrap;
+            }
+            .profile-head {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                margin-bottom: 1rem;
+            }
+            .profile-head .info b {
+                font-size: 1.3rem;
+                font-family: "Spectral", serif;
+            }
+            .profile-bio {
+                color: var(--text-medium);
+                white-space: pre-wrap;
+                margin-bottom: 1rem;
+                overflow-wrap: anywhere;
+            }
+            .badges {
+                display: flex;
+                gap: 0.35rem;
+                flex-wrap: wrap;
+                margin: 0.3rem 0 0.8rem;
+            }
+            .badge {
+                font-size: 0.72rem;
+                font-weight: 800;
+                padding: 0.18rem 0.55rem;
+                border-radius: 6px;
+                background: var(--light-blue);
+                color: var(--primary-blue);
+            }
+            .badge.gold {
+                background: color-mix(in srgb, var(--gold) 20%, transparent);
+                color: var(--gold);
+            }
+            .badge.green {
+                background: rgba(39, 174, 96, 0.14);
+                color: var(--success);
+            }
+            .badge.purple {
+                background: rgba(155, 89, 182, 0.15);
+                color: #9b59b6;
+            }
+            .hidden {
+                display: none !important;
+            }
+            .edited {
+                font-style: italic;
+            }
+        </style>
+        <link rel="stylesheet" href="/css/refresh.css" />
+    </head>
+    <body class="afo-page">
+        <button class="btn new-pill" id="newPill" onclick="showNewPosts()"></button>
+
+        <div class="hero">
+            <div>
+                <h1>Social</h1>
+                <p>Show off your builds, vote on server decisions and keep up with the community.</p>
+            </div>
+            <div class="hero-actions" id="heroActions"></div>
+        </div>
+
+        <div class="layout">
+            <main>
+                <div class="tabs" id="viewTabs">
+                    <button data-view="feed" class="active">Feed</button>
+                    <button data-view="gallery">Build Gallery</button>
+                    <button data-view="votes">Votes</button>
+                    <button data-view="events">Events</button>
+                    <button data-view="members">Members</button>
+                    <button data-view="reports" class="hidden" id="reportsTab">Reports</button>
+                </div>
+
+                <div id="signinBanner" class="card signin-banner hidden">
+                    <div>
+                        <b>Sign in to join in.</b>
+                        <div class="muted">You need an AllForOne account to post, comment, like and vote.</div>
+                    </div>
+                    <button class="btn" onclick="goSignIn()">Sign In</button>
+                </div>
+
+                <div id="composerTrigger" class="card composer-trigger hidden" onclick="openComposer()">
+                    <div class="avatar" id="composerAvatar"></div>
+                    <div class="fake-input">Share a build, start a vote or post something...</div>
+                </div>
+
+                <div id="feedControls">
+                    <div class="toolbar">
+                        <input type="search" id="searchInput" placeholder="Search posts, tags and people" />
+                        <select id="sortSelect">
+                            <option value="new">Newest</option>
+                            <option value="top">Most liked</option>
+                            <option value="hot">Trending</option>
+                            <option value="discussed">Most discussed</option>
+                            <option value="old">Oldest</option>
+                        </select>
+                    </div>
+                    <div class="chips" id="kindChips">
+                        <button class="chip active" data-kind="all">All</button>
+                        <button class="chip" data-kind="announcement">Announcements</button>
+                        <button class="chip" data-kind="build">Builds</button>
+                        <button class="chip" data-kind="poll">Votes</button>
+                        <button class="chip" data-kind="event">Events</button>
+                        <button class="chip" data-kind="challenge">Challenges</button>
+                        <button class="chip" data-kind="discussion">Discussions</button>
+                        <button class="chip" data-kind="saved">Saved</button>
+                        <button class="chip" data-kind="mine">My Posts</button>
+                    </div>
+                    <div id="activeFilter" class="chips hidden"></div>
+                </div>
+
+                <div id="viewArea"><div class="spinner"></div></div>
+            </main>
+
+            <aside class="sidebar">
+                <div class="card side-card" id="meCard"></div>
+                <div class="card side-card side-hide-mobile">
+                    <h3>Top Builders</h3>
+                    <div id="topBuilders" class="muted">No builds yet.</div>
+                </div>
+                <div class="card side-card side-hide-mobile">
+                    <h3>Open Votes</h3>
+                    <div id="openVotes" class="muted">No open votes.</div>
+                </div>
+                <div class="card side-card side-hide-mobile">
+                    <h3>Upcoming Events</h3>
+                    <div id="upcomingEvents" class="muted">No upcoming events.</div>
+                </div>
+                <div class="card side-card side-hide-mobile">
+                    <h3>Trending Tags</h3>
+                    <div id="trendingTags" class="muted">No tags yet.</div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="modal-back" id="composerModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('composerModal')" aria-label="Close">&#10005;</button>
+                <h2 id="composerTitle">New Post</h2>
+                <div class="kind-picker" id="kindPicker"></div>
+
+                <label class="field" for="cTitle">Title</label>
+                <input id="cTitle" maxlength="120" placeholder="Give it a title" />
+
+                <label class="field" for="cBody" id="cBodyLabel">Description</label>
+                <textarea id="cBody" maxlength="4000" rows="5" placeholder="Tell everyone about it"></textarea>
+                <div class="counter" id="cBodyCount">0 / 4000</div>
+
+                <div id="cBuildFields">
+                    <label class="field">Photos</label>
+                    <div class="drop" id="dropZone">
+                        Drop screenshots here or click to choose. Up to 8 images. Large photos are resized automatically.
+                    </div>
+                    <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+                    <div class="thumbs" id="thumbs"></div>
+                    <div class="row2" id="cBuildMeta">
+                        <div>
+                            <label class="field" for="cCoords">Coordinates</label>
+                            <input id="cCoords" maxlength="40" placeholder="e.g. 120 64 -340" />
+                        </div>
+                        <div>
+                            <label class="field" for="cDim">Dimension</label>
+                            <select id="cDim">
+                                <option value="">Not set</option>
+                                <option>Overworld</option>
+                                <option>Nether</option>
+                                <option>The End</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="cCollabWrap">
+                        <label class="field" for="cCollab">Built with</label>
+                        <input id="cCollab" maxlength="120" placeholder="Names of anyone who helped" />
+                    </div>
+                </div>
+
+                <div id="cPollFields">
+                    <label class="field">Options</label>
+                    <div id="pollOpts"></div>
+                    <button class="btn btn-outline btn-sm" id="addOptBtn" type="button" onclick="addPollOpt()">Add option</button>
+                    <div class="row2">
+                        <div>
+                            <label class="field" for="cPollEnd">Voting closes</label>
+                            <input type="datetime-local" id="cPollEnd" />
+                        </div>
+                        <div>
+                            <label class="field" for="cPollShow">Show results</label>
+                            <select id="cPollShow">
+                                <option value="after">After voting</option>
+                                <option value="always">Always</option>
+                                <option value="closed">Only when voting closes</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label class="check-row"><input type="checkbox" id="cPollMulti" /> Allow picking more than one option</label>
+                </div>
+
+                <div id="cEventFields">
+                    <div class="row2">
+                        <div>
+                            <label class="field" for="cEventStart">Starts</label>
+                            <input type="datetime-local" id="cEventStart" />
+                        </div>
+                        <div>
+                            <label class="field" for="cEventEnd">Ends</label>
+                            <input type="datetime-local" id="cEventEnd" />
+                        </div>
+                    </div>
+                    <label class="field" for="cEventLoc">Where</label>
+                    <input id="cEventLoc" maxlength="120" placeholder="e.g. Spawn, Discord voice, X 0 Z 0" />
+                </div>
+
+                <div id="cChallengeFields">
+                    <label class="field" for="cChallengeEnd">Submissions close</label>
+                    <input type="datetime-local" id="cChallengeEnd" />
+                    <label class="field" for="cChallengePrize">Prize</label>
+                    <input id="cChallengePrize" maxlength="120" placeholder="Optional" />
+                </div>
+
+                <div id="cAnnFields">
+                    <label class="field">Highlight</label>
+                    <div class="kind-picker" id="annLevel">
+                        <button type="button" data-level="normal" class="active">Standard<small>Gold</small></button>
+                        <button type="button" data-level="info">Info<small>Blue</small></button>
+                        <button type="button" data-level="critical">Important<small>Red</small></button>
+                    </div>
+                    <label class="check-row"><input type="checkbox" id="cAnnPin" checked /> Stick to the top of the page</label>
+                </div>
+
+                <label class="field" for="cTags">Tags</label>
+                <input id="cTags" maxlength="120" placeholder="Separate with commas, e.g. medieval, redstone, farm" />
+
+                <label class="check-row" id="cLockRow"><input type="checkbox" id="cLock" /> Turn off comments</label>
+
+                <div class="msg" id="composerMsg"></div>
+                <div class="modal-foot">
+                    <span class="counter" id="composerHint"></span>
+                    <div style="display: flex; gap: 0.5rem">
+                        <button class="btn btn-outline" onclick="closeModal('composerModal')">Cancel</button>
+                        <button class="btn" id="publishBtn" onclick="publishPost()">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-back" id="profileEditModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('profileEditModal')" aria-label="Close">&#10005;</button>
+                <h2>Your Social Profile</h2>
+                <p class="muted">This is how you show up on posts and comments. Your email is never shown.</p>
+                <label class="field" for="pName">Display name</label>
+                <input id="pName" maxlength="24" placeholder="3 to 24 characters" />
+                <label class="field" for="pMc">Minecraft username</label>
+                <input id="pMc" maxlength="32" placeholder="Shows your skin head as your picture" />
+                <label class="field" for="pBio">Bio</label>
+                <textarea id="pBio" maxlength="300" rows="3" placeholder="What do you like to build?"></textarea>
+                <label class="field">Colour</label>
+                <div class="color-row" id="colorRow"></div>
+                <div class="msg" id="profileMsg"></div>
+                <div class="modal-foot">
+                    <span></span>
+                    <div style="display: flex; gap: 0.5rem">
+                        <button class="btn btn-outline" onclick="closeModal('profileEditModal')">Cancel</button>
+                        <button class="btn" id="saveProfileBtn" onclick="saveProfile()">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-back" id="profileModal">
+            <div class="modal" id="profileModalBody"></div>
+        </div>
+
+        <div class="modal-back" id="reportModal">
+            <div class="modal">
+                <button class="modal-close" onclick="closeModal('reportModal')" aria-label="Close">&#10005;</button>
+                <h2>Report</h2>
+                <p class="muted">Admins will review this. Reports are private.</p>
+                <label class="field" for="reportReason">Reason</label>
+                <select id="reportReason">
+                    <option>Spam</option>
+                    <option>Rude or hateful</option>
+                    <option>Inappropriate image</option>
+                    <option>Breaks server rules</option>
+                    <option>Stolen build</option>
+                    <option>Other</option>
+                </select>
+                <label class="field" for="reportDetail">Details</label>
+                <textarea id="reportDetail" maxlength="500" rows="3" placeholder="Optional"></textarea>
+                <div class="msg" id="reportMsg"></div>
+                <div class="modal-foot">
+                    <span></span>
+                    <button class="btn btn-danger" onclick="submitReport()">Send Report</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="lightbox" id="lightbox">
+            <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close">&#10005;</button>
+            <button class="lb-btn lb-prev" onclick="lbStep(-1)" aria-label="Previous">&#8249;</button>
+            <img id="lbImg" alt="" />
+            <button class="lb-btn lb-next" onclick="lbStep(1)" aria-label="Next">&#8250;</button>
+            <div class="lb-cap" id="lbCap"></div>
+        </div>
+
+        <div class="toast-wrap" id="toasts"></div>
+
+        <script src="/js/afo-backend.js"></script>
+        <script>
+            "use strict";
+
+            const hub = window.AFO_HUB;
+            const C = {
+                posts: "social_posts",
+                comments: "social_comments",
+                reactions: "social_reactions",
+                votes: "social_votes",
+                profiles: "social_profiles",
+                reports: "social_reports"
+            };
+            const KINDS = {
+                build: { label: "Build", hint: "Show off something you made", body: "Describe your build" },
+                poll: { label: "Vote", hint: "Ask the community", body: "What is this vote about?" },
+                event: { label: "Event", hint: "Plan a meetup", body: "What is happening?" },
+                challenge: { label: "Challenge", hint: "Build contest", body: "Rules and theme" },
+                discussion: { label: "Discussion", hint: "Talk about anything", body: "What is on your mind?" },
+                announcement: { label: "Announcement", hint: "Admins only", body: "Announcement text" }
+            };
+            const COLORS = ["#4a90e2", "#27ae60", "#e67e22", "#9b59b6", "#e74c3c", "#16a085", "#d4a017", "#34495e", "#e84393", "#00a8cc"];
+            const MAX_IMAGES = 8;
+            const SAVED_KEY = "afo_social_saved";
+            const SEEN_KEY = "afo_social_seen";
+            const POST_COOLDOWN_MS = 20000;
+            const COMMENT_COOLDOWN_MS = 4000;
+
+            const ICON = {
+                heart: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+                comment: '<svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+                share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>',
+                bookmark: '<svg viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+                more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'
+            };
+
+            const state = {
+                bread: null,
+                user: null,
+                admin: false,
+                posts: [],
+                comments: [],
+                reactions: [],
+                votes: [],
+                profiles: [],
+                reports: [],
+                loaded: { posts: false },
+                view: "feed",
+                kind: "all",
+                sort: "new",
+                search: "",
+                tag: "",
+                author: "",
+                openComments: new Set(),
+                expanded: new Set(),
+                replyTo: {},
+                drafts: {},
+                editingComment: null,
+                pendingRender: false,
+                knownIds: null,
+                newIds: new Set(),
+                lastPostAt: 0,
+                lastCommentAt: 0,
+                shown: 15
+            };
+
+            const composer = { kind: "build", images: [], editingId: null, annLevel: "normal", reportTarget: null };
+            const lb = { list: [], i: 0, cap: "" };
+            let profileColor = COLORS[0];
+
+            function $(id) {
+                return document.getElementById(id);
+            }
+            function esc(s) {
+                return String(s == null ? "" : s)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+            function rich(s) {
+                let h = esc(s);
+                h = h.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, '<a href="$1" target="_blank" rel="noopener noreferrer nofollow">$1</a>');
+                h = h.replace(/\*\*([^*\n]+)\*\*/g, "<b>$1</b>");
+                h = h.replace(/(^|[\s(])\*([^*\n]+)\*/g, "$1<i>$2</i>");
+                h = h.replace(/(^|[\s(])@([A-Za-z0-9_]{2,24})/g, '$1<span class="mention">@$2</span>');
+                h = h.replace(/(^|[\s(])#([A-Za-z0-9_-]{2,30})/g, '$1<button class="tag" data-tag="$2">#$2</button>');
+                return h;
+            }
+            function ts(d) {
+                const t = Date.parse(d && (d.createdAt || d.created_at));
+                return isNaN(t) ? 0 : t;
+            }
+            function ago(t) {
+                if (!t) return "";
+                const s = Math.max(0, (Date.now() - t) / 1000);
+                if (s < 45) return "just now";
+                if (s < 3600) return Math.round(s / 60) + "m ago";
+                if (s < 86400) return Math.round(s / 3600) + "h ago";
+                if (s < 604800) return Math.round(s / 86400) + "d ago";
+                return new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+            }
+            function fmtDate(t, withTime) {
+                if (!t) return "";
+                const o = { weekday: "short", day: "numeric", month: "short" };
+                if (withTime) {
+                    o.hour = "numeric";
+                    o.minute = "2-digit";
+                }
+                return new Date(t).toLocaleString(undefined, o);
+            }
+            function until(t) {
+                const s = Math.round((t - Date.now()) / 1000);
+                if (s <= 0) return "";
+                const d = Math.floor(s / 86400);
+                const h = Math.floor((s % 86400) / 3600);
+                const m = Math.floor((s % 3600) / 60);
+                if (d > 0) return d + "d " + h + "h";
+                if (h > 0) return h + "h " + m + "m";
+                return m + "m";
+            }
+            function toLocalInput(t) {
+                if (!t) return "";
+                const d = new Date(t);
+                const p = (n) => String(n).padStart(2, "0");
+                return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + "T" + p(d.getHours()) + ":" + p(d.getMinutes());
+            }
+            function fromLocalInput(v) {
+                if (!v) return 0;
+                const t = new Date(v).getTime();
+                return isNaN(t) ? 0 : t;
+            }
+            function toast(text, kind) {
+                const el = document.createElement("div");
+                el.className = "toast" + (kind === "error" ? " error" : "");
+                el.textContent = text;
+                $("toasts").appendChild(el);
+                setTimeout(() => el.remove(), 3200);
+            }
+            function errText(e) {
+                if (e && e.status === 401) return "Your session expired. Sign in again.";
+                if (e && e.status === 403) return "You do not have permission to do that.";
+                if (e && e.status === 429) return "Slow down a little and try again.";
+                return hub.errorText(e);
+            }
+            function safeId(s) {
+                return String(s || "").replace(/[^A-Za-z0-9_-]/g, "");
+            }
+            function hashStr(s) {
+                let h = 0;
+                for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
+                return Math.abs(h);
+            }
+            function getSaved() {
+                try {
+                    return new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]"));
+                } catch (_) {
+                    return new Set();
+                }
+            }
+            function setSaved(set) {
+                try {
+                    localStorage.setItem(SAVED_KEY, JSON.stringify([...set]));
+                } catch (_) {}
+            }
+
+            function profileOf(uid) {
+                return state.profiles.find((p) => p.id === uid || p.userId === uid) || null;
+            }
+            function nameOf(uid, fallback) {
+                const p = profileOf(uid);
+                if (p && p.displayName) return p.displayName;
+                return fallback || "Player";
+            }
+            function avatarHtml(uid, fallbackName, size) {
+                const p = profileOf(uid);
+                const name = nameOf(uid, fallbackName);
+                const color = (p && p.color) || COLORS[hashStr(uid || name) % COLORS.length];
+                const cls = "avatar" + (size ? " " + size : "");
+                if (p && p.mcName) {
+                    return `<span class="${cls}" style="background:${esc(color)}"><img src="https://mc-heads.net/avatar/${encodeURIComponent(p.mcName)}/96" alt="" loading="lazy" onerror="this.remove()" /></span>`;
+                }
+                return `<span class="${cls}" style="background:${esc(color)}">${esc(name.charAt(0).toUpperCase())}</span>`;
+            }
+            function authorIsAdmin(uid) {
+                return state.posts.some((p) => p.authorId === uid && p.authorAdmin) || state.comments.some((c) => c.authorId === uid && c.authorAdmin);
+            }
+
+            function likesFor(targetId) {
+                return state.reactions.filter((r) => r.type === "like" && r.targetId === targetId);
+            }
+            function myReaction(type, targetId) {
+                if (!state.user) return null;
+                return state.reactions.find((r) => r.type === type && r.targetId === targetId && r.userId === state.user.id) || null;
+            }
+            function commentsFor(postId) {
+                return state.comments.filter((c) => c.postId === postId).sort((a, b) => ts(a) - ts(b));
+            }
+            function votesFor(postId) {
+                return state.votes.filter((v) => v.postId === postId);
+            }
+            function postScore(p) {
+                return likesFor(p.id).length * 2 + commentsFor(p.id).length * 3 + votesFor(p.id).length;
+            }
+            function isPinned(p) {
+                if (!p.pinned) return false;
+                if (p.pinUntil && p.pinUntil < Date.now()) return false;
+                return true;
+            }
+            function pollClosed(p) {
+                const poll = p.poll || {};
+                return !!poll.closed || (poll.endsAt && poll.endsAt < Date.now());
+            }
+            function canEdit(p) {
+                return state.user && (p.authorId === state.user.id || state.admin);
+            }
+
+            function userStats(uid) {
+                const posts = state.posts.filter((p) => p.authorId === uid);
+                const builds = posts.filter((p) => p.kind === "build");
+                const likes = posts.reduce((n, p) => n + likesFor(p.id).length, 0);
+                const comments = state.comments.filter((c) => c.authorId === uid);
+                const commentLikes = comments.reduce((n, c) => n + likesFor(c.id).length, 0);
+                return { posts: posts.length, builds: builds.length, likes: likes + commentLikes, comments: comments.length };
+            }
+            function userBadges(uid) {
+                const s = userStats(uid);
+                const out = [];
+                if (authorIsAdmin(uid)) out.push(["Admin", "gold"]);
+                if (s.builds >= 10) out.push(["Master Builder", "green"]);
+                else if (s.builds >= 3) out.push(["Builder", "green"]);
+                if (s.likes >= 100) out.push(["Fan Favourite", "gold"]);
+                else if (s.likes >= 25) out.push(["Rising Star", ""]);
+                if (s.comments >= 50) out.push(["Chatterbox", "purple"]);
+                const votes = state.votes.filter((v) => v.userId === uid).length;
+                if (votes >= 10) out.push(["Voice of the Server", "purple"]);
+                const wins = state.posts.filter((p) => p.kind === "challenge" && p.winnerId === uid).length;
+                if (wins) out.push(["Challenge Winner x" + wins, "gold"]);
+                return out;
+            }
+
+            function scheduleRender() {
+                if (state.pendingRender) return;
+                state.pendingRender = true;
+                requestAnimationFrame(() => {
+                    state.pendingRender = false;
+                    const a = document.activeElement;
+                    if (a && (a.tagName === "TEXTAREA" || a.tagName === "INPUT") && $("viewArea").contains(a)) {
+                        a.addEventListener("blur", scheduleRender, { once: true });
+                        renderSidebar();
+                        return;
+                    }
+                    render();
+                });
+            }
+
+            function render() {
+                renderHero();
+                renderSidebar();
+                const showFeedControls = state.view === "feed";
+                $("feedControls").classList.toggle("hidden", !showFeedControls);
+                $("composerTrigger").classList.toggle("hidden", !state.user || state.view === "members" || state.view === "reports");
+                $("signinBanner").classList.toggle("hidden", !!state.user);
+                $("reportsTab").classList.toggle("hidden", !state.admin);
+                $("reportsTab").textContent = "Reports" + (openReports().length ? " (" + openReports().length + ")" : "");
+                if (state.user) $("composerAvatar").outerHTML = avatarHtml(state.user.id, myName()).replace('class="avatar"', 'class="avatar" id="composerAvatar"');
+                document.querySelectorAll("#viewTabs button").forEach((b) => b.classList.toggle("active", b.dataset.view === state.view));
+                document.querySelectorAll("#kindChips .chip").forEach((b) => b.classList.toggle("active", b.dataset.kind === state.kind));
+                const af = $("activeFilter");
+                const parts = [];
+                if (state.tag) parts.push(`<button class="chip active" onclick="setTag('')">#${esc(state.tag)} &#10005;</button>`);
+                if (state.author) parts.push(`<button class="chip active" onclick="setAuthor('')">By ${esc(nameOf(state.author))} &#10005;</button>`);
+                af.innerHTML = parts.join("");
+                af.classList.toggle("hidden", !parts.length);
+
+                if (!state.loaded.posts) {
+                    $("viewArea").innerHTML = '<div class="spinner"></div>';
+                    return;
+                }
+                if (state.view === "feed") renderFeed();
+                else if (state.view === "gallery") renderGallery();
+                else if (state.view === "votes") renderKindList("poll", "No votes yet", "Start one to let the community decide.");
+                else if (state.view === "events") renderEvents();
+                else if (state.view === "members") renderMembers();
+                else if (state.view === "reports") renderReports();
+            }
+
+            function myName() {
+                if (!state.user) return "";
+                return nameOf(state.user.id, "You");
+            }
+
+            function renderHero() {
+                const el = $("heroActions");
+                if (!state.user) {
+                    el.innerHTML = '<button class="btn" onclick="goSignIn()">Sign In to Post</button>';
+                    return;
+                }
+                let h = "";
+                if (state.admin) h += '<button class="btn btn-gold" onclick="openComposer(\'announcement\')">Post Announcement</button>';
+                h += '<button class="btn" onclick="openComposer()">New Post</button>';
+                el.innerHTML = h;
+            }
+
+            function filteredPosts() {
+                const q = state.search.trim().toLowerCase();
+                const saved = getSaved();
+                let list = state.posts.slice();
+                if (state.kind === "saved") list = list.filter((p) => saved.has(p.id));
+                else if (state.kind === "mine") list = list.filter((p) => state.user && p.authorId === state.user.id);
+                else if (state.kind !== "all") list = list.filter((p) => p.kind === state.kind);
+                if (state.tag) list = list.filter((p) => (p.tags || []).includes(state.tag) || String(p.body || "").toLowerCase().includes("#" + state.tag));
+                if (state.author) list = list.filter((p) => p.authorId === state.author);
+                if (q) {
+                    list = list.filter((p) => {
+                        const hay = [p.title, p.body, (p.tags || []).join(" "), nameOf(p.authorId, p.authorName), p.build && p.build.collab]
+                            .join(" ")
+                            .toLowerCase();
+                        return hay.includes(q);
+                    });
+                }
+                const sorters = {
+                    new: (a, b) => ts(b) - ts(a),
+                    old: (a, b) => ts(a) - ts(b),
+                    top: (a, b) => likesFor(b.id).length - likesFor(a.id).length || ts(b) - ts(a),
+                    discussed: (a, b) => commentsFor(b.id).length - commentsFor(a.id).length || ts(b) - ts(a),
+                    hot: (a, b) => hot(b) - hot(a)
+                };
+                list.sort(sorters[state.sort] || sorters.new);
+                return list;
+            }
+            function hot(p) {
+                const hours = (Date.now() - ts(p)) / 3600000;
+                return (postScore(p) + 1) / Math.pow(hours + 2, 1.5);
+            }
+
+            function renderFeed() {
+                const list = filteredPosts();
+                const filtering = state.kind !== "all" || state.tag || state.author || state.search.trim();
+                const pinned = filtering ? [] : list.filter(isPinned).sort((a, b) => (b.kind === "announcement") - (a.kind === "announcement") || ts(b) - ts(a));
+                const rest = filtering ? list : list.filter((p) => !isPinned(p));
+                const visible = rest.slice(0, state.shown);
+                let h = "";
+                pinned.forEach((p) => (h += postHtml(p)));
+                visible.forEach((p) => (h += postHtml(p)));
+                if (!pinned.length && !visible.length) {
+                    h = emptyHtml(filtering ? "Nothing matches" : "No posts yet", filtering ? "Try a different filter or search." : "Be the first to share something.");
+                }
+                if (rest.length > state.shown) {
+                    h += `<div style="text-align:center;margin:1rem 0"><button class="btn btn-outline" onclick="showMore()">Show more (${rest.length - state.shown} left)</button></div>`;
+                }
+                $("viewArea").innerHTML = h;
+            }
+
+            function renderKindList(kind, emptyTitle, emptySub) {
+                const list = state.posts.filter((p) => p.kind === kind);
+                const open = list.filter((p) => !pollClosed(p)).sort((a, b) => ts(b) - ts(a));
+                const closed = list.filter((p) => pollClosed(p)).sort((a, b) => ts(b) - ts(a));
+                let h = "";
+                if (!list.length) h = emptyHtml(emptyTitle, emptySub);
+                if (open.length) h += '<h3 class="side-sec">Open</h3>' + open.map(postHtml).join("");
+                if (closed.length) h += '<h3 class="side-sec">Closed</h3>' + closed.map(postHtml).join("");
+                $("viewArea").innerHTML = h.replace(/<h3 class="side-sec">/g, '<h3 style="font-family:Bebas Neue,sans-serif;font-size:1.5rem;color:var(--primary-blue);margin:0.5rem 0">');
+            }
+
+            function renderEvents() {
+                const now = Date.now();
+                const evs = state.posts.filter((p) => p.kind === "event" || p.kind === "challenge");
+                const when = (p) => (p.kind === "event" ? (p.event || {}).startsAt : (p.challenge || {}).endsAt) || 0;
+                const ended = (p) => {
+                    if (p.kind === "event") {
+                        const e = p.event || {};
+                        return (e.endsAt || e.startsAt || 0) < now;
+                    }
+                    return ((p.challenge || {}).endsAt || Infinity) < now;
+                };
+                const upcoming = evs.filter((p) => !ended(p)).sort((a, b) => when(a) - when(b));
+                const past = evs.filter(ended).sort((a, b) => when(b) - when(a));
+                const sec = (t) => `<h3 style="font-family:Bebas Neue,sans-serif;font-size:1.5rem;color:var(--primary-blue);margin:0.5rem 0">${t}</h3>`;
+                let h = "";
+                if (!evs.length) h = emptyHtml("No events yet", "Plan a meetup, build contest or server party.");
+                if (upcoming.length) h += sec("Upcoming") + upcoming.map(postHtml).join("");
+                if (past.length) h += sec("Past") + past.map(postHtml).join("");
+                $("viewArea").innerHTML = h;
+            }
+
+            function renderGallery() {
+                const builds = state.posts.filter((p) => (p.images || []).length).sort((a, b) => likesFor(b.id).length - likesFor(a.id).length || ts(b) - ts(a));
+                if (!builds.length) {
+                    $("viewArea").innerHTML = emptyHtml("No photos yet", "Post a build with screenshots and it shows up here.");
+                    return;
+                }
+                $("viewArea").innerHTML =
+                    '<div class="gallery-grid">' +
+                    builds
+                        .map((p) => {
+                            const img = p.images[0];
+                            return `<div class="gal-card" onclick="openPostImages('${esc(p.id)}',0)">
+                                <div class="img"><img src="${esc(img.url)}" alt="" loading="lazy" />${p.images.length > 1 ? `<span class="count">${p.images.length} photos</span>` : ""}</div>
+                                <div class="cap"><b>${esc(p.title || "Untitled")}</b><span>${esc(nameOf(p.authorId, p.authorName))} &middot; ${likesFor(p.id).length} likes</span></div>
+                            </div>`;
+                        })
+                        .join("") +
+                    "</div>";
+            }
+
+            function memberList() {
+                const ids = new Set();
+                state.profiles.forEach((p) => ids.add(p.id));
+                state.posts.forEach((p) => p.authorId && ids.add(p.authorId));
+                state.comments.forEach((c) => c.authorId && ids.add(c.authorId));
+                return [...ids].map((uid) => {
+                    const fb = (state.posts.find((p) => p.authorId === uid) || state.comments.find((c) => c.authorId === uid) || {}).authorName;
+                    return { uid, name: nameOf(uid, fb), fb, stats: userStats(uid) };
+                });
+            }
+
+            function renderMembers() {
+                const list = memberList().sort((a, b) => b.stats.likes - a.stats.likes || b.stats.posts - a.stats.posts || a.name.localeCompare(b.name));
+                if (!list.length) {
+                    $("viewArea").innerHTML = emptyHtml("No members yet", "Set up your profile to appear here.");
+                    return;
+                }
+                $("viewArea").innerHTML =
+                    '<div class="member-grid">' +
+                    list
+                        .map(
+                            (m) => `<div class="card member" onclick="openProfile('${esc(m.uid)}')">
+                                ${avatarHtml(m.uid, m.fb)}
+                                <div class="info"><b>${esc(m.name)}</b><span>${m.stats.posts} posts &middot; ${m.stats.likes} likes &middot; ${m.stats.comments} comments</span></div>
+                            </div>`
+                        )
+                        .join("") +
+                    "</div>";
+            }
+
+            function openReports() {
+                return state.reports.filter((r) => !r.resolved);
+            }
+
+            function renderReports() {
+                if (!state.admin) {
+                    state.view = "feed";
+                    render();
+                    return;
+                }
+                const list = state.reports.slice().sort((a, b) => !!a.resolved - !!b.resolved || ts(b) - ts(a));
+                if (!list.length) {
+                    $("viewArea").innerHTML = emptyHtml("No reports", "Nothing needs reviewing.");
+                    return;
+                }
+                $("viewArea").innerHTML =
+                    '<div class="card">' +
+                    list
+                        .map((r) => {
+                            const post = state.posts.find((p) => p.id === r.postId);
+                            const com = r.commentId ? state.comments.find((c) => c.id === r.commentId) : null;
+                            const target = com ? "Comment: " + String(com.body || "").slice(0, 140) : post ? "Post: " + (post.title || "Untitled") : "Content already deleted";
+                            return `<div class="report-item" style="${r.resolved ? "opacity:.55" : ""}">
+                                <b>${esc(r.reason || "Report")}</b> <span class="sub-meta">by ${esc(nameOf(r.userId, r.userName))} &middot; ${ago(ts(r))}</span>
+                                <div>${esc(target)}</div>
+                                ${r.detail ? `<div class="muted">${esc(r.detail)}</div>` : ""}
+                                <div class="tools">
+                                    ${post ? `<button class="btn btn-sm btn-outline" onclick="jumpTo('${esc(post.id)}')">View</button>` : ""}
+                                    ${com ? `<button class="btn btn-sm btn-danger" onclick="deleteComment('${esc(com.id)}')">Delete comment</button>` : post ? `<button class="btn btn-sm btn-danger" onclick="deletePost('${esc(post.id)}')">Delete post</button>` : ""}
+                                    ${r.resolved ? "" : `<button class="btn btn-sm" onclick="resolveReport('${esc(r.id)}')">Mark resolved</button>`}
+                                    <button class="btn btn-sm btn-outline" onclick="removeReport('${esc(r.id)}')">Remove</button>
+                                </div>
+                            </div>`;
+                        })
+                        .join("") +
+                    "</div>";
+            }
+
+            function emptyHtml(t, s) {
+                return `<div class="card empty"><h3>${esc(t)}</h3><p>${esc(s)}</p></div>`;
+            }
+
+            function postHtml(p) {
+                const pid = esc(p.id);
+                const likes = likesFor(p.id).length;
+                const liked = !!myReaction("like", p.id);
+                const comments = commentsFor(p.id);
+                const saved = getSaved().has(p.id);
+                const kind = KINDS[p.kind] ? p.kind : "discussion";
+                const pinned = isPinned(p);
+                let cls = "card post";
+                if (kind === "announcement") cls += " announcement level-" + esc(p.level || "normal");
+                if (pinned) cls += " pinned";
+                let ribbons = "";
+                if (kind === "announcement") ribbons += `<span class="ribbon${p.level === "critical" ? " red" : p.level === "info" ? " blue" : ""}">Announcement</span>`;
+                if (pinned) ribbons += `<span class="ribbon ${kind === "announcement" ? "grey" : "blue"}">Pinned</span>`;
+                if (state.newIds.has(p.id)) ribbons += '<span class="ribbon blue">New</span>';
+                const body = String(p.body || "");
+                const long = body.length > 500 || body.split("\n").length > 7;
+                const expanded = state.expanded.has(p.id);
+                let h = `<article class="${cls}" id="post-${pid}">`;
+                h += `<div class="post-head">${avatarHtml(p.authorId, p.authorName)}<div class="post-meta">
+                    <button class="author" onclick="openProfile('${esc(p.authorId)}')">${esc(nameOf(p.authorId, p.authorName))}</button>${p.authorAdmin ? '<span class="admin-badge">ADMIN</span>' : ""}
+                    <div class="sub-meta" title="${esc(new Date(ts(p)).toLocaleString())}">${ago(ts(p))}${p.editedAt ? ' &middot; <span class="edited">edited</span>' : ""}</div>
+                </div>${kind !== "announcement" ? `<span class="kind-pill ${kind}">${esc(KINDS[kind].label)}</span>` : ""}</div>`;
+                if (ribbons) h += `<div style="margin-top:0.7rem">${ribbons}</div>`;
+                if (p.title) h += `<h2 class="post-title">${esc(p.title)}</h2>`;
+                if (body) {
+                    h += `<div class="post-body${long && !expanded ? " clamped" : ""}">${rich(body)}</div>`;
+                    if (long) h += `<button class="read-more" onclick="toggleExpand('${pid}')">${expanded ? "Show less" : "Read more"}</button>`;
+                }
+                if (kind === "build" && p.build) {
+                    const b = p.build;
+                    const bits = [];
+                    if (b.coords) bits.push(`<span><b>Coords</b> ${esc(b.coords)}</span>`);
+                    if (b.dimension) bits.push(`<span><b>Dimension</b> ${esc(b.dimension)}</span>`);
+                    if (b.collab) bits.push(`<span><b>Built with</b> ${esc(b.collab)}</span>`);
+                    if (bits.length) h += `<div class="build-info">${bits.join("")}</div>`;
+                }
+                if ((p.images || []).length) h += galleryHtml(p);
+                if (kind === "poll") h += pollHtml(p);
+                if (kind === "event") h += eventHtml(p);
+                if (kind === "challenge") h += challengeHtml(p);
+                if ((p.tags || []).length) h += `<div style="margin-top:0.7rem">${p.tags.map((t) => `<button class="tag" data-tag="${esc(t)}">#${esc(t)}</button>`).join("")}</div>`;
+                h += `<div class="post-actions">
+                    <button class="act${liked ? " liked" : ""}" onclick="toggleLike('${pid}','${pid}')" title="${esc(likerNames(p.id))}">${ICON.heart}<span>${likes || ""} ${likes === 1 ? "Like" : "Likes"}</span></button>
+                    <button class="act" onclick="toggleComments('${pid}')">${ICON.comment}<span>${comments.length || ""} ${comments.length === 1 ? "Comment" : "Comments"}</span></button>
+                    <button class="act" onclick="sharePost('${pid}')">${ICON.share}<span>Share</span></button>
+                    <button class="act${saved ? " saved" : ""}" onclick="toggleSave('${pid}')">${ICON.bookmark}<span>${saved ? "Saved" : "Save"}</span></button>
+                    <span class="act spacer" style="cursor:default"></span>
+                    <div class="menu-wrap"><button class="act" onclick="toggleMenu(event,'m-${pid}')" aria-label="More">${ICON.more}</button>
+                        <div class="menu" id="m-${pid}">${menuHtml(p)}</div>
+                    </div>
+                </div>`;
+                if (state.openComments.has(p.id)) h += commentsHtml(p, comments);
+                h += "</article>";
+                return h;
+            }
+
+            function likerNames(targetId) {
+                const names = likesFor(targetId).map((r) => nameOf(r.userId, r.userName));
+                if (!names.length) return "Like";
+                if (names.length <= 8) return "Liked by " + names.join(", ");
+                return "Liked by " + names.slice(0, 8).join(", ") + " and " + (names.length - 8) + " more";
+            }
+
+            function menuHtml(p) {
+                const pid = esc(p.id);
+                let h = `<button onclick="copyLink('${pid}')">Copy link</button>`;
+                if (state.user && p.authorId === state.user.id) h += `<button onclick="openComposer(null,'${pid}')">Edit post</button>`;
+                else if (state.admin) h += `<button onclick="openComposer(null,'${pid}')">Edit post (admin)</button>`;
+                if (state.admin) {
+                    h += `<button onclick="togglePin('${pid}')">${p.pinned ? "Unpin from top" : "Pin to top"}</button>`;
+                    if (p.kind === "challenge") h += `<button onclick="pickWinner('${pid}')">Choose winner</button>`;
+                }
+                if (canEdit(p)) {
+                    h += `<button onclick="toggleLock('${pid}')">${p.locked ? "Turn comments on" : "Turn comments off"}</button>`;
+                    if (p.kind === "poll" && !pollClosed(p)) h += `<button onclick="closePoll('${pid}')">Close voting now</button>`;
+                    h += `<button class="danger" onclick="deletePost('${pid}')">Delete post</button>`;
+                }
+                if (state.user && p.authorId !== state.user.id) h += `<button class="danger" onclick="openReport('${pid}')">Report</button>`;
+                return h;
+            }
+
+            function galleryHtml(p) {
+                const imgs = p.images;
+                const n = Math.min(imgs.length, 4);
+                let h = `<div class="gallery n${n}">`;
+                imgs.slice(0, 4).forEach((img, i) => {
+                    h += `<div class="g-item" onclick="openPostImages('${esc(p.id)}',${i})"><img src="${esc(img.url)}" alt="${esc(p.title || "Build photo")}" loading="lazy" />`;
+                    if (i === 3 && imgs.length > 4) h += `<div class="g-more">+${imgs.length - 4}</div>`;
+                    h += "</div>";
+                });
+                return h + "</div>";
+            }
+
+            function pollHtml(p) {
+                const poll = p.poll || {};
+                const opts = poll.options || [];
+                const votes = votesFor(p.id);
+                const mine = state.user ? votes.find((v) => v.userId === state.user.id) : null;
+                const myChoices = new Set((mine && mine.choices) || []);
+                const closed = pollClosed(p);
+                const counts = opts.map((_, i) => votes.filter((v) => (v.choices || []).includes(i)).length);
+                const total = votes.length;
+                const isAuthor = state.user && p.authorId === state.user.id;
+                const showMode = poll.show || "after";
+                const reveal = closed || showMode === "always" || (showMode === "after" && (mine || isAuthor)) || (state.admin && showMode !== "closed");
+                const max = Math.max(0, ...counts);
+                let h = '<div class="poll">';
+                opts.forEach((o, i) => {
+                    const pct = total ? Math.round((counts[i] / total) * 100) : 0;
+                    const win = closed && max > 0 && counts[i] === max;
+                    h += `<button class="poll-opt${myChoices.has(i) ? " mine" : ""}${poll.multi ? " multi" : ""}${win ? " winner" : ""}" ${closed || !state.user ? "disabled" : ""} onclick="castVote('${esc(p.id)}',${i})">
+                        ${reveal ? `<span class="bar" style="width:${pct}%"></span>` : ""}
+                        <span class="check"></span><span class="label">${esc(o)}</span>${reveal ? `<span class="pct">${pct}% <small style="font-weight:600">(${counts[i]})</small></span>` : ""}
+                    </button>`;
+                });
+                const foot = [];
+                foot.push(`${total} ${total === 1 ? "vote" : "votes"}`);
+                if (closed) foot.push("<b>Voting closed</b>");
+                else if (poll.endsAt) foot.push("Closes in " + until(poll.endsAt));
+                if (poll.multi) foot.push("Pick as many as you like");
+                if (!reveal) foot.push(showMode === "closed" ? "Results shown when voting closes" : "Vote to see results");
+                if (mine && !closed) foot.push(`<button class="read-more" onclick="clearVote('${esc(p.id)}')">Remove my vote</button>`);
+                if (!state.user && !closed) foot.push('<button class="read-more" onclick="goSignIn()">Sign in to vote</button>');
+                h += `<div class="poll-foot">${foot.join(" &middot; ")}</div></div>`;
+                return h;
+            }
+
+            function eventHtml(p) {
+                const e = p.event || {};
+                if (!e.startsAt) return "";
+                const d = new Date(e.startsAt);
+                const going = state.reactions.filter((r) => r.type === "going" && r.targetId === p.id);
+                const maybe = state.reactions.filter((r) => r.type === "interested" && r.targetId === p.id);
+                const meGoing = !!myReaction("going", p.id);
+                const meMaybe = !!myReaction("interested", p.id);
+                const now = Date.now();
+                let status = "";
+                if (e.startsAt > now) status = `<span class="countdown">Starts in ${until(e.startsAt)}</span>`;
+                else if ((e.endsAt || e.startsAt + 3600000) > now) status = '<span class="countdown">Happening now</span>';
+                else status = "<span>Ended</span>";
+                return `<div class="event-box">
+                    <div class="cal"><div class="m">${d.toLocaleString(undefined, { month: "short" })}</div><div class="d">${d.getDate()}</div></div>
+                    <div class="event-info">
+                        <div><b>${esc(fmtDate(e.startsAt, true))}</b>${e.endsAt ? " to " + esc(fmtDate(e.endsAt, true)) : ""}</div>
+                        ${e.location ? `<div>${esc(e.location)}</div>` : ""}
+                        <div>${status} &middot; ${going.length} going &middot; ${maybe.length} interested</div>
+                    </div>
+                    <div class="rsvp">
+                        <button class="btn btn-sm btn-outline${meGoing ? " on" : ""}" onclick="rsvp('${esc(p.id)}','going')">Going</button>
+                        <button class="btn btn-sm btn-outline${meMaybe ? " on" : ""}" onclick="rsvp('${esc(p.id)}','interested')">Interested</button>
+                        <button class="btn btn-sm btn-outline" onclick="downloadIcs('${esc(p.id)}')">Add to calendar</button>
+                    </div>
+                </div>`;
+            }
+
+            function challengeHtml(p) {
+                const c = p.challenge || {};
+                const now = Date.now();
+                const entries = state.comments.filter((x) => x.postId === p.id && !x.parentId).length;
+                let status;
+                if (p.winnerId) status = `<span class="countdown" style="color:var(--gold)">Winner: ${esc(nameOf(p.winnerId, p.winnerName))}</span>`;
+                else if (c.endsAt && c.endsAt < now) status = "<span>Submissions closed</span>";
+                else if (c.endsAt) status = `<span class="countdown">Closes in ${until(c.endsAt)}</span>`;
+                else status = '<span class="countdown">Open</span>';
+                return `<div class="event-box">
+                    <div class="event-info">
+                        <div>${status}</div>
+                        ${c.endsAt ? `<div>Deadline <b>${esc(fmtDate(c.endsAt, true))}</b></div>` : ""}
+                        ${c.prize ? `<div>Prize <b>${esc(c.prize)}</b></div>` : ""}
+                        <div>${entries} ${entries === 1 ? "entry" : "entries"} in the comments</div>
+                    </div>
+                    ${state.user && !(c.endsAt && c.endsAt < now) ? `<div class="rsvp"><button class="btn btn-sm" onclick="enterChallenge('${esc(p.id)}')">Enter as a build post</button></div>` : ""}
+                </div>`;
+            }
+
+            function commentsHtml(p, comments) {
+                const pid = esc(p.id);
+                const top = comments.filter((c) => !c.parentId || !comments.some((x) => x.id === c.parentId));
+                let h = '<div class="comments">';
+                if (!comments.length) h += '<div class="muted" style="margin-bottom:0.6rem">No comments yet.</div>';
+                top.forEach((c) => {
+                    h += commentHtml(p, c);
+                    const replies = comments.filter((r) => r.parentId === c.id);
+                    if (replies.length || state.replyTo[p.id] === c.id) {
+                        h += '<div class="replies">';
+                        replies.forEach((r) => (h += commentHtml(p, r, true)));
+                        if (state.replyTo[p.id] === c.id) h += commentFormHtml(p, c.id);
+                        h += "</div>";
+                    }
+                });
+                if (p.locked) h += '<div class="locked-note">Comments are turned off for this post.</div>';
+                else if (!state.user) h += '<div class="locked-note"><button class="read-more" onclick="goSignIn()">Sign in to comment</button></div>';
+                else h += commentFormHtml(p, "");
+                return h + "</div>";
+            }
+
+            function commentHtml(p, c, isReply) {
+                const cid = esc(c.id);
+                const likes = likesFor(c.id).length;
+                const liked = !!myReaction("like", c.id);
+                const mine = state.user && c.authorId === state.user.id;
+                const editing = state.editingComment === c.id;
+                let body;
+                if (editing) {
+                    body = `<textarea id="ec-${cid}" maxlength="1000">${esc(c.body)}</textarea>
+                        <div style="display:flex;gap:0.4rem;margin-top:0.4rem"><button class="btn btn-sm" onclick="saveCommentEdit('${cid}')">Save</button><button class="btn btn-sm btn-outline" onclick="cancelCommentEdit()">Cancel</button></div>`;
+                } else {
+                    body = `<div class="comment-body">${rich(c.body)}</div>`;
+                }
+                let tools = `<span>${ago(ts(c))}${c.editedAt ? " &middot; edited" : ""}</span>`;
+                if (state.user) tools += `<button class="${liked ? "liked" : ""}" onclick="toggleLike('${cid}','${esc(p.id)}')">${liked ? "Liked" : "Like"}${likes ? " (" + likes + ")" : ""}</button>`;
+                else if (likes) tools += `<span>${likes} ${likes === 1 ? "like" : "likes"}</span>`;
+                if (state.user && !p.locked) tools += `<button onclick="startReply('${esc(p.id)}','${esc(isReply ? c.parentId : c.id)}','${esc(nameOf(c.authorId, c.authorName))}')">Reply</button>`;
+                if (mine) tools += `<button onclick="editComment('${cid}')">Edit</button>`;
+                if (mine || state.admin || (state.user && p.authorId === state.user.id)) tools += `<button onclick="deleteComment('${cid}')">Delete</button>`;
+                if (state.user && !mine) tools += `<button onclick="openReport('${esc(p.id)}','${cid}')">Report</button>`;
+                return `<div class="comment" id="c-${cid}">${avatarHtml(c.authorId, c.authorName, "sm")}<div class="comment-main">
+                    <div class="comment-bubble"><button class="author" style="font-size:0.88rem" onclick="openProfile('${esc(c.authorId)}')">${esc(nameOf(c.authorId, c.authorName))}</button>${c.authorAdmin ? '<span class="admin-badge">ADMIN</span>' : ""}${p.authorId === c.authorId ? ' <span class="sub-meta">&middot; author</span>' : ""}
+                    ${body}</div>
+                    <div class="comment-tools">${tools}</div>
+                </div></div>`;
+            }
+
+            function commentFormHtml(p, parentId) {
+                const key = p.id + "|" + parentId;
+                const draft = state.drafts[key] || "";
+                return `<div class="comment-form">${avatarHtml(state.user.id, myName(), "sm")}
+                    <textarea id="cf-${esc(p.id)}-${esc(parentId)}" maxlength="1000" placeholder="${parentId ? "Write a reply" : "Write a comment"}" data-key="${esc(key)}" oninput="state.drafts[this.dataset.key]=this.value;autoGrow(this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();postComment('${esc(p.id)}','${esc(parentId)}')}">${esc(draft)}</textarea>
+                    <button class="btn btn-sm" onclick="postComment('${esc(p.id)}','${esc(parentId)}')">Send</button>
+                </div>`;
+            }
+
+            window.autoGrow = function (el) {
+                el.style.height = "42px";
+                el.style.height = Math.min(200, el.scrollHeight + 4) + "px";
+            };
+
+            function renderSidebar() {
+                const me = $("meCard");
+                if (!state.user) {
+                    me.innerHTML = `<h3>Join the Community</h3><p class="muted" style="margin-bottom:0.8rem">Sign in with your AllForOne account to post builds, vote and comment.</p><button class="btn" style="width:100%" onclick="goSignIn()">Sign In</button>`;
+                } else {
+                    const p = profileOf(state.user.id);
+                    const s = userStats(state.user.id);
+                    me.innerHTML = `<div class="me-card">${avatarHtml(state.user.id, myName())}<div style="min-width:0;flex:1"><b>${esc(myName())}</b>${state.admin ? '<span class="admin-badge">ADMIN</span>' : ""}<div class="sub-meta">${p && p.mcName ? esc(p.mcName) : "No Minecraft name set"}</div></div></div>
+                        ${p ? "" : '<p class="muted" style="margin-top:0.7rem">Set a display name before you post.</p>'}
+                        <div class="me-stats"><div><b>${s.posts}</b><span>Posts</span></div><div><b>${s.likes}</b><span>Likes</span></div><div><b>${s.comments}</b><span>Comments</span></div></div>
+                        <div style="display:flex;gap:0.4rem;margin-top:0.8rem"><button class="btn btn-outline btn-sm" style="flex:1" onclick="openProfileEdit()">Edit profile</button><button class="btn btn-outline btn-sm" style="flex:1" onclick="openProfile('${esc(state.user.id)}')">View profile</button></div>`;
+                }
+
+                const builders = memberList()
+                    .map((m) => {
+                        const builds = state.posts.filter((p) => p.authorId === m.uid && p.kind === "build");
+                        return { ...m, score: builds.reduce((n, p) => n + likesFor(p.id).length, 0), count: builds.length };
+                    })
+                    .filter((m) => m.count > 0)
+                    .sort((a, b) => b.score - a.score || b.count - a.count)
+                    .slice(0, 5);
+                $("topBuilders").innerHTML = builders.length
+                    ? builders
+                          .map((m, i) => `<div class="rank-row" onclick="openProfile('${esc(m.uid)}')"><span class="rank-num">${i + 1}</span>${avatarHtml(m.uid, m.fb, "sm")}<span class="rank-name">${esc(m.name)}</span><span class="rank-score">${m.score} likes</span></div>`)
+                          .join("")
+                    : "No builds yet.";
+
+                const polls = state.posts.filter((p) => p.kind === "poll" && !pollClosed(p)).sort((a, b) => ((a.poll || {}).endsAt || Infinity) - ((b.poll || {}).endsAt || Infinity)).slice(0, 4);
+                $("openVotes").innerHTML = polls.length
+                    ? polls
+                          .map((p) => {
+                              const voted = state.user && votesFor(p.id).some((v) => v.userId === state.user.id);
+                              return `<div class="mini-item" onclick="jumpTo('${esc(p.id)}')"><b>${esc(p.title || "Vote")}</b><span>${votesFor(p.id).length} votes${(p.poll || {}).endsAt ? " &middot; closes in " + until(p.poll.endsAt) : ""}${voted ? " &middot; you voted" : ""}</span></div>`;
+                          })
+                          .join("")
+                    : "No open votes.";
+
+                const now = Date.now();
+                const evs = state.posts
+                    .filter((p) => p.kind === "event" && (p.event || {}).startsAt && ((p.event.endsAt || p.event.startsAt + 3600000) > now))
+                    .sort((a, b) => a.event.startsAt - b.event.startsAt)
+                    .slice(0, 4);
+                $("upcomingEvents").innerHTML = evs.length
+                    ? evs.map((p) => `<div class="mini-item" onclick="jumpTo('${esc(p.id)}')"><b>${esc(p.title || "Event")}</b><span>${esc(fmtDate(p.event.startsAt, true))}</span></div>`).join("")
+                    : "No upcoming events.";
+
+                const counts = {};
+                const since = now - 30 * 86400000;
+                state.posts.forEach((p) => {
+                    if (ts(p) < since) return;
+                    (p.tags || []).forEach((t) => (counts[t] = (counts[t] || 0) + 1));
+                });
+                const tags = Object.entries(counts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 14);
+                $("trendingTags").innerHTML = tags.length ? tags.map(([t, n]) => `<button class="tag" data-tag="${esc(t)}">#${esc(t)} <small style="opacity:.7">${n}</small></button>`).join("") : "No tags yet.";
+            }
+
+            window.goSignIn = function () {
+                try {
+                    if (window.parent && window.parent !== window && window.parent.navigate) {
+                        window.parent.navigate("/account");
+                        return;
+                    }
+                } catch (_) {}
+                location.href = "/account";
+            };
+
+            window.showMore = function () {
+                state.shown += 15;
+                render();
+            };
+            window.toggleExpand = function (id) {
+                if (state.expanded.has(id)) state.expanded.delete(id);
+                else state.expanded.add(id);
+                render();
+            };
+            window.setTag = function (t) {
+                state.tag = t;
+                state.view = "feed";
+                state.shown = 15;
+                render();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+            window.setAuthor = function (uid) {
+                state.author = uid;
+                state.view = "feed";
+                state.shown = 15;
+                render();
+            };
+
+            document.addEventListener("click", (e) => {
+                const tag = e.target.closest(".tag[data-tag]");
+                if (tag) {
+                    e.preventDefault();
+                    setTag(tag.dataset.tag.toLowerCase());
+                    return;
+                }
+                if (!e.target.closest(".menu-wrap")) document.querySelectorAll(".menu.open").forEach((m) => m.classList.remove("open"));
+            });
+
+            window.toggleMenu = function (e, id) {
+                e.stopPropagation();
+                const m = $(id);
+                const was = m.classList.contains("open");
+                document.querySelectorAll(".menu.open").forEach((x) => x.classList.remove("open"));
+                if (!was) m.classList.add("open");
+            };
+
+            $("viewTabs").addEventListener("click", (e) => {
+                const b = e.target.closest("button[data-view]");
+                if (!b) return;
+                state.view = b.dataset.view;
+                render();
+            });
+            $("kindChips").addEventListener("click", (e) => {
+                const b = e.target.closest(".chip");
+                if (!b) return;
+                state.kind = b.dataset.kind;
+                state.shown = 15;
+                render();
+            });
+            $("sortSelect").addEventListener("change", (e) => {
+                state.sort = e.target.value;
+                render();
+            });
+            let searchTimer = null;
+            $("searchInput").addEventListener("input", (e) => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => {
+                    state.search = e.target.value;
+                    state.shown = 15;
+                    render();
+                }, 200);
+            });
+
+            function requireUser() {
+                if (!state.user || !state.bread) {
+                    toast("Sign in first.", "error");
+                    goSignIn();
+                    return false;
+                }
+                return true;
+            }
+            function requireProfile() {
+                if (!requireUser()) return false;
+                if (!profileOf(state.user.id)) {
+                    toast("Set a display name first.");
+                    openProfileEdit();
+                    return false;
+                }
+                return true;
+            }
+
+            async function createDoc(col, data, id) {
+                const c = state.bread.collection(col);
+                return id ? c.create(data, id) : c.create(data);
+            }
+
+            window.toggleLike = async function (targetId, postId) {
+                if (!requireUser()) return;
+                const existing = myReaction("like", targetId);
+                const id = "like_" + safeId(targetId) + "_" + safeId(state.user.id);
+                const prev = state.reactions.slice();
+                if (existing) state.reactions = state.reactions.filter((r) => r !== existing);
+                else state.reactions.push({ id, type: "like", targetId, postId, userId: state.user.id, createdAt: new Date().toISOString() });
+                render();
+                try {
+                    if (existing) await state.bread.collection(C.reactions).delete(existing.id);
+                    else await createDoc(C.reactions, { type: "like", targetId, postId, userId: state.user.id, userName: myName() }, id);
+                } catch (e) {
+                    if (!(e && e.status === 409) && !(e && e.status === 404)) {
+                        state.reactions = prev;
+                        render();
+                        toast(errText(e), "error");
+                    }
+                }
+                hub.refresh(C.reactions);
+            };
+
+            window.rsvp = async function (postId, type) {
+                if (!requireUser()) return;
+                const other = type === "going" ? "interested" : "going";
+                const existing = myReaction(type, postId);
+                const otherR = myReaction(other, postId);
+                try {
+                    if (otherR) {
+                        state.reactions = state.reactions.filter((r) => r !== otherR);
+                        await state.bread.collection(C.reactions).delete(otherR.id);
+                    }
+                    if (existing) {
+                        state.reactions = state.reactions.filter((r) => r !== existing);
+                        render();
+                        await state.bread.collection(C.reactions).delete(existing.id);
+                    } else {
+                        const id = type + "_" + safeId(postId) + "_" + safeId(state.user.id);
+                        state.reactions.push({ id, type, targetId: postId, postId, userId: state.user.id, createdAt: new Date().toISOString() });
+                        render();
+                        await createDoc(C.reactions, { type, targetId: postId, postId, userId: state.user.id, userName: myName() }, id);
+                    }
+                } catch (e) {
+                    if (!(e && (e.status === 409 || e.status === 404))) toast(errText(e), "error");
+                }
+                hub.refresh(C.reactions);
+            };
+
+            window.castVote = async function (postId, idx) {
+                if (!requireUser()) return;
+                const p = state.posts.find((x) => x.id === postId);
+                if (!p || pollClosed(p)) return;
+                const id = "vote_" + safeId(postId) + "_" + safeId(state.user.id);
+                const mine = state.votes.find((v) => v.postId === postId && v.userId === state.user.id);
+                let choices;
+                if ((p.poll || {}).multi) {
+                    const set = new Set((mine && mine.choices) || []);
+                    if (set.has(idx)) set.delete(idx);
+                    else set.add(idx);
+                    choices = [...set].sort();
+                } else {
+                    if (mine && (mine.choices || []).length === 1 && mine.choices[0] === idx) return;
+                    choices = [idx];
+                }
+                const prev = state.votes.slice();
+                state.votes = state.votes.filter((v) => v !== mine);
+                if (choices.length) state.votes.push({ id: mine ? mine.id : id, postId, userId: state.user.id, choices, createdAt: new Date().toISOString() });
+                render();
+                try {
+                    const col = state.bread.collection(C.votes);
+                    if (!choices.length) await col.delete(mine.id);
+                    else if (mine) await col.update(mine.id, { choices });
+                    else await createDoc(C.votes, { postId, userId: state.user.id, choices }, id);
+                    if (!mine) toast("Vote counted.");
+                } catch (e) {
+                    state.votes = prev;
+                    render();
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.votes);
+            };
+
+            window.clearVote = async function (postId) {
+                if (!requireUser()) return;
+                const mine = state.votes.find((v) => v.postId === postId && v.userId === state.user.id);
+                if (!mine) return;
+                state.votes = state.votes.filter((v) => v !== mine);
+                render();
+                try {
+                    await state.bread.collection(C.votes).delete(mine.id);
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.votes);
+            };
+
+            window.toggleComments = function (postId) {
+                if (state.openComments.has(postId)) state.openComments.delete(postId);
+                else state.openComments.add(postId);
+                render();
+                if (state.openComments.has(postId) && state.user) {
+                    const t = $("cf-" + postId + "-");
+                    if (t) t.focus({ preventScroll: true });
+                }
+            };
+
+            window.startReply = function (postId, parentId, name) {
+                state.replyTo[postId] = parentId;
+                const key = postId + "|" + parentId;
+                if (!state.drafts[key]) state.drafts[key] = "@" + name.replace(/[^A-Za-z0-9_]/g, "") + " ";
+                render();
+                const t = $("cf-" + postId + "-" + parentId);
+                if (t) {
+                    t.focus();
+                    t.setSelectionRange(t.value.length, t.value.length);
+                }
+            };
+
+            window.postComment = async function (postId, parentId) {
+                if (!requireProfile()) return;
+                const p = state.posts.find((x) => x.id === postId);
+                if (!p || p.locked) return;
+                const key = postId + "|" + parentId;
+                const el = $("cf-" + postId + "-" + parentId);
+                const body = ((el && el.value) || state.drafts[key] || "").trim();
+                if (!body) return;
+                if (Date.now() - state.lastCommentAt < COMMENT_COOLDOWN_MS) {
+                    toast("You are commenting too fast.", "error");
+                    return;
+                }
+                state.lastCommentAt = Date.now();
+                const data = { postId, parentId: parentId || "", body: body.slice(0, 1000), authorId: state.user.id, authorName: myName() };
+                if (state.admin) data.authorAdmin = true;
+                const temp = { ...data, id: "tmp_" + Date.now(), createdAt: new Date().toISOString() };
+                state.comments.push(temp);
+                delete state.drafts[key];
+                if (parentId) delete state.replyTo[postId];
+                if (el) el.blur();
+                render();
+                try {
+                    await createDoc(C.comments, data);
+                } catch (e) {
+                    state.drafts[key] = body;
+                    toast(errText(e), "error");
+                }
+                state.comments = state.comments.filter((c) => c !== temp);
+                hub.refresh(C.comments);
+            };
+
+            window.editComment = function (id) {
+                state.editingComment = id;
+                render();
+                const t = $("ec-" + id);
+                if (t) t.focus();
+            };
+            window.cancelCommentEdit = function () {
+                state.editingComment = null;
+                render();
+            };
+            window.saveCommentEdit = async function (id) {
+                const t = $("ec-" + id);
+                const body = t ? t.value.trim() : "";
+                if (!body) return;
+                state.editingComment = null;
+                const c = state.comments.find((x) => x.id === id);
+                if (c) {
+                    c.body = body;
+                    c.editedAt = Date.now();
+                }
+                render();
+                try {
+                    await state.bread.collection(C.comments).update(id, { body: body.slice(0, 1000), editedAt: Date.now() });
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.comments);
+            };
+
+            window.deleteComment = async function (id) {
+                if (!confirm("Delete this comment?")) return;
+                const children = state.comments.filter((c) => c.parentId === id);
+                const all = [id, ...children.map((c) => c.id)];
+                state.comments = state.comments.filter((c) => !all.includes(c.id));
+                render();
+                try {
+                    for (const cid of all) {
+                        await state.bread.collection(C.comments).delete(cid);
+                        await cleanupReactions(cid);
+                    }
+                    toast("Comment deleted.");
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.comments);
+            };
+
+            async function cleanupReactions(targetId) {
+                const mine = state.reactions.filter((r) => r.targetId === targetId && (state.admin || (state.user && r.userId === state.user.id)));
+                for (const r of mine) {
+                    try {
+                        await state.bread.collection(C.reactions).delete(r.id);
+                    } catch (_) {}
+                }
+            }
+
+            window.toggleSave = function (id) {
+                const s = getSaved();
+                if (s.has(id)) {
+                    s.delete(id);
+                    toast("Removed from saved.");
+                } else {
+                    s.add(id);
+                    toast("Saved. Find it under the Saved filter.");
+                }
+                setSaved(s);
+                render();
+            };
+
+            function postLink(id) {
+                return "https://allforonesmp.github.io/social#post-" + id;
+            }
+            window.copyLink = async function (id) {
+                try {
+                    await navigator.clipboard.writeText(postLink(id));
+                    toast("Link copied.");
+                } catch (_) {
+                    prompt("Copy this link", postLink(id));
+                }
+            };
+            window.sharePost = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: (p && p.title) || "AllForOne SMP", url: postLink(id) });
+                        return;
+                    } catch (e) {
+                        if (e && e.name === "AbortError") return;
+                    }
+                }
+                copyLink(id);
+            };
+
+            window.togglePin = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !state.admin) return;
+                try {
+                    await state.bread.collection(C.posts).update(id, { pinned: !p.pinned });
+                    p.pinned = !p.pinned;
+                    toast(p.pinned ? "Pinned to the top." : "Unpinned.");
+                    render();
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.posts);
+            };
+            window.toggleLock = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !canEdit(p)) return;
+                try {
+                    await state.bread.collection(C.posts).update(id, { locked: !p.locked });
+                    p.locked = !p.locked;
+                    toast(p.locked ? "Comments turned off." : "Comments turned on.");
+                    render();
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.posts);
+            };
+            window.closePoll = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !canEdit(p)) return;
+                if (!confirm("Close voting now? Nobody will be able to vote after this.")) return;
+                const poll = { ...(p.poll || {}), closed: true };
+                try {
+                    await state.bread.collection(C.posts).update(id, { poll });
+                    p.poll = poll;
+                    render();
+                    toast("Voting closed.");
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.posts);
+            };
+            window.pickWinner = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !state.admin) return;
+                const entrants = [];
+                const seen = new Set();
+                state.posts
+                    .filter((x) => x.challengeId === id)
+                    .concat(state.comments.filter((c) => c.postId === id && !c.parentId))
+                    .forEach((x) => {
+                        if (x.authorId && !seen.has(x.authorId)) {
+                            seen.add(x.authorId);
+                            entrants.push({ uid: x.authorId, name: nameOf(x.authorId, x.authorName) });
+                        }
+                    });
+                if (!entrants.length) {
+                    toast("Nobody has entered yet.", "error");
+                    return;
+                }
+                const pick = prompt("Type the number of the winner:\n" + entrants.map((e, i) => i + 1 + ". " + e.name).join("\n") + "\n\nLeave empty to clear the winner.");
+                if (pick === null) return;
+                const n = parseInt(pick, 10);
+                const w = entrants[n - 1];
+                try {
+                    await state.bread.collection(C.posts).update(id, w ? { winnerId: w.uid, winnerName: w.name } : { winnerId: "", winnerName: "" });
+                    p.winnerId = w ? w.uid : "";
+                    p.winnerName = w ? w.name : "";
+                    render();
+                    toast(w ? w.name + " wins." : "Winner cleared.");
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.posts);
+            };
+
+            window.deletePost = async function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !canEdit(p)) return;
+                if (!confirm("Delete this post and its comments? This cannot be undone.")) return;
+                try {
+                    await state.bread.collection(C.posts).delete(id);
+                    state.posts = state.posts.filter((x) => x.id !== id);
+                    render();
+                    toast("Post deleted.");
+                    for (const img of p.images || []) {
+                        if (img.filename) {
+                            try {
+                                await state.bread.files.delete(img.filename);
+                            } catch (_) {}
+                        }
+                    }
+                    const coms = state.comments.filter((c) => c.postId === id);
+                    for (const c of coms) {
+                        try {
+                            await state.bread.collection(C.comments).delete(c.id);
+                        } catch (_) {}
+                    }
+                    await cleanupReactions(id);
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.posts);
+                hub.refresh(C.comments);
+            };
+
+            window.openReport = function (postId, commentId) {
+                if (!requireUser()) return;
+                composer.reportTarget = { postId, commentId: commentId || "" };
+                $("reportDetail").value = "";
+                $("reportMsg").textContent = "";
+                openModal("reportModal");
+            };
+            window.submitReport = async function () {
+                const t = composer.reportTarget;
+                if (!t) return;
+                const id = "report_" + safeId(t.commentId || t.postId) + "_" + safeId(state.user.id);
+                try {
+                    await createDoc(
+                        C.reports,
+                        { postId: t.postId, commentId: t.commentId, reason: $("reportReason").value, detail: $("reportDetail").value.trim().slice(0, 500), userId: state.user.id, userName: myName(), resolved: false },
+                        id
+                    );
+                    closeModal("reportModal");
+                    toast("Thanks. An admin will take a look.");
+                } catch (e) {
+                    if (e && e.status === 409) {
+                        closeModal("reportModal");
+                        toast("You already reported this.");
+                    } else {
+                        $("reportMsg").className = "msg error";
+                        $("reportMsg").textContent = errText(e);
+                    }
+                }
+                if (state.admin) hub.refresh(C.reports);
+            };
+            window.resolveReport = async function (id) {
+                try {
+                    await state.bread.collection(C.reports).update(id, { resolved: true });
+                    const r = state.reports.find((x) => x.id === id);
+                    if (r) r.resolved = true;
+                    render();
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.reports);
+            };
+            window.removeReport = async function (id) {
+                try {
+                    await state.bread.collection(C.reports).delete(id);
+                    state.reports = state.reports.filter((x) => x.id !== id);
+                    render();
+                } catch (e) {
+                    toast(errText(e), "error");
+                }
+                hub.refresh(C.reports);
+            };
+
+            window.downloadIcs = function (id) {
+                const p = state.posts.find((x) => x.id === id);
+                if (!p || !p.event || !p.event.startsAt) return;
+                const f = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+                const clean = (s) => String(s || "").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+                const ics = [
+                    "BEGIN:VCALENDAR",
+                    "VERSION:2.0",
+                    "PRODID:-//AllForOne SMP//Social//EN",
+                    "BEGIN:VEVENT",
+                    "UID:" + id + "@allforonesmp.github.io",
+                    "DTSTAMP:" + f(Date.now()),
+                    "DTSTART:" + f(p.event.startsAt),
+                    "DTEND:" + f(p.event.endsAt || p.event.startsAt + 3600000),
+                    "SUMMARY:" + clean(p.title || "AllForOne SMP event"),
+                    "DESCRIPTION:" + clean((p.body || "") + "\n\n" + postLink(id)),
+                    "LOCATION:" + clean(p.event.location || "AllForOne SMP"),
+                    "END:VEVENT",
+                    "END:VCALENDAR"
+                ].join("\r\n");
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+                a.download = (p.title || "event").replace(/[^A-Za-z0-9 _-]/g, "").trim() + ".ics";
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            };
+
+            window.enterChallenge = function (challengeId) {
+                if (!requireProfile()) return;
+                openComposer("build");
+                composer.challengeId = challengeId;
+                const c = state.posts.find((p) => p.id === challengeId);
+                $("composerHint").textContent = c ? "Entering: " + (c.title || "challenge") : "";
+                if (c && (c.tags || []).length) $("cTags").value = c.tags.join(", ");
+            };
+
+            window.openPostImages = function (postId, i) {
+                const p = state.posts.find((x) => x.id === postId);
+                if (!p || !(p.images || []).length) return;
+                lb.list = p.images.map((x) => x.url);
+                lb.i = i || 0;
+                lb.cap = (p.title || "") + " by " + nameOf(p.authorId, p.authorName);
+                showLb();
+                $("lightbox").classList.add("open");
+            };
+            function showLb() {
+                $("lbImg").src = lb.list[lb.i];
+                $("lbCap").textContent = lb.cap + (lb.list.length > 1 ? "  (" + (lb.i + 1) + " of " + lb.list.length + ")" : "");
+                document.querySelector(".lb-prev").style.display = lb.list.length > 1 ? "" : "none";
+                document.querySelector(".lb-next").style.display = lb.list.length > 1 ? "" : "none";
+            }
+            window.lbStep = function (d) {
+                lb.i = (lb.i + d + lb.list.length) % lb.list.length;
+                showLb();
+            };
+            window.closeLightbox = function () {
+                $("lightbox").classList.remove("open");
+            };
+            $("lightbox").addEventListener("click", (e) => {
+                if (e.target.id === "lightbox") closeLightbox();
+            });
+            document.addEventListener("keydown", (e) => {
+                if ($("lightbox").classList.contains("open")) {
+                    if (e.key === "Escape") closeLightbox();
+                    if (e.key === "ArrowLeft") lbStep(-1);
+                    if (e.key === "ArrowRight") lbStep(1);
+                    return;
+                }
+                if (e.key === "Escape") document.querySelectorAll(".modal-back.open").forEach((m) => m.classList.remove("open"));
+            });
+
+            function openModal(id) {
+                $(id).classList.add("open");
+            }
+            window.closeModal = function (id) {
+                $(id).classList.remove("open");
+            };
+            document.querySelectorAll(".modal-back").forEach((m) =>
+                m.addEventListener("mousedown", (e) => {
+                    if (e.target === m) m.classList.remove("open");
+                })
+            );
+
+            window.openProfile = function (uid) {
+                if (!uid) return;
+                const p = profileOf(uid);
+                const fb = (state.posts.find((x) => x.authorId === uid) || state.comments.find((c) => c.authorId === uid) || {}).authorName;
+                const name = nameOf(uid, fb);
+                const s = userStats(uid);
+                const badges = userBadges(uid);
+                const recent = state.posts.filter((x) => x.authorId === uid).sort((a, b) => ts(b) - ts(a));
+                const photos = recent.filter((x) => (x.images || []).length).slice(0, 6);
+                const since = p && ts(p) ? new Date(ts(p)).toLocaleDateString(undefined, { month: "long", year: "numeric" }) : "";
+                let h = `<button class="modal-close" onclick="closeModal('profileModal')" aria-label="Close">&#10005;</button>
+                    <div class="profile-head">${avatarHtml(uid, fb, "lg")}<div class="info"><b>${esc(name)}</b>
+                    <div class="sub-meta">${p && p.mcName ? "Minecraft: " + esc(p.mcName) : ""}${since ? (p && p.mcName ? " &middot; " : "") + "Joined " + esc(since) : ""}</div></div></div>`;
+                if (badges.length) h += `<div class="badges">${badges.map(([b, c]) => `<span class="badge ${c}">${esc(b)}</span>`).join("")}</div>`;
+                if (p && p.bio) h += `<div class="profile-bio">${rich(p.bio)}</div>`;
+                h += `<div class="me-stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:1rem"><div><b>${s.posts}</b><span>Posts</span></div><div><b>${s.builds}</b><span>Builds</span></div><div><b>${s.likes}</b><span>Likes</span></div><div><b>${s.comments}</b><span>Comments</span></div></div>`;
+                if (photos.length) {
+                    h += `<div class="gallery-grid" style="grid-template-columns:repeat(3,1fr);gap:0.4rem;margin-bottom:1rem">${photos
+                        .map((x) => `<div class="gal-card" onclick="closeModal('profileModal');openPostImages('${esc(x.id)}',0)"><div class="img"><img src="${esc(x.images[0].url)}" alt="" loading="lazy" /></div></div>`)
+                        .join("")}</div>`;
+                }
+                if (recent.length) {
+                    h += `<h3 style="font-family:Bebas Neue,sans-serif;color:var(--primary-blue);font-size:1.3rem">Recent posts</h3>`;
+                    h += recent
+                        .slice(0, 6)
+                        .map((x) => `<div class="mini-item" onclick="closeModal('profileModal');jumpTo('${esc(x.id)}')"><b>${esc(x.title || KINDS[x.kind]?.label || "Post")}</b><span>${esc((KINDS[x.kind] || KINDS.discussion).label)} &middot; ${ago(ts(x))} &middot; ${likesFor(x.id).length} likes</span></div>`)
+                        .join("");
+                } else h += '<p class="muted">No posts yet.</p>';
+                h += `<div class="modal-foot"><span></span><div style="display:flex;gap:0.5rem">${
+                    state.user && state.user.id === uid ? '<button class="btn btn-outline" onclick="closeModal(\'profileModal\');openProfileEdit()">Edit profile</button>' : ""
+                }${recent.length ? `<button class="btn" onclick="closeModal('profileModal');setAuthor('${esc(uid)}')">See all posts</button>` : ""}</div></div>`;
+                $("profileModalBody").innerHTML = h;
+                openModal("profileModal");
+            };
+
+            window.openProfileEdit = function () {
+                if (!requireUser()) return;
+                const p = profileOf(state.user.id) || {};
+                $("pName").value = p.displayName || "";
+                $("pMc").value = p.mcName || "";
+                $("pBio").value = p.bio || "";
+                profileColor = p.color || COLORS[hashStr(state.user.id) % COLORS.length];
+                renderColors();
+                $("profileMsg").textContent = "";
+                openModal("profileEditModal");
+                setTimeout(() => $("pName").focus(), 50);
+            };
+            function renderColors() {
+                $("colorRow").innerHTML = COLORS.map((c) => `<button type="button" class="swatch${c === profileColor ? " active" : ""}" style="background:${c}" data-c="${c}" aria-label="Colour"></button>`).join("");
+            }
+            $("colorRow").addEventListener("click", (e) => {
+                const b = e.target.closest(".swatch");
+                if (!b) return;
+                profileColor = b.dataset.c;
+                renderColors();
+            });
+            window.saveProfile = async function () {
+                const name = $("pName").value.trim().replace(/\s+/g, " ");
+                const mc = $("pMc").value.trim();
+                const msg = $("profileMsg");
+                msg.className = "msg error";
+                if (name.length < 3 || name.length > 24) {
+                    msg.textContent = "Display name must be 3 to 24 characters.";
+                    return;
+                }
+                if (!/^[A-Za-z0-9_ .-]+$/.test(name)) {
+                    msg.textContent = "Use letters, numbers, spaces, dots, dashes or underscores.";
+                    return;
+                }
+                if (mc && !/^[A-Za-z0-9_ ]{2,32}$/.test(mc)) {
+                    msg.textContent = "That Minecraft username does not look right.";
+                    return;
+                }
+                const taken = state.profiles.find((p) => p.id !== state.user.id && String(p.displayName || "").toLowerCase() === name.toLowerCase());
+                if (taken) {
+                    msg.textContent = "Someone already uses that name.";
+                    return;
+                }
+                const data = { userId: state.user.id, displayName: name, mcName: mc, bio: $("pBio").value.trim().slice(0, 300), color: profileColor };
+                const btn = $("saveProfileBtn");
+                btn.disabled = true;
+                try {
+                    const col = state.bread.collection(C.profiles);
+                    const exists = profileOf(state.user.id);
+                    if (exists) {
+                        try {
+                            await col.update(state.user.id, data);
+                        } catch (e) {
+                            if (e && e.status === 404) await col.create(data, state.user.id);
+                            else throw e;
+                        }
+                    } else {
+                        try {
+                            await col.create(data, state.user.id);
+                        } catch (e) {
+                            if (e && e.status === 409) await col.update(state.user.id, data);
+                            else throw e;
+                        }
+                    }
+                    const local = state.profiles.find((p) => p.id === state.user.id);
+                    if (local) Object.assign(local, data);
+                    else state.profiles.push({ id: state.user.id, ...data, createdAt: new Date().toISOString() });
+                    closeModal("profileEditModal");
+                    toast("Profile saved.");
+                    render();
+                } catch (e) {
+                    msg.textContent = errText(e);
+                } finally {
+                    btn.disabled = false;
+                }
+                hub.refresh(C.profiles);
+            };
+
+            function kindPickerHtml() {
+                const kinds = ["build", "poll", "event", "challenge", "discussion"];
+                if (state.admin) kinds.push("announcement");
+                return kinds
+                    .filter((k) => k !== "challenge" || state.admin)
+                    .map((k) => `<button type="button" data-kind="${k}" class="${k === composer.kind ? "active" : ""}${k === "announcement" ? " ann" : ""}">${KINDS[k].label}<small>${KINDS[k].hint}</small></button>`)
+                    .join("");
+            }
+            function syncComposer() {
+                const k = composer.kind;
+                $("kindPicker").innerHTML = kindPickerHtml();
+                $("kindPicker").classList.toggle("hidden", !!composer.editingId);
+                $("cBuildFields").classList.toggle("hidden", !["build", "discussion", "announcement", "event", "challenge"].includes(k));
+                $("cBuildMeta").classList.toggle("hidden", k !== "build");
+                $("cCollabWrap").classList.toggle("hidden", k !== "build");
+                $("cPollFields").classList.toggle("hidden", k !== "poll");
+                $("cEventFields").classList.toggle("hidden", k !== "event");
+                $("cChallengeFields").classList.toggle("hidden", k !== "challenge");
+                $("cAnnFields").classList.toggle("hidden", k !== "announcement");
+                $("cBodyLabel").textContent = KINDS[k].body;
+                $("cTitle").placeholder = k === "poll" ? "What should we vote on?" : k === "announcement" ? "Announcement title" : "Give it a title";
+                $("publishBtn").textContent = composer.editingId ? "Save changes" : k === "announcement" ? "Publish announcement" : k === "poll" ? "Start vote" : "Post";
+                $("publishBtn").className = "btn" + (k === "announcement" ? " btn-gold" : "");
+                document.querySelectorAll("#annLevel button").forEach((b) => b.classList.toggle("active", b.dataset.level === composer.annLevel));
+                const pollLocked = composer.editingId && k === "poll";
+                document.querySelectorAll("#pollOpts input").forEach((i) => (i.disabled = pollLocked && hasVotes()));
+                $("addOptBtn").classList.toggle("hidden", pollLocked && hasVotes());
+                $("cPollMulti").disabled = pollLocked && hasVotes();
+                renderThumbs();
+            }
+            function hasVotes() {
+                return composer.editingId && votesFor(composer.editingId).length > 0;
+            }
+            $("kindPicker").addEventListener("click", (e) => {
+                const b = e.target.closest("button[data-kind]");
+                if (!b) return;
+                composer.kind = b.dataset.kind;
+                syncComposer();
+            });
+            $("annLevel").addEventListener("click", (e) => {
+                const b = e.target.closest("button[data-level]");
+                if (!b) return;
+                composer.annLevel = b.dataset.level;
+                syncComposer();
+            });
+            $("cBody").addEventListener("input", () => {
+                $("cBodyCount").textContent = $("cBody").value.length + " / 4000";
+            });
+
+            function setPollOpts(list) {
+                $("pollOpts").innerHTML = "";
+                list.forEach((v) => addPollOpt(v));
+            }
+            window.addPollOpt = function (v) {
+                const wrap = $("pollOpts");
+                if (wrap.children.length >= 10) {
+                    toast("Up to 10 options.", "error");
+                    return;
+                }
+                const row = document.createElement("div");
+                row.className = "opt-row";
+                row.innerHTML = `<input maxlength="80" placeholder="Option ${wrap.children.length + 1}" /><button type="button" class="btn btn-outline btn-sm" aria-label="Remove">&#10005;</button>`;
+                row.querySelector("input").value = typeof v === "string" ? v : "";
+                row.querySelector("button").onclick = () => {
+                    if (wrap.children.length <= 2) return;
+                    row.remove();
+                };
+                wrap.appendChild(row);
+            };
+
+            window.openComposer = function (kind, editId) {
+                if (!requireProfile()) return;
+                document.querySelectorAll(".menu.open").forEach((m) => m.classList.remove("open"));
+                composer.editingId = editId || null;
+                composer.challengeId = null;
+                composer.images = [];
+                composer.annLevel = "normal";
+                $("composerMsg").textContent = "";
+                $("composerHint").textContent = "";
+                const p = editId ? state.posts.find((x) => x.id === editId) : null;
+                if (p) {
+                    composer.kind = KINDS[p.kind] ? p.kind : "discussion";
+                    composer.images = (p.images || []).map((i) => ({ url: i.url, filename: i.filename }));
+                    composer.annLevel = p.level || "normal";
+                    $("cTitle").value = p.title || "";
+                    $("cBody").value = p.body || "";
+                    $("cTags").value = (p.tags || []).join(", ");
+                    $("cLock").checked = !!p.locked;
+                    const b = p.build || {};
+                    $("cCoords").value = b.coords || "";
+                    $("cDim").value = b.dimension || "";
+                    $("cCollab").value = b.collab || "";
+                    const poll = p.poll || {};
+                    setPollOpts(poll.options && poll.options.length ? poll.options : ["", ""]);
+                    $("cPollEnd").value = toLocalInput(poll.endsAt);
+                    $("cPollShow").value = poll.show || "after";
+                    $("cPollMulti").checked = !!poll.multi;
+                    const ev = p.event || {};
+                    $("cEventStart").value = toLocalInput(ev.startsAt);
+                    $("cEventEnd").value = toLocalInput(ev.endsAt);
+                    $("cEventLoc").value = ev.location || "";
+                    const ch = p.challenge || {};
+                    $("cChallengeEnd").value = toLocalInput(ch.endsAt);
+                    $("cChallengePrize").value = ch.prize || "";
+                    $("cAnnPin").checked = !!p.pinned;
+                    $("composerTitle").textContent = "Edit Post";
+                } else {
+                    composer.kind = kind && KINDS[kind] ? kind : "build";
+                    if (composer.kind === "announcement" && !state.admin) composer.kind = "discussion";
+                    ["cTitle", "cBody", "cTags", "cCoords", "cCollab", "cPollEnd", "cEventStart", "cEventEnd", "cEventLoc", "cChallengeEnd", "cChallengePrize"].forEach((id) => ($(id).value = ""));
+                    $("cDim").value = "";
+                    $("cPollShow").value = "after";
+                    $("cPollMulti").checked = false;
+                    $("cLock").checked = false;
+                    $("cAnnPin").checked = true;
+                    setPollOpts(["", ""]);
+                    $("composerTitle").textContent = "New Post";
+                }
+                $("cBodyCount").textContent = $("cBody").value.length + " / 4000";
+                syncComposer();
+                openModal("composerModal");
+                setTimeout(() => $("cTitle").focus(), 50);
+            };
+
+            function renderThumbs() {
+                $("thumbs").innerHTML = composer.images
+                    .map((img, i) => `<div class="thumb"><img src="${esc(img.preview || img.url)}" alt="" />${i === 0 ? '<span class="cover">Cover</span>' : ""}<button type="button" data-i="${i}" aria-label="Remove">&#10005;</button></div>`)
+                    .join("");
+            }
+            $("thumbs").addEventListener("click", (e) => {
+                const b = e.target.closest("button[data-i]");
+                if (!b) return;
+                const img = composer.images.splice(Number(b.dataset.i), 1)[0];
+                if (img && img.preview) URL.revokeObjectURL(img.preview);
+                renderThumbs();
+            });
+            const drop = $("dropZone");
+            drop.addEventListener("click", () => $("fileInput").click());
+            drop.addEventListener("dragover", (e) => {
+                e.preventDefault();
+                drop.classList.add("drag");
+            });
+            drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+            drop.addEventListener("drop", (e) => {
+                e.preventDefault();
+                drop.classList.remove("drag");
+                addFiles(e.dataTransfer.files);
+            });
+            $("fileInput").addEventListener("change", (e) => {
+                addFiles(e.target.files);
+                e.target.value = "";
+            });
+            document.addEventListener("paste", (e) => {
+                if (!$("composerModal").classList.contains("open")) return;
+                const files = [...(e.clipboardData || {}).files || []].filter((f) => f.type.startsWith("image/"));
+                if (files.length) addFiles(files);
+            });
+            function addFiles(list) {
+                const files = [...list].filter((f) => f.type.startsWith("image/"));
+                for (const f of files) {
+                    if (composer.images.length >= MAX_IMAGES) {
+                        toast("Up to " + MAX_IMAGES + " images per post.", "error");
+                        break;
+                    }
+                    if (f.size > hub.MAX_UPLOAD_BYTES) {
+                        toast(f.name + " is too large.", "error");
+                        continue;
+                    }
+                    composer.images.push({ file: f, preview: URL.createObjectURL(f) });
+                }
+                renderThumbs();
+            }
+
+            async function shrinkImage(file) {
+                if (file.type === "image/gif" || file.size < 600 * 1024) return file;
+                try {
+                    const bmp = await createImageBitmap(file);
+                    const MAX = 2048;
+                    const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+                    const w = Math.round(bmp.width * scale);
+                    const h = Math.round(bmp.height * scale);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+                    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
+                    if (!blob || blob.size >= file.size) return file;
+                    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+                } catch (_) {
+                    return file;
+                }
+            }
+
+            function parseTags(s) {
+                return [
+                    ...new Set(
+                        String(s || "")
+                            .split(/[,\s]+/)
+                            .map((t) => t.replace(/^#/, "").toLowerCase().replace(/[^a-z0-9_-]/g, ""))
+                            .filter((t) => t.length >= 2 && t.length <= 30)
+                    )
+                ].slice(0, 8);
+            }
+
+            window.publishPost = async function () {
+                if (!requireProfile()) return;
+                const k = composer.kind;
+                const msg = $("composerMsg");
+                msg.className = "msg error";
+                msg.textContent = "";
+                const title = $("cTitle").value.trim();
+                const body = $("cBody").value.trim();
+                if (!title && k !== "discussion") {
+                    msg.textContent = "Add a title.";
+                    return;
+                }
+                if (!title && !body) {
+                    msg.textContent = "Write something first.";
+                    return;
+                }
+                if (k === "build" && !composer.images.length) {
+                    msg.textContent = "Add at least one photo of your build.";
+                    return;
+                }
+                if (k === "announcement" && !state.admin) {
+                    msg.textContent = "Only admins can post announcements.";
+                    return;
+                }
+                const data = {
+                    kind: k,
+                    title: title.slice(0, 120),
+                    body: body.slice(0, 4000),
+                    tags: parseTags($("cTags").value),
+                    locked: $("cLock").checked
+                };
+                if (k === "build") data.build = { coords: $("cCoords").value.trim(), dimension: $("cDim").value, collab: $("cCollab").value.trim() };
+                if (k === "poll") {
+                    const opts = [...document.querySelectorAll("#pollOpts input")].map((i) => i.value.trim()).filter(Boolean);
+                    if (new Set(opts.map((o) => o.toLowerCase())).size !== opts.length) {
+                        msg.textContent = "Options must be different.";
+                        return;
+                    }
+                    if (opts.length < 2) {
+                        msg.textContent = "Add at least two options.";
+                        return;
+                    }
+                    const endsAt = fromLocalInput($("cPollEnd").value);
+                    if (endsAt && endsAt < Date.now() && !composer.editingId) {
+                        msg.textContent = "The closing time is in the past.";
+                        return;
+                    }
+                    const prevPoll = composer.editingId ? (state.posts.find((p) => p.id === composer.editingId) || {}).poll || {} : {};
+                    data.poll = { options: hasVotes() ? prevPoll.options : opts, multi: hasVotes() ? !!prevPoll.multi : $("cPollMulti").checked, endsAt, show: $("cPollShow").value, closed: !!prevPoll.closed && !(endsAt && endsAt > Date.now()) };
+                }
+                if (k === "event") {
+                    const s = fromLocalInput($("cEventStart").value);
+                    const e = fromLocalInput($("cEventEnd").value);
+                    if (!s) {
+                        msg.textContent = "Pick when the event starts.";
+                        return;
+                    }
+                    if (e && e < s) {
+                        msg.textContent = "The event ends before it starts.";
+                        return;
+                    }
+                    data.event = { startsAt: s, endsAt: e, location: $("cEventLoc").value.trim() };
+                }
+                if (k === "challenge") data.challenge = { endsAt: fromLocalInput($("cChallengeEnd").value), prize: $("cChallengePrize").value.trim() };
+                if (k === "announcement") {
+                    data.level = composer.annLevel;
+                    data.pinned = $("cAnnPin").checked;
+                }
+                if (!composer.editingId && Date.now() - state.lastPostAt < POST_COOLDOWN_MS && !state.admin) {
+                    msg.textContent = "Wait a few seconds before posting again.";
+                    return;
+                }
+
+                const btn = $("publishBtn");
+                btn.disabled = true;
+                const uploaded = [];
+                try {
+                    const images = [];
+                    let n = 0;
+                    for (const img of composer.images) {
+                        n++;
+                        if (img.file) {
+                            btn.textContent = "Uploading " + n + " of " + composer.images.length;
+                            const f = await shrinkImage(img.file);
+                            if (f.size > hub.MAX_UPLOAD_BYTES) throw { error: img.file.name + " is too large." };
+                            const res = await state.bread.files.upload(f);
+                            const url = res.fullUrl || state.bread.files.url(res.filename);
+                            uploaded.push(res.filename);
+                            images.push({ url, filename: res.filename });
+                        } else images.push({ url: img.url, filename: img.filename || "" });
+                    }
+                    data.images = images;
+                    btn.textContent = "Posting";
+                    const col = state.bread.collection(C.posts);
+                    if (composer.editingId) {
+                        const old = state.posts.find((p) => p.id === composer.editingId) || {};
+                        data.editedAt = Date.now();
+                        await col.update(composer.editingId, data);
+                        const keep = new Set(images.map((i) => i.filename).filter(Boolean));
+                        for (const img of old.images || []) {
+                            if (img.filename && !keep.has(img.filename)) {
+                                try {
+                                    await state.bread.files.delete(img.filename);
+                                } catch (_) {}
+                            }
+                        }
+                        Object.assign(old, data);
+                        toast("Post updated.");
+                    } else {
+                        data.authorId = state.user.id;
+                        data.authorName = myName();
+                        if (state.admin) data.authorAdmin = true;
+                        if (composer.challengeId) data.challengeId = composer.challengeId;
+                        if (data.pinned === undefined) data.pinned = false;
+                        await col.create(data);
+                        state.lastPostAt = Date.now();
+                        toast(k === "announcement" ? "Announcement published." : "Posted.");
+                        if (composer.challengeId) {
+                            const ch = state.posts.find((p) => p.id === composer.challengeId);
+                            if (ch && !ch.locked) {
+                                try {
+                                    await createDoc(C.comments, { postId: ch.id, parentId: "", body: "Entered with **" + data.title + "**", authorId: state.user.id, authorName: myName(), entry: true });
+                                } catch (_) {}
+                                hub.refresh(C.comments);
+                            }
+                        }
+                    }
+                    composer.images.forEach((i) => i.preview && URL.revokeObjectURL(i.preview));
+                    composer.images = [];
+                    closeModal("composerModal");
+                    state.view = "feed";
+                    render();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } catch (e) {
+                    for (const f of uploaded) {
+                        try {
+                            await state.bread.files.delete(f);
+                        } catch (_) {}
+                    }
+                    msg.textContent = errText(e);
+                } finally {
+                    btn.disabled = false;
+                    syncComposer();
+                }
+                hub.refresh(C.posts);
+            };
+
+            window.jumpTo = function (id) {
+                state.view = "feed";
+                state.kind = "all";
+                state.tag = "";
+                state.author = "";
+                state.search = "";
+                $("searchInput").value = "";
+                const list = filteredPosts().filter((p) => !isPinned(p));
+                const idx = list.findIndex((p) => p.id === id);
+                if (idx >= state.shown) state.shown = idx + 5;
+                render();
+                const el = $("post-" + id);
+                if (el) {
+                    el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    el.classList.add("flash");
+                    setTimeout(() => el.classList.remove("flash"), 1800);
+                }
+            };
+
+            window.showNewPosts = function () {
+                $("newPill").classList.remove("show");
+                state.view = "feed";
+                state.sort = "new";
+                $("sortSelect").value = "new";
+                render();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            };
+
+            function trackNew(docs) {
+                const ids = new Set(docs.map((d) => d.id));
+                if (state.knownIds === null) {
+                    let seen = 0;
+                    try {
+                        seen = Number(localStorage.getItem(SEEN_KEY) || 0);
+                    } catch (_) {}
+                    if (seen) docs.forEach((d) => ts(d) > seen && (!state.user || d.authorId !== state.user.id) && state.newIds.add(d.id));
+                    try {
+                        localStorage.setItem(SEEN_KEY, String(Date.now()));
+                    } catch (_) {}
+                    state.knownIds = ids;
+                    return;
+                }
+                const fresh = docs.filter((d) => !state.knownIds.has(d.id) && (!state.user || d.authorId !== state.user.id));
+                state.knownIds = ids;
+                if (!fresh.length) return;
+                fresh.forEach((d) => state.newIds.add(d.id));
+                try {
+                    localStorage.setItem(SEEN_KEY, String(Date.now()));
+                } catch (_) {}
+                if (window.scrollY > 400) {
+                    const pill = $("newPill");
+                    const n = (Number(pill.dataset.n) || 0) + fresh.length;
+                    pill.dataset.n = n;
+                    pill.textContent = n + " new " + (n === 1 ? "post" : "posts");
+                    pill.classList.add("show");
+                }
+            }
+            window.addEventListener("scroll", () => {
+                if (window.scrollY < 200) {
+                    const pill = $("newPill");
+                    pill.classList.remove("show");
+                    pill.dataset.n = 0;
+                }
+            });
+
+            function openFromHash() {
+                let hash = "";
+                try {
+                    hash = (window.parent && window.parent !== window ? window.parent.location.hash : "") || location.hash;
+                } catch (_) {
+                    hash = location.hash;
+                }
+                const m = /^#post-([A-Za-z0-9_-]+)/.exec(hash || "");
+                if (!m) return false;
+                const id = m[1];
+                if (!state.posts.some((p) => p.id === id)) return false;
+                state.openComments.add(id);
+                setTimeout(() => jumpTo(id), 50);
+                return true;
+            }
+
+            let hashHandled = false;
+            const watchers = [];
+            function startWatching() {
+                watchers.push(
+                    window.AFO.watch(C.posts, (docs) => {
+                        if (!docs) {
+                            if (!state.loaded.posts) {
+                                state.loaded.posts = true;
+                                $("viewArea").innerHTML = emptyHtml("Could not load posts", hub.getStatus().message || "The backend is not connected right now.");
+                            }
+                            return;
+                        }
+                        trackNew(docs);
+                        state.posts = docs;
+                        state.loaded.posts = true;
+                        scheduleRender();
+                        if (!hashHandled) hashHandled = openFromHash();
+                    })
+                );
+                watchers.push(
+                    window.AFO.watch(C.comments, (docs) => {
+                        if (!docs) return;
+                        const temps = state.comments.filter((c) => String(c.id).startsWith("tmp_"));
+                        state.comments = docs.concat(temps);
+                        scheduleRender();
+                    })
+                );
+                watchers.push(
+                    window.AFO.watch(C.reactions, (docs) => {
+                        if (!docs) return;
+                        state.reactions = docs;
+                        scheduleRender();
+                    })
+                );
+                watchers.push(
+                    window.AFO.watch(C.votes, (docs) => {
+                        if (!docs) return;
+                        state.votes = docs;
+                        scheduleRender();
+                    })
+                );
+                watchers.push(
+                    window.AFO.watch(C.profiles, (docs) => {
+                        if (!docs) return;
+                        state.profiles = docs;
+                        scheduleRender();
+                    })
+                );
+            }
+
+            let reportsUnsub = null;
+            async function loadReports() {
+                if (reportsUnsub) {
+                    reportsUnsub();
+                    reportsUnsub = null;
+                }
+                state.reports = [];
+                if (!state.admin) return;
+                try {
+                    const res = await state.bread.collection(C.reports).get({ limit: 500, orderBy: "createdAt", order: "desc" });
+                    const list = Array.isArray(res) ? res : (res && (res.documents || res.data || res.items)) || [];
+                    state.reports = list.map((d) => (d && d.data && typeof d.data === "object" ? { ...d.data, id: d.id, createdAt: d.createdAt } : d));
+                    scheduleRender();
+                } catch (_) {}
+            }
+
+            async function loadUser() {
+                state.bread = await hub.client();
+                state.user = state.bread ? await hub.currentUser() : null;
+                state.admin = state.user ? await hub.isAdmin(state.user) : false;
+                if (!state.admin && state.view === "reports") state.view = "feed";
+                loadReports();
+                scheduleRender();
+            }
+
+            window.AFO.onAuth(loadUser);
+            window.addEventListener("pagehide", () => watchers.forEach((u) => u()));
+            setInterval(() => {
+                if (!document.hidden) scheduleRender();
+            }, 60000);
+            setInterval(() => {
+                if (state.admin && !document.hidden) loadReports();
+            }, 120000);
+
+            startWatching();
+            loadUser();
+            render();
+        </script>
+    </body>
+</html>
