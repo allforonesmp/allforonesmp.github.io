@@ -920,7 +920,12 @@
                                 <option value="all">All</option>
                             </select>
                             <button class="btn btn-outline" onclick="loadAccounts()">Refresh</button>
+                            <button class="btn btn-outline" onclick="copyRules()">Copy rules</button>
                         </div>
+                        <p class="hint" style="margin-bottom: 1rem">
+                            After approving or deleting accounts, click Copy rules and paste the result into the backend
+                            dashboard's rules, so the backend also knows who is approved.
+                        </p>
                         <div id="accountList"><div class="empty-state">Loading accounts...</div></div>
                     </div>
                 </div>
@@ -1553,6 +1558,18 @@
                 });
             };
 
+            window.copyRules = async function () {
+                try {
+                    if (!currentAccounts.length) currentAccounts = await hub.listAccounts();
+                    const approved = currentAccounts.filter((a) => a.status === "approved" && a.email).map((a) => a.email);
+                    const text = JSON.stringify(hub.rulesFor(approved), null, 2);
+                    await navigator.clipboard.writeText(text);
+                    showToast("Rules copied. Paste them into the backend dashboard.", "success");
+                } catch (e) {
+                    showToast("Could not copy rules: " + hub.errorText(e), "error");
+                }
+            };
+
             async function accountAction(account, action) {
                 const name = account.email || "this account";
                 const by = (currentUser && currentUser.email) || "";
@@ -1565,7 +1582,7 @@
                     } else {
                         const status = action === "approve" ? "approved" : "rejected";
                         await hub.setAccountStatus(account.id, status, by);
-                        showToast(`${name} is now ${ACCOUNT_LABELS[status].toLowerCase()}.`, "success");
+                        showToast(`${name} is now ${ACCOUNT_LABELS[status].toLowerCase()}. Click Copy rules and update the backend dashboard.`, "success");
                     }
                     await loadAccounts();
                 } catch (e) {

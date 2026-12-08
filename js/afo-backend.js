@@ -532,6 +532,93 @@
             return data;
         };
 
+        hub.ADMIN_EMAILS = ["kaioliver111@gmail.com"];
+
+        hub.rulesFor = function (approvedEmails, adminEmails) {
+            function q(e) {
+                return "'" + String(e).trim().toLowerCase().replace(/'/g, "") + "'";
+            }
+            function anyEmail(list) {
+                var parts = list.map(function (e) {
+                    return "request.auth.email == " + q(e);
+                });
+                return parts.length ? "(" + parts.join(" || ") + ")" : "false";
+            }
+            var admins = Array.from(new Set((adminEmails || hub.ADMIN_EMAILS).map(function (e) {
+                return String(e).trim().toLowerCase();
+            }))).filter(Boolean).sort();
+            var approvedList = Array.from(new Set(admins.concat((approvedEmails || []).map(function (e) {
+                return String(e).trim().toLowerCase();
+            })))).filter(Boolean).sort();
+            var admin = anyEmail(admins);
+            var approved = anyEmail(approvedList);
+            var signedIn = "request.auth.uid != null";
+            function owned(field) {
+                return "(" + signedIn + " && resource.data." + field + " == request.auth.uid)";
+            }
+            function creates(field) {
+                return approved + " && request.data." + field + " == request.auth.uid";
+            }
+            return {
+                version: 1,
+                default: {
+                    read: { expr: admin },
+                    write: { expr: admin }
+                },
+                collections: {
+                    site: { read: { expr: "true" }, write: { expr: admin } },
+                    news: { read: { expr: "true" }, write: { expr: admin } },
+                    admin: { read: { expr: admin }, write: { expr: admin } },
+                    accounts: {
+                        read: { expr: owned("uid") + " || " + admin },
+                        create: {
+                            expr:
+                                signedIn +
+                                " && request.data.uid == request.auth.uid && request.data.email == request.auth.email && request.data.status == 'pending'"
+                        },
+                        update: { expr: admin },
+                        delete: { expr: admin }
+                    },
+                    social_profiles: {
+                        read: { expr: "true" },
+                        create: { expr: signedIn + " && request.data.userId == request.auth.uid" },
+                        update: { expr: owned("userId") + " || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_posts: {
+                        read: { expr: "true" },
+                        create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
+                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        delete: { expr: owned("authorId") + " || " + admin }
+                    },
+                    social_comments: {
+                        read: { expr: "true" },
+                        create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
+                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        delete: { expr: owned("authorId") + " || " + owned("postAuthorId") + " || " + admin }
+                    },
+                    social_reactions: {
+                        read: { expr: "true" },
+                        create: { expr: creates("userId") },
+                        update: { expr: owned("userId") + " || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_votes: {
+                        read: { expr: "true" },
+                        create: { expr: creates("userId") },
+                        update: { expr: "(" + approved + " && " + owned("userId") + ") || " + admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    },
+                    social_reports: {
+                        read: { expr: admin },
+                        create: { expr: creates("userId") + " && request.data.resolved == false" },
+                        update: { expr: admin },
+                        delete: { expr: owned("userId") + " || " + admin }
+                    }
+                }
+            };
+        };
+
         hub.onAuth = function (fn) {
             authListeners.push(fn);
             return function () {
