@@ -1837,7 +1837,7 @@
             }
 
             function profileOf(uid) {
-                return state.profiles.find((p) => p.id === uid || p.userId === uid) || null;
+                return state.profiles.find((p) => p.id === uid && p.userId === uid && (!p.ownerId || p.ownerId === uid)) || null;
             }
             function nameOf(uid, fallback) {
                 const p = profileOf(uid);
@@ -2363,7 +2363,7 @@
                 else if (likes) tools += `<span>${likes} ${likes === 1 ? "like" : "likes"}</span>`;
                 if (state.user && !p.locked) tools += `<button onclick="startReply('${esc(p.id)}','${esc(isReply ? c.parentId : c.id)}','${esc(nameOf(c.authorId, c.authorName))}')">Reply</button>`;
                 if (mine) tools += `<button onclick="editComment('${cid}')">Edit</button>`;
-                if (mine || state.admin || (state.user && p.authorId === state.user.id)) tools += `<button onclick="deleteComment('${cid}')">Delete</button>`;
+                if (mine || state.admin || (state.user && p.authorId === state.user.id && c.postAuthorId === state.user.id)) tools += `<button onclick="deleteComment('${cid}')">Delete</button>`;
                 if (state.user && !mine) tools += `<button onclick="openReport('${esc(p.id)}','${cid}')">Report</button>`;
                 return `<div class="comment" id="c-${cid}">${avatarHtml(c.authorId, c.authorName, "sm")}<div class="comment-main">
                     <div class="comment-bubble"><button class="author" style="font-size:0.88rem" onclick="openProfile('${esc(c.authorId)}')">${esc(nameOf(c.authorId, c.authorName))}</button>${c.authorAdmin ? '<span class="admin-badge">ADMIN</span>' : ""}${p.authorId === c.authorId ? ' <span class="sub-meta">&middot; author</span>' : ""}
@@ -2528,6 +2528,10 @@
                     goSignIn();
                     return false;
                 }
+                if (!state.user.isVerified) {
+                    toast("Verify your email first. Check your inbox or resend it from the Account page.", "error");
+                    return false;
+                }
                 return true;
             }
             function requireProfile() {
@@ -2676,7 +2680,8 @@
                 }
                 state.lastCommentAt = Date.now();
                 const data = { postId, parentId: parentId || "", body: body.slice(0, 1000), authorId: state.user.id, authorName: myName() };
-                if (state.admin) data.authorAdmin = true;
+                data.authorAdmin = !!state.admin;
+                data.postAuthorId = p.authorId || "";
                 const temp = { ...data, id: "tmp_" + Date.now(), createdAt: new Date().toISOString() };
                 state.comments.push(temp);
                 delete state.drafts[key];
@@ -3454,7 +3459,7 @@
                     } else {
                         data.authorId = state.user.id;
                         data.authorName = myName();
-                        if (state.admin) data.authorAdmin = true;
+                        data.authorAdmin = !!state.admin;
                         if (composer.challengeId) data.challengeId = composer.challengeId;
                         if (data.pinned === undefined) data.pinned = false;
                         await col.create(data);
@@ -3464,7 +3469,7 @@
                             const ch = state.posts.find((p) => p.id === composer.challengeId);
                             if (ch && !ch.locked) {
                                 try {
-                                    await createDoc(C.comments, { postId: ch.id, parentId: "", body: "Entered with **" + data.title + "**", authorId: state.user.id, authorName: myName(), entry: true });
+                                    await createDoc(C.comments, { postId: ch.id, parentId: "", body: "Entered with **" + data.title + "**", authorId: state.user.id, authorName: myName(), authorAdmin: !!state.admin, postAuthorId: ch.authorId || "", entry: true });
                                 } catch (_) {}
                                 hub.refresh(C.comments);
                             }
