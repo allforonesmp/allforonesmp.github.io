@@ -394,6 +394,44 @@
             return adminCache.promise;
         };
 
+        hub.onAuth = function (fn) {
+            authListeners.push(fn);
+            return function () {
+                authListeners = authListeners.filter(function (f) {
+                    return f !== fn;
+                });
+            };
+        };
+
+        hub.authChanged = function () {
+            adminCache = { uid: null, value: null, promise: null };
+            authListeners.slice().forEach(function (fn) {
+                safeCall(fn);
+            });
+        };
+
+        hub.errorText = function (e) {
+            if (!e) return "Something went wrong.";
+            if (typeof e === "string") return e;
+            if (e.error) return e.error;
+            if (e.message) return e.message;
+            return "Something went wrong.";
+        };
+
+        window.addEventListener("online", function () {
+            hub.probe();
+        });
+        window.addEventListener("offline", function () {
+            setStatus("offline");
+        });
+
+        hub.probe();
+        return hub;
+    }
+
+    function addAccountTools(hub) {
+        if (hub.accountToolsVersion === 1) return;
+        hub.accountToolsVersion = 1;
         hub.ACCOUNTS = "accounts";
 
         function unwrapList(res) {
@@ -618,43 +656,10 @@
                 }
             };
         };
-
-        hub.onAuth = function (fn) {
-            authListeners.push(fn);
-            return function () {
-                authListeners = authListeners.filter(function (f) {
-                    return f !== fn;
-                });
-            };
-        };
-
-        hub.authChanged = function () {
-            adminCache = { uid: null, value: null, promise: null };
-            authListeners.slice().forEach(function (fn) {
-                safeCall(fn);
-            });
-        };
-
-        hub.errorText = function (e) {
-            if (!e) return "Something went wrong.";
-            if (typeof e === "string") return e;
-            if (e.error) return e.error;
-            if (e.message) return e.message;
-            return "Something went wrong.";
-        };
-
-        window.addEventListener("online", function () {
-            hub.probe();
-        });
-        window.addEventListener("offline", function () {
-            setStatus("offline");
-        });
-
-        hub.probe();
-        return hub;
     }
 
     var hub = parentHub || createHub();
+    addAccountTools(hub);
     window.AFO_HUB = hub;
 
     var localUnsubs = [];
