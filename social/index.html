@@ -329,6 +329,57 @@
                 border-radius: 9px;
                 font-size: 0.8rem;
             }
+            .av-wrap {
+                position: relative;
+                display: inline-flex;
+                flex: 0 0 auto;
+            }
+            .pdot {
+                position: absolute;
+                right: -3px;
+                bottom: -3px;
+                width: 13px;
+                height: 13px;
+                border-radius: 50%;
+                border: 2.5px solid var(--white);
+                background: #9aa5b1;
+            }
+            .pdot.online {
+                background: #2ecc71;
+            }
+            .pdot.away {
+                background: #f1c40f;
+            }
+            .pdot.busy {
+                background: #e74c3c;
+            }
+            .presence {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                font-size: 0.82rem;
+                color: var(--text-light);
+            }
+            .presence i {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #9aa5b1;
+                display: inline-block;
+            }
+            .presence.online i {
+                background: #2ecc71;
+            }
+            .presence.online {
+                color: #27ae60;
+                font-weight: 700;
+            }
+            .presence.away i {
+                background: #f1c40f;
+            }
+            .presence.busy i {
+                background: #e74c3c;
+            }
             .avatar.lg {
                 width: 72px;
                 height: 72px;
@@ -1479,6 +1530,10 @@
             <aside class="sidebar">
                 <div class="card side-card" id="meCard"></div>
                 <div class="card side-card side-hide-mobile">
+                    <h3>Active Now</h3>
+                    <div id="activeNow" class="muted">Nobody is active right now.</div>
+                </div>
+                <div class="card side-card side-hide-mobile">
                     <h3>Top Builders</h3>
                     <div id="topBuilders" class="muted">No builds yet.</div>
                 </div>
@@ -1607,30 +1662,6 @@
             </div>
         </div>
 
-        <div class="modal-back" id="profileEditModal">
-            <div class="modal">
-                <button class="modal-close" onclick="closeModal('profileEditModal')" aria-label="Close">&#10005;</button>
-                <h2>Your Social Profile</h2>
-                <p class="muted">This is how you show up on posts and comments. Your email is never shown.</p>
-                <label class="field" for="pName">Display name</label>
-                <input id="pName" maxlength="24" placeholder="3 to 24 characters" />
-                <label class="field" for="pMc">Minecraft username</label>
-                <input id="pMc" maxlength="32" placeholder="Shows your skin head as your picture" />
-                <label class="field" for="pBio">Bio</label>
-                <textarea id="pBio" maxlength="300" rows="3" placeholder="What do you like to build?"></textarea>
-                <label class="field">Colour</label>
-                <div class="color-row" id="colorRow"></div>
-                <div class="msg" id="profileMsg"></div>
-                <div class="modal-foot">
-                    <span></span>
-                    <div style="display: flex; gap: 0.5rem">
-                        <button class="btn btn-outline" onclick="closeModal('profileEditModal')">Cancel</button>
-                        <button class="btn" id="saveProfileBtn" onclick="saveProfile()">Save</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         <div class="modal-back" id="profileModal">
             <div class="modal" id="profileModalBody"></div>
         </div>
@@ -1737,7 +1768,6 @@
 
             const composer = { kind: "build", images: [], editingId: null, annLevel: "normal", reportTarget: null };
             const lb = { list: [], i: 0, cap: "" };
-            let profileColor = COLORS[0];
 
             function $(id) {
                 return document.getElementById(id);
@@ -1844,15 +1874,36 @@
                 if (p && p.displayName) return p.displayName;
                 return fallback || "Player";
             }
-            function avatarHtml(uid, fallbackName, size) {
+            const ACTIVE_MS = 6 * 60 * 1000;
+            function presence(uid) {
+                const p = profileOf(uid);
+                if (!p) return { key: "", text: "" };
+                const mode = p.statusMode || "auto";
+                const last = Number(p.lastActiveAt) || 0;
+                const showLast = p.showLastActive !== false;
+                if (mode === "hidden") return { key: "", text: "" };
+                const recent = last && Date.now() - last < ACTIVE_MS;
+                if (mode === "busy") return { key: "busy", text: "Do not disturb" };
+                if (mode === "away") return { key: "away", text: "Away" };
+                if (recent) return { key: "online", text: "Active now" };
+                if (last && showLast) return { key: "offline", text: "Last active " + ago(last) };
+                return { key: "offline", text: "Offline" };
+            }
+            function avatarHtml(uid, fallbackName, size, withDot) {
                 const p = profileOf(uid);
                 const name = nameOf(uid, fallbackName);
                 const color = (p && p.color) || COLORS[hashStr(uid || name) % COLORS.length];
                 const cls = "avatar" + (size ? " " + size : "");
-                if (p && p.mcName) {
-                    return `<span class="${cls}" style="background:${esc(color)}"><img src="https://mc-heads.net/avatar/${encodeURIComponent(p.mcName)}/96" alt="" loading="lazy" onerror="this.remove()" /></span>`;
+                let inner = esc(name.charAt(0).toUpperCase());
+                if (p && p.avatarUrl && String(p.avatarUrl).indexOf(hub.ORIGIN + "/") === 0) {
+                    inner = `<img src="${esc(p.avatarUrl)}" alt="" loading="lazy" style="image-rendering:auto" onerror="this.remove()" />`;
+                } else if (p && p.mcName) {
+                    inner = `<img src="https://mc-heads.net/avatar/${encodeURIComponent(p.mcName)}/96" alt="" loading="lazy" onerror="this.remove()" />`;
                 }
-                return `<span class="${cls}" style="background:${esc(color)}">${esc(name.charAt(0).toUpperCase())}</span>`;
+                const pr = withDot ? presence(uid) : null;
+                const dot = pr && pr.key && pr.key !== "offline" ? `<span class="pdot ${pr.key}" title="${esc(pr.text)}"></span>` : "";
+                if (!dot) return `<span class="${cls}" style="background:${esc(color)}">${inner}</span>`;
+                return `<span class="av-wrap"><span class="${cls}" style="background:${esc(color)}">${inner}</span>${dot}</span>`;
             }
             function authorIsAdmin(uid) {
                 return state.posts.some((p) => p.authorId === uid && p.authorAdmin) || state.comments.some((c) => c.authorId === uid && c.authorAdmin);
@@ -2088,7 +2139,8 @@
             }
 
             function renderMembers() {
-                const list = memberList().sort((a, b) => b.stats.likes - a.stats.likes || b.stats.posts - a.stats.posts || a.name.localeCompare(b.name));
+                const rank = (uid) => ({ online: 3, busy: 2, away: 1 })[presence(uid).key] || 0;
+                const list = memberList().sort((a, b) => rank(b.uid) - rank(a.uid) || b.stats.likes - a.stats.likes || b.stats.posts - a.stats.posts || a.name.localeCompare(b.name));
                 if (!list.length) {
                     $("viewArea").innerHTML = emptyHtml("No members yet", "Set up your profile to appear here.");
                     return;
@@ -2098,12 +2150,18 @@
                     list
                         .map(
                             (m) => `<div class="card member" onclick="openProfile('${esc(m.uid)}')">
-                                ${avatarHtml(m.uid, m.fb)}
-                                <div class="info"><b>${esc(m.name)}</b><span>${m.stats.posts} posts &middot; ${m.stats.likes} likes &middot; ${m.stats.comments} comments</span></div>
+                                ${avatarHtml(m.uid, m.fb, "", true)}
+                                <div class="info"><b>${esc(m.name)}</b><span>${m.stats.posts} posts &middot; ${m.stats.likes} likes &middot; ${m.stats.comments} comments</span>${presenceHtml(m.uid)}</div>
                             </div>`
                         )
                         .join("") +
                     "</div>";
+            }
+
+            function presenceHtml(uid) {
+                const pr = presence(uid);
+                if (!pr.text) return "";
+                return `<div class="presence ${pr.key}"><i></i>${esc(pr.text)}</div>`;
             }
 
             function openReports() {
@@ -2167,7 +2225,7 @@
                 const long = body.length > 500 || body.split("\n").length > 7;
                 const expanded = state.expanded.has(p.id);
                 let h = `<article class="${cls}" id="post-${pid}">`;
-                h += `<div class="post-head">${avatarHtml(p.authorId, p.authorName)}<div class="post-meta">
+                h += `<div class="post-head">${avatarHtml(p.authorId, p.authorName, "", true)}<div class="post-meta">
                     <button class="author" onclick="openProfile('${esc(p.authorId)}')">${esc(nameOf(p.authorId, p.authorName))}</button>${p.authorAdmin ? '<span class="admin-badge">ADMIN</span>' : ""}
                     <div class="sub-meta" title="${esc(new Date(ts(p)).toLocaleString())}">${ago(ts(p))}${p.editedAt ? ' &middot; <span class="edited">edited</span>' : ""}</div>
                 </div>${kind !== "announcement" ? `<span class="kind-pill ${kind}">${esc(KINDS[kind].label)}</span>` : ""}</div>`;
@@ -2393,8 +2451,8 @@
                 } else {
                     const p = profileOf(state.user.id);
                     const s = userStats(state.user.id);
-                    me.innerHTML = `<div class="me-card">${avatarHtml(state.user.id, myName())}<div style="min-width:0;flex:1"><b>${esc(myName())}</b>${state.admin ? '<span class="admin-badge">ADMIN</span>' : ""}<div class="sub-meta">${p && p.mcName ? esc(p.mcName) : "No Minecraft name set"}</div></div></div>
-                        ${p ? "" : '<p class="muted" style="margin-top:0.7rem">Set a display name before you post.</p>'}
+                    me.innerHTML = `<div class="me-card">${avatarHtml(state.user.id, myName(), "", true)}<div style="min-width:0;flex:1"><b>${esc(myName())}</b>${state.admin ? '<span class="admin-badge">ADMIN</span>' : ""}<div class="sub-meta">${p && p.mcName ? esc(p.mcName) : "No Minecraft name set"}</div>${presenceHtml(state.user.id)}</div></div>
+                        ${p ? "" : '<p class="muted" style="margin-top:0.7rem">Set up your profile on the Account page before you post.</p>'}
                         <div class="me-stats"><div><b>${s.posts}</b><span>Posts</span></div><div><b>${s.likes}</b><span>Likes</span></div><div><b>${s.comments}</b><span>Comments</span></div></div>
                         <div style="display:flex;gap:0.4rem;margin-top:0.8rem"><button class="btn btn-outline btn-sm" style="flex:1" onclick="openProfileEdit()">Edit profile</button><button class="btn btn-outline btn-sm" style="flex:1" onclick="openProfile('${esc(state.user.id)}')">View profile</button></div>`;
                 }
@@ -2412,6 +2470,14 @@
                           .map((m, i) => `<div class="rank-row" onclick="openProfile('${esc(m.uid)}')"><span class="rank-num">${i + 1}</span>${avatarHtml(m.uid, m.fb, "sm")}<span class="rank-name">${esc(m.name)}</span><span class="rank-score">${m.score} likes</span></div>`)
                           .join("")
                     : "No builds yet.";
+
+                const active = state.profiles.filter((p) => profileOf(p.id) === p && presence(p.id).key === "online").sort((a, b) => (b.lastActiveAt || 0) - (a.lastActiveAt || 0));
+                $("activeNow").innerHTML = active.length
+                    ? active
+                          .slice(0, 12)
+                          .map((p) => `<div class="rank-row" onclick="openProfile('${esc(p.id)}')">${avatarHtml(p.id, "", "sm", true)}<span class="rank-name">${esc(nameOf(p.id))}</span></div>`)
+                          .join("") + (active.length > 12 ? `<div class="muted" style="margin-top:0.4rem">and ${active.length - 12} more</div>` : "")
+                    : "Nobody is active right now.";
 
                 const polls = state.posts.filter((p) => p.kind === "poll" && !pollClosed(p)).sort((a, b) => ((a.poll || {}).endsAt || Infinity) - ((b.poll || {}).endsAt || Infinity)).slice(0, 4);
                 $("openVotes").innerHTML = polls.length
@@ -2537,7 +2603,7 @@
             function requireProfile() {
                 if (!requireUser()) return false;
                 if (!profileOf(state.user.id)) {
-                    toast("Set a display name first.");
+                    toast("Set up your profile on the Account page first.");
                     openProfileEdit();
                     return false;
                 }
@@ -3042,8 +3108,8 @@
                 const photos = recent.filter((x) => (x.images || []).length).slice(0, 6);
                 const since = p && ts(p) ? new Date(ts(p)).toLocaleDateString(undefined, { month: "long", year: "numeric" }) : "";
                 let h = `<button class="modal-close" onclick="closeModal('profileModal')" aria-label="Close">&#10005;</button>
-                    <div class="profile-head">${avatarHtml(uid, fb, "lg")}<div class="info"><b>${esc(name)}</b>
-                    <div class="sub-meta">${p && p.mcName ? "Minecraft: " + esc(p.mcName) : ""}${since ? (p && p.mcName ? " &middot; " : "") + "Joined " + esc(since) : ""}</div></div></div>`;
+                    <div class="profile-head">${avatarHtml(uid, fb, "lg", true)}<div class="info"><b>${esc(name)}</b>
+                    <div class="sub-meta">${p && p.mcName ? "Minecraft: " + esc(p.mcName) : ""}${since ? (p && p.mcName ? " &middot; " : "") + "Joined " + esc(since) : ""}</div>${presenceHtml(uid)}</div></div>`;
                 if (badges.length) h += `<div class="badges">${badges.map(([b, c]) => `<span class="badge ${c}">${esc(b)}</span>`).join("")}</div>`;
                 if (p && p.bio) h += `<div class="profile-bio">${rich(p.bio)}</div>`;
                 h += `<div class="me-stats" style="grid-template-columns:repeat(4,1fr);margin-bottom:1rem"><div><b>${s.posts}</b><span>Posts</span></div><div><b>${s.builds}</b><span>Builds</span></div><div><b>${s.likes}</b><span>Likes</span></div><div><b>${s.comments}</b><span>Comments</span></div></div>`;
@@ -3067,81 +3133,8 @@
             };
 
             window.openProfileEdit = function () {
-                if (!requireUser()) return;
-                const p = profileOf(state.user.id) || {};
-                $("pName").value = p.displayName || "";
-                $("pMc").value = p.mcName || "";
-                $("pBio").value = p.bio || "";
-                profileColor = p.color || COLORS[hashStr(state.user.id) % COLORS.length];
-                renderColors();
-                $("profileMsg").textContent = "";
-                openModal("profileEditModal");
-                setTimeout(() => $("pName").focus(), 50);
-            };
-            function renderColors() {
-                $("colorRow").innerHTML = COLORS.map((c) => `<button type="button" class="swatch${c === profileColor ? " active" : ""}" style="background:${c}" data-c="${c}" aria-label="Colour"></button>`).join("");
-            }
-            $("colorRow").addEventListener("click", (e) => {
-                const b = e.target.closest(".swatch");
-                if (!b) return;
-                profileColor = b.dataset.c;
-                renderColors();
-            });
-            window.saveProfile = async function () {
-                const name = $("pName").value.trim().replace(/\s+/g, " ");
-                const mc = $("pMc").value.trim();
-                const msg = $("profileMsg");
-                msg.className = "msg error";
-                if (name.length < 3 || name.length > 24) {
-                    msg.textContent = "Display name must be 3 to 24 characters.";
-                    return;
-                }
-                if (!/^[A-Za-z0-9_ .-]+$/.test(name)) {
-                    msg.textContent = "Use letters, numbers, spaces, dots, dashes or underscores.";
-                    return;
-                }
-                if (mc && !/^[A-Za-z0-9_ ]{2,32}$/.test(mc)) {
-                    msg.textContent = "That Minecraft username does not look right.";
-                    return;
-                }
-                const taken = state.profiles.find((p) => p.id !== state.user.id && String(p.displayName || "").toLowerCase() === name.toLowerCase());
-                if (taken) {
-                    msg.textContent = "Someone already uses that name.";
-                    return;
-                }
-                const data = { userId: state.user.id, displayName: name, mcName: mc, bio: $("pBio").value.trim().slice(0, 300), color: profileColor };
-                const btn = $("saveProfileBtn");
-                btn.disabled = true;
-                try {
-                    const col = state.bread.collection(C.profiles);
-                    const exists = profileOf(state.user.id);
-                    if (exists) {
-                        try {
-                            await col.update(state.user.id, data);
-                        } catch (e) {
-                            if (e && e.status === 404) await col.create(data, state.user.id);
-                            else throw e;
-                        }
-                    } else {
-                        try {
-                            await col.create(data, state.user.id);
-                        } catch (e) {
-                            if (e && e.status === 409) await col.update(state.user.id, data);
-                            else throw e;
-                        }
-                    }
-                    const local = state.profiles.find((p) => p.id === state.user.id);
-                    if (local) Object.assign(local, data);
-                    else state.profiles.push({ id: state.user.id, ...data, createdAt: new Date().toISOString() });
-                    closeModal("profileEditModal");
-                    toast("Profile saved.");
-                    render();
-                } catch (e) {
-                    msg.textContent = errText(e);
-                } finally {
-                    btn.disabled = false;
-                }
-                hub.refresh(C.profiles);
+                document.querySelectorAll(".modal-back.open").forEach((m) => m.classList.remove("open"));
+                goSignIn();
             };
 
             function kindPickerHtml() {
