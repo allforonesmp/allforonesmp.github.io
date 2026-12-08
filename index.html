@@ -769,6 +769,55 @@
             })();
         </script>
         <script>
+            (function () {
+                "use strict";
+                var hub = window.AFO_HUB;
+                var BEAT_MS = 3 * 60 * 1000;
+                var lastBeat = 0;
+                var busy = false;
+                async function beat(force) {
+                    if (busy || document.hidden) return;
+                    if (!force && Date.now() - lastBeat < BEAT_MS - 5000) return;
+                    busy = true;
+                    try {
+                        var bread = await hub.client();
+                        if (!bread || !bread.auth.isSignedIn()) return;
+                        var user = await hub.currentUser();
+                        if (!user) return;
+                        var col = bread.collection("social_profiles");
+                        var p;
+                        try {
+                            p = await col.getById(user.id);
+                        } catch (_) {
+                            return;
+                        }
+                        lastBeat = Date.now();
+                        if (!p || p.userId !== user.id || p.statusMode === "hidden") return;
+                        await col.update(user.id, { lastActiveAt: Date.now() });
+                    } catch (_) {
+                    } finally {
+                        busy = false;
+                    }
+                }
+                setInterval(function () {
+                    beat(false);
+                }, 30000);
+                document.addEventListener("visibilitychange", function () {
+                    if (!document.hidden) beat(false);
+                });
+                window.AFO.onAuth(function () {
+                    lastBeat = 0;
+                    beat(true);
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-profile-saved") lastBeat = Date.now();
+                });
+                setTimeout(function () {
+                    beat(true);
+                }, 4000);
+            })();
+        </script>
+        <script>
             const BASE = "";
             const ROUTES = {
                 "/": BASE + "main.html",
