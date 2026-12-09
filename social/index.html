@@ -20,7 +20,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Spectral:wght@600;700&family=Bebas+Neue&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
             rel="stylesheet" />
         <script>
             (function () {
@@ -40,7 +40,7 @@
                 function apply(theme) {
                     document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
                 }
-                apply(getStored() || "light");
+                apply(getStored() || "dark");
                 window.addEventListener("message", function (e) {
                     if (e.data && e.data.type === "afo-theme") {
                         setStored(e.data.theme);
@@ -1466,7 +1466,7 @@
                 font-style: italic;
             }
         </style>
-        <link rel="stylesheet" href="/css/refresh.css?v=2" />
+        <link rel="stylesheet" href="/css/refresh.css?v=3" />
     </head>
     <body class="afo-page">
         <button class="btn new-pill" id="newPill" onclick="showNewPosts()"></button>
