@@ -390,6 +390,17 @@
                 background: var(--lighter-blue);
                 display: block;
             }
+            .carousel-media-empty {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: var(--well);
+            }
+            .carousel-media-empty img {
+                width: 96px;
+                height: 96px;
+                opacity: 0.35;
+            }
             .carousel-media-count {
                 position: absolute;
                 top: 1rem;
@@ -1651,6 +1662,77 @@
                 return null;
             }
 
+            function backendOrigin() {
+                const hub = window.AFO_HUB;
+                return (hub && hub.ORIGIN) || "";
+            }
+
+            function resolveMediaUrl(m) {
+                if (!m) return null;
+                const raw = String(m.url || "").trim();
+                const origin = backendOrigin();
+                if (!raw) return null;
+                if (raw.startsWith("blob:") || raw.startsWith("data:")) return null;
+                if (raw.startsWith("//")) return "https:" + raw;
+                if (raw.startsWith("/")) return origin ? origin + raw : raw;
+                if (!/^https?:\/\//i.test(raw)) return origin ? origin + "/" + raw : raw;
+                if (m.filename && origin) {
+                    try {
+                        const u = new URL(raw);
+                        const o = new URL(origin);
+                        if (u.host !== o.host && !/cloudinary\.com$/i.test(u.hostname)) {
+                            return o.origin + u.pathname + u.search;
+                        }
+                    } catch (_) {}
+                }
+                if (raw.startsWith("http://") && origin.startsWith("https://")) {
+                    try {
+                        if (new URL(raw).host === new URL(origin).host) return "https://" + raw.slice(7);
+                    } catch (_) {}
+                }
+                return raw;
+            }
+
+            async function fallbackMediaUrl(m, failedUrl) {
+                if (!m || !m.filename) return null;
+                try {
+                    const c = await window.AFO_HUB.client();
+                    if (!c || !c.files || typeof c.files.url !== "function") return null;
+                    const url = c.files.url(m.filename);
+                    return url && url !== failedUrl ? url : null;
+                } catch (_) {
+                    return null;
+                }
+            }
+
+            function emptyMedia(wrap, el) {
+                const box = document.createElement("div");
+                box.className = "carousel-media carousel-media-empty";
+                const logo = document.createElement("img");
+                logo.src = "https://allforonesmp.github.io/images/logo.png";
+                logo.alt = "";
+                box.appendChild(logo);
+                if (el && el.parentNode === wrap) wrap.replaceChild(box, el);
+                else wrap.appendChild(box);
+            }
+
+            function attachMediaFallback(el, wrap, m) {
+                let retried = false;
+                el.addEventListener("error", async function () {
+                    const failed = el.currentSrc || el.src;
+                    console.warn("[news] media failed to load:", failed);
+                    if (!retried) {
+                        retried = true;
+                        const next = await fallbackMediaUrl(m, failed);
+                        if (next) {
+                            el.src = next;
+                            return;
+                        }
+                    }
+                    emptyMedia(wrap, el);
+                });
+            }
+
             function buildSlideMedia(item) {
                 const media = Array.isArray(item.media) ? item.media : [];
                 if (media.length === 0) {
@@ -1701,10 +1783,12 @@
                     const wrap = document.createElement("div");
                     wrap.className = "carousel-media-wrap";
 
-                    if (slide.media.type === "video-file" && slide.media.url) {
+                    const mediaUrl = resolveMediaUrl(slide.media);
+                    if (slide.media.type === "video-file" && mediaUrl) {
                         const video = document.createElement("video");
                         video.className = "carousel-media";
-                        video.src = slide.media.url;
+                        attachMediaFallback(video, wrap, slide.media);
+                        video.src = mediaUrl;
                         video.controls = true;
                         video.playsInline = true;
                         video.preload = "metadata";
@@ -1735,15 +1819,16 @@
                             a.textContent = "Watch video";
                             wrap.appendChild(a);
                         }
-                    } else {
+                    } else if (mediaUrl) {
                         const img = document.createElement("img");
                         img.className = "carousel-media";
-                        img.src = slide.media.url || "https://via.placeholder.com/1200x675/4A90E2/ffffff?text=News";
                         img.alt = slide.title;
-                        img.onerror = function () {
-                            this.src = "https://via.placeholder.com/1200x675/4A90E2/ffffff?text=News";
-                        };
+                        img.decoding = "async";
+                        attachMediaFallback(img, wrap, slide.media);
+                        img.src = mediaUrl;
                         wrap.appendChild(img);
+                    } else {
+                        emptyMedia(wrap);
                     }
 
                     if (slide.mediaCount > 1) {

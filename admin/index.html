@@ -1631,13 +1631,45 @@
                 }
             }
 
+            async function shrinkImage(file) {
+                if (!file.type || !file.type.startsWith("image/") || file.type === "image/gif" || file.size < 900 * 1024) return file;
+                try {
+                    const bmp = await createImageBitmap(file);
+                    const MAX = 2560;
+                    const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+                    const w = Math.round(bmp.width * scale);
+                    const h = Math.round(bmp.height * scale);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+                    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
+                    if (!blob || blob.size >= file.size) return file;
+                    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+                } catch (_) {
+                    return file;
+                }
+            }
+
             async function uploadFile(file) {
+                file = await shrinkImage(file);
                 if (file.size > hub.MAX_UPLOAD_BYTES) {
                     throw { error: `${file.name} is larger than 50 MB.` };
                 }
-                const res = await bread.files.upload(file);
-                const url = res.fullUrl || bread.files.url(res.filename);
-                return { url, filename: res.filename };
+                let res;
+                try {
+                    res = await bread.files.upload(file);
+                } catch (e) {
+                    const code = e && e.status ? ` (HTTP ${e.status})` : "";
+                    throw { error: `Could not upload ${file.name}: ${errText(e)}${code}` };
+                }
+                const inner = (res && (res.file || res.data)) || {};
+                const filename = (res && res.filename) || inner.filename || (res && res.name) || inner.name || "";
+                let url = (res && (res.fullUrl || res.url)) || inner.fullUrl || inner.url || "";
+                if (!url && filename) url = bread.files.url(filename);
+                if (url && url.startsWith("/")) url = hub.ORIGIN + url;
+                if (!url) throw { error: `${file.name} was uploaded, but the backend did not return a link to it.` };
+                return { url, filename };
             }
 
             async function deleteFiles(filenames) {
