@@ -35,7 +35,7 @@
         
         <script>
             (function () {
-                var STORAGE_KEY = "afo_theme";
+                var STORAGE_KEY = "afo_theme_v2";
                 function getStored() {
                     try {
                         return localStorage.getItem(STORAGE_KEY);
@@ -57,9 +57,9 @@
                     setStored(theme);
                     apply(theme);
                 };
-                apply(getStored() || "light");
+                apply(getStored() || "dark");
                 document.addEventListener("DOMContentLoaded", function () {
-                    apply(getStored() || "light");
+                    apply(getStored() || "dark");
                 });
             })();
         </script>
@@ -259,7 +259,7 @@
                 background: #4a5568;
             }
             .theme-toggle-slider::before {
-                content: "\2600";
+                content: "";
                 position: absolute;
                 height: 18px;
                 width: 18px;
@@ -279,7 +279,6 @@
             }
             .theme-toggle-switch input:checked + .theme-toggle-slider::before {
                 transform: translateX(20px);
-                content: "\1F319";
             }
 
             /* ─── HAMBURGER ─── */
