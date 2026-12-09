@@ -17,7 +17,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Spectral:wght@600;700&family=Bebas+Neue&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
             rel="stylesheet" />
 
         
@@ -50,9 +50,9 @@
                         }
                     } catch (_) {}
                 };
-                apply(getStored() || "light");
+                apply(getStored() || "dark");
                 document.addEventListener("DOMContentLoaded", function () {
-                    apply(getStored() || "light");
+                    apply(getStored() || "dark");
                 });
                 window.addEventListener("message", function (e) {
                     if (e.data && e.data.type === "afo-theme") {
@@ -832,7 +832,7 @@
                 }
             }
         </style>
-        <link rel="stylesheet" href="/css/refresh.css?v=2" />
+        <link rel="stylesheet" href="/css/refresh.css?v=3" />
     </head>
     <body class="afo-page">
         
@@ -1245,15 +1245,15 @@
                         <div class="form-group">
                             <label>Media</label>
                             <p class="hint" style="margin-bottom: 0.6rem">
-                                Images must be exactly 16:9 (for example 1920×1080 or 1280×720). Images that aren't that
-                                exact ratio will be rejected. Each image or video becomes its own slide in the carousel,
+                                Images of any size or shape are fine; they are shown whole in the carousel. Each image or
+                                video becomes its own slide in the carousel,
                                 sharing this title and description. Files are uploaded to the backend when you publish,
                                 up to 50 MB each.
                             </p>
 
                             <div class="upload-zone" onclick="document.getElementById('newsImageInput').click()">
                                 <p>Click to upload an image</p>
-                                <small>Must be exactly 16:9 — PNG or JPG</small>
+                                <small>PNG, JPG, WebP or GIF</small>
                             </div>
                             <input
                                 type="file"
@@ -1339,8 +1339,6 @@
             const OLD_STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
             const OLD_BANNER_API_BASE = "https://a1-backend.tail1b131d.ts.net";
 
-            const REQUIRED_RATIO = 16 / 9;
-            const RATIO_TOLERANCE = 0.01;
             const HIDDEN_PLAYERS_POLL_MS = 5 * 1000;
 
             let bread = null;
@@ -1631,13 +1629,45 @@
                 }
             }
 
+            async function shrinkImage(file) {
+                if (!file.type || !file.type.startsWith("image/") || file.type === "image/gif" || file.size < 900 * 1024) return file;
+                try {
+                    const bmp = await createImageBitmap(file);
+                    const MAX = 2560;
+                    const scale = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+                    const w = Math.round(bmp.width * scale);
+                    const h = Math.round(bmp.height * scale);
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext("2d").drawImage(bmp, 0, 0, w, h);
+                    const blob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.88));
+                    if (!blob || blob.size >= file.size) return file;
+                    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".jpg", { type: "image/jpeg" });
+                } catch (_) {
+                    return file;
+                }
+            }
+
             async function uploadFile(file) {
+                file = await shrinkImage(file);
                 if (file.size > hub.MAX_UPLOAD_BYTES) {
                     throw { error: `${file.name} is larger than 50 MB.` };
                 }
-                const res = await bread.files.upload(file);
-                const url = res.fullUrl || bread.files.url(res.filename);
-                return { url, filename: res.filename };
+                let res;
+                try {
+                    res = await bread.files.upload(file);
+                } catch (e) {
+                    const code = e && e.status ? ` (HTTP ${e.status})` : "";
+                    throw { error: `Could not upload ${file.name}: ${errText(e)}${code}` };
+                }
+                const inner = (res && (res.file || res.data)) || {};
+                const filename = (res && res.filename) || inner.filename || (res && res.name) || inner.name || "";
+                let url = (res && (res.fullUrl || res.url)) || inner.fullUrl || inner.url || "";
+                if (!url && filename) url = bread.files.url(filename);
+                if (url && url.startsWith("/")) url = hub.ORIGIN + url;
+                if (!url) throw { error: `${file.name} was uploaded, but the backend did not return a link to it.` };
+                return { url, filename };
             }
 
             async function deleteFiles(filenames) {
@@ -1994,16 +2024,7 @@
                     return;
                 }
                 try {
-                    const { width, height, objectUrl } = await getImageDimensions(file);
-                    const ratio = width / height;
-                    if (Math.abs(ratio - REQUIRED_RATIO) > RATIO_TOLERANCE) {
-                        URL.revokeObjectURL(objectUrl);
-                        showToast(
-                            `Image is ${width}×${height}, which is not 16:9. Please upload an image with an exact 16:9 ratio (e.g. 1920×1080).`,
-                            "error"
-                        );
-                        return;
-                    }
+                    const { objectUrl } = await getImageDimensions(file);
                     pendingMedia.push({ type: "image", file, previewUrl: objectUrl });
                     renderMediaItemList();
                 } catch (err) {
