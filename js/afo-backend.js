@@ -605,6 +605,12 @@
                 },
                 collections: {
                     site: { read: { expr: "true" }, write: { expr: admin } },
+                    uploads: {
+                        read: { expr: "true" },
+                        create: { expr: signedIn },
+                        update: { expr: "(" + signedIn + " && resource.data.ownerId == request.auth.uid) || " + admin },
+                        delete: { expr: "(" + signedIn + " && resource.data.ownerId == request.auth.uid) || " + admin }
+                    },
                     news: { read: { expr: "true" }, write: { expr: admin } },
                     admin: { read: { expr: admin }, write: { expr: admin } },
                     accounts: {
