@@ -861,10 +861,10 @@
             <nav class="admin-tabs">
                 <button class="admin-tab active" data-tab="accounts" onclick="showTab('accounts')">Accounts</button>
                 <button class="admin-tab" data-tab="news" onclick="showTab('news')">News</button>
+                <button class="admin-tab" data-tab="downtime" onclick="showTab('downtime')">Downtime</button>
                 <button class="admin-tab" data-tab="banner" onclick="showTab('banner')">Banner</button>
                 <button class="admin-tab" data-tab="info" onclick="showTab('info')">Info Message</button>
                 <button class="admin-tab" data-tab="join" onclick="showTab('join')">Join Code Info</button>
-                <button class="admin-tab" data-tab="downtime" onclick="showTab('downtime')">Downtime</button>
                 <button class="admin-tab admin-tab-logout" onclick="logout()">Log out</button>
             </nav>
 
@@ -990,6 +990,52 @@
                                 PUBLISHED NEWS
                             </h4>
                             <div id="newsList"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-downtime">
+                    <div class="section-title">Server Downtime</div>
+                    <div class="card">
+                        <div class="three-col">
+                            <div class="form-group" style="margin: 0">
+                                <label>Downtime Label</label>
+                                <input
+                                    type="text"
+                                    id="dtLabel"
+                                    placeholder="e.g. Weekly Maintenance"
+                                    spellcheck="true"
+                                    autocorrect="on"
+                                    autocapitalize="sentences" />
+                            </div>
+                            <div class="form-group" style="margin: 0">
+                                <label>Start Date &amp; Time</label>
+                                <input type="datetime-local" id="dtStart" />
+                            </div>
+                            <div class="form-group" style="margin: 0">
+                                <label
+                                    >End Date &amp; Time
+                                    <span style="font-weight: 400; color: var(--text-light)">— optional</span></label
+                                >
+                                <input type="datetime-local" id="dtEnd" />
+                                <p class="hint">
+                                    If left blank, the server will stay marked offline until you remove this entry.
+                                </p>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="addDowntime()">Add Downtime</button>
+                        <div style="margin-top: 1.5rem">
+                            <h4
+                                style="
+                                    margin-bottom: 1rem;
+                                    color: var(--text-medium);
+                                    font-size: 0.9rem;
+                                    font-family: &quot;DM Sans&quot;;
+                                    font-weight: 700;
+                                ">
+                                CURRENT DOWNTIMES
+                            </h4>
+                            <div id="downtimeList"><div class="empty-state">No downtimes scheduled.</div></div>
                         </div>
                     </div>
                 </section>
@@ -1172,51 +1218,6 @@
                     </div>
                 </section>
 
-                <section class="tab-panel" id="tab-downtime">
-                    <div class="section-title">Server Downtime</div>
-                    <div class="card">
-                        <div class="three-col">
-                            <div class="form-group" style="margin: 0">
-                                <label>Downtime Label</label>
-                                <input
-                                    type="text"
-                                    id="dtLabel"
-                                    placeholder="e.g. Weekly Maintenance"
-                                    spellcheck="true"
-                                    autocorrect="on"
-                                    autocapitalize="sentences" />
-                            </div>
-                            <div class="form-group" style="margin: 0">
-                                <label>Start Date &amp; Time</label>
-                                <input type="datetime-local" id="dtStart" />
-                            </div>
-                            <div class="form-group" style="margin: 0">
-                                <label
-                                    >End Date &amp; Time
-                                    <span style="font-weight: 400; color: var(--text-light)">— optional</span></label
-                                >
-                                <input type="datetime-local" id="dtEnd" />
-                                <p class="hint">
-                                    If left blank, the server will stay marked offline until you remove this entry.
-                                </p>
-                            </div>
-                        </div>
-                        <button class="btn btn-primary" onclick="addDowntime()">Add Downtime</button>
-                        <div style="margin-top: 1.5rem">
-                            <h4
-                                style="
-                                    margin-bottom: 1rem;
-                                    color: var(--text-medium);
-                                    font-size: 0.9rem;
-                                    font-family: &quot;DM Sans&quot;;
-                                    font-weight: 700;
-                                ">
-                                CURRENT DOWNTIMES
-                            </h4>
-                            <div id="downtimeList"><div class="empty-state">No downtimes scheduled.</div></div>
-                        </div>
-                    </div>
-                </section>
             </div>
         </div>
 
