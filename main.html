@@ -45,7 +45,7 @@
         
         <script>
             (function () {
-                var STORAGE_KEY = "afo_theme";
+                var STORAGE_KEY = "afo_theme_v2";
                 function getStored() {
                     try {
                         return localStorage.getItem(STORAGE_KEY);
@@ -223,7 +223,24 @@
                 position: absolute;
                 inset: 0;
                 background:
-                    linear-gradient(to top, var(--bg) 0%, transparent 28%),
+                    linear-gradient(
+                        to top,
+                        var(--bg) 0%,
+                        color-mix(in srgb, var(--bg) 98%, transparent) 5%,
+                        color-mix(in srgb, var(--bg) 93%, transparent) 10%,
+                        color-mix(in srgb, var(--bg) 85%, transparent) 15%,
+                        color-mix(in srgb, var(--bg) 75%, transparent) 20%,
+                        color-mix(in srgb, var(--bg) 64%, transparent) 25%,
+                        color-mix(in srgb, var(--bg) 52%, transparent) 30%,
+                        color-mix(in srgb, var(--bg) 41%, transparent) 35%,
+                        color-mix(in srgb, var(--bg) 30%, transparent) 40%,
+                        color-mix(in srgb, var(--bg) 21%, transparent) 45%,
+                        color-mix(in srgb, var(--bg) 13%, transparent) 50%,
+                        color-mix(in srgb, var(--bg) 7%, transparent) 55%,
+                        color-mix(in srgb, var(--bg) 3%, transparent) 60%,
+                        color-mix(in srgb, var(--bg) 1%, transparent) 65%,
+                        transparent 70%
+                    ),
                     color-mix(in srgb, var(--bg) 38%, transparent);
                 pointer-events: none;
             }

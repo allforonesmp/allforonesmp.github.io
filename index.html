@@ -47,7 +47,7 @@
 
         <script>
             (function () {
-                var STORAGE_KEY = "afo_theme";
+                var STORAGE_KEY = "afo_theme_v2";
                 function getStored() {
                     try {
                         return localStorage.getItem(STORAGE_KEY);
@@ -278,7 +278,7 @@
                 background: #4a5568;
             }
             .theme-toggle-slider::before {
-                content: "\2600";
+                content: "";
                 position: absolute;
                 height: 18px;
                 width: 18px;
@@ -298,7 +298,6 @@
             }
             .theme-toggle-switch input:checked + .theme-toggle-slider::before {
                 transform: translateX(20px);
-                content: "\1F319";
             }
 
             .hamburger {
@@ -909,7 +908,7 @@
             function sendThemeToFrame(path) {
                 const frame = frames[path];
                 if (!frame) return;
-                const theme = document.documentElement.getAttribute("data-theme") || "light";
+                const theme = document.documentElement.getAttribute("data-theme") || "dark";
                 try {
                     frame.iframe.contentWindow.postMessage({ type: "afo-theme", theme: theme }, "*");
                 } catch (_) {}
@@ -938,6 +937,8 @@
             // Shown whenever the banner backend can't be reached. Takes over the
             // existing banner slot and ignores the remote-configured banner while offline.
             let backendMessage = "The backend is not connected.";
+            const OFFLINE_DELAY_MS = 10000;
+            let offlineTimer = null;
             function showOfflineBanner() {
                 const bannerText = document.getElementById("bannerText");
                 const bannerBtn = document.getElementById("bannerBtn");
@@ -963,17 +964,22 @@
                 const isOnline = state === "online";
                 if (!isOnline) backendMessage = (st && st.message) || "The backend is not connected.";
                 if (isOnline) {
+                    if (offlineTimer) {
+                        clearTimeout(offlineTimer);
+                        offlineTimer = null;
+                    }
                     if (backendOffline) {
                         backendOffline = false;
                         applyBanner(window._currentPath);
                     }
-                } else {
-                    if (!backendOffline) {
-                        backendOffline = true;
-                    }
-                    // Re-assert on every failed poll too, in case the user dismissed it
-                    // or navigated since the last time it was shown.
+                } else if (backendOffline) {
                     showOfflineBanner();
+                } else if (!offlineTimer) {
+                    offlineTimer = setTimeout(() => {
+                        offlineTimer = null;
+                        backendOffline = true;
+                        showOfflineBanner();
+                    }, OFFLINE_DELAY_MS);
                 }
             };
 
