@@ -4,6 +4,7 @@
         <script>
             (function () {
                 if (window.top !== window) return;
+                if (/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|embedly|discord/i.test(navigator.userAgent)) return;
                 var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
                 if (p === "" || p === "/main") p = "/";
                 location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
@@ -12,6 +13,9 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Social | AllForOne SMP</title>
+        <meta name="description" content="Share builds, vote in polls, plan events and join challenges with the AllForOne SMP community." />
+        <link rel="canonical" href="https://allforonesmp.github.io/social/" />
+        <meta property="og:site_name" content="AllForOne SMP" />
         <link rel="icon" type="image/x-icon" href="https://allforonesmp.github.io/images/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

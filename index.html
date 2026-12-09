@@ -6,18 +6,38 @@
         <meta name="theme-color" content="#4a90e2" />
         <title>AllForOne SMP</title>
         <meta name="title" content="AllForOne SMP" />
-        <meta name="description" content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+        <meta name="description" content="Welcome to AllForOne SMP, a Minecraft Java Edition survival server. Read the rules, join the community on Social, and find out how to join." />
 
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <link rel="canonical" href="https://allforonesmp.github.io/" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                "name": "AllForOne SMP",
+                "alternateName": ["AllForOne", "AllForOne SMP Minecraft Server"],
+                "url": "https://allforonesmp.github.io/"
+            }
+        </script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "AllForOne SMP",
+                "url": "https://allforonesmp.github.io/",
+                "logo": "https://allforonesmp.github.io/images/logo.png"
+            }
+        </script>
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allforonesmp.github.io/" />
         <meta property="og:title" content="AllForOne SMP" />
-        <meta property="og:description" content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+        <meta property="og:description" content="Welcome to AllForOne SMP, a Minecraft Java Edition survival server. Read the rules, join the community on Social, and find out how to join." />
         <meta property="og:image" content="https://allforonesmp.github.io/images/banner.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:url" content="https://allforonesmp.github.io/" />
         <meta name="twitter:title" content="AllForOne SMP" />
-        <meta name="twitter:description" content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+        <meta name="twitter:description" content="Welcome to AllForOne SMP, a Minecraft Java Edition survival server. Read the rules, join the community on Social, and find out how to join." />
         <meta name="twitter:image" content="https://allforonesmp.github.io/images/banner.png" />
         <link rel="icon" type="image/png" href="/images/logo.png" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
@@ -176,7 +196,12 @@
                 min-width: 0;
                 flex-wrap: nowrap;
             }
-            .nav-links button {
+            .nav-links a {
+                display: inline-block;
+                text-decoration: none;
+            }
+            .nav-links button,
+            .nav-links a {
                 color: var(--text-medium);
                 background: none;
                 border: none;
@@ -192,16 +217,19 @@
                 white-space: nowrap;
                 position: relative;
             }
-            .nav-links button:hover {
+            .nav-links button:hover,
+            .nav-links a:hover {
                 color: var(--primary-blue);
                 background: var(--lighter-blue);
             }
-            .nav-links button.active {
+            .nav-links button.active,
+            .nav-links a.active {
                 color: var(--primary-blue);
                 background: var(--light-blue);
                 font-weight: 600;
             }
-            .nav-links button::after {
+            .nav-links button::after,
+            .nav-links a::after {
                 content: "";
                 position: absolute;
                 bottom: 4px;
@@ -214,7 +242,8 @@
                     left 0.28s var(--ease-out),
                     right 0.28s var(--ease-out);
             }
-            .nav-links button.active::after {
+            .nav-links button.active::after,
+            .nav-links a.active::after {
                 left: 12px;
                 right: 12px;
             }
@@ -429,7 +458,13 @@
                 flex-direction: column;
                 gap: 0.25rem;
             }
-            .drawer-links button {
+            .drawer-links a {
+                display: block;
+                text-decoration: none;
+                box-sizing: border-box;
+            }
+            .drawer-links button,
+            .drawer-links a {
                 width: 100%;
                 text-align: left;
                 background: none;
@@ -447,11 +482,14 @@
                     background 0.18s var(--ease-standard);
             }
             .drawer-links button:hover,
-            .drawer-links button:active {
+            .drawer-links a:hover,
+            .drawer-links button:active,
+            .drawer-links a:active {
                 color: var(--primary-blue);
                 background: var(--lighter-blue);
             }
-            .drawer-links button.active {
+            .drawer-links button.active,
+            .drawer-links a.active {
                 color: var(--primary-blue);
                 background: var(--light-blue);
                 font-weight: 600;
@@ -578,7 +616,8 @@
             }
 
             @media (max-width: 900px) {
-                .nav-links button {
+                .nav-links button,
+                .nav-links a {
                     font-size: 0.9rem;
                     padding: 0.4rem 0.65rem;
                 }
@@ -656,11 +695,11 @@
                 </a>
 
                 <ul class="nav-links" id="navLinks">
-                    <li><button data-path="/" onclick="navigate('/', event)">Home</button></li>
-                    <li><button data-path="/rules" onclick="navigate('/rules', event)">Rules</button></li>
-                    <li><button data-path="/social" onclick="navigate('/social', event)">Social</button></li>
-                    <li><button data-path="/account" onclick="navigate('/account', event)">Sign In</button></li>
-                    <li class="nav-admin-item" style="display: none"><button data-path="/admin" onclick="navigate('/admin', event)">Admin Page</button></li>
+                    <li><a href="/" data-path="/" onclick="event.preventDefault(); navigate('/', event)">Home</a></li>
+                    <li><a href="/rules/" data-path="/rules" onclick="event.preventDefault(); navigate('/rules', event)">Rules</a></li>
+                    <li><a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event)">Social</a></li>
+                    <li><a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event)">Sign In</a></li>
+                    <li class="nav-admin-item" style="display: none"><a href="/admin/" data-path="/admin" onclick="event.preventDefault(); navigate('/admin', event)">Admin Page</a></li>
                 </ul>
 
                 <div class="theme-toggle-row nav-theme-toggle" title="Toggle dark mode">
@@ -694,16 +733,16 @@
 
         <div class="drawer" id="drawer">
             <ul class="drawer-links" id="drawerLinks">
-                <li><button data-path="/" onclick="navigate('/', event); closeDrawer()">Home</button></li>
-                <li><button data-path="/rules" onclick="navigate('/rules', event); closeDrawer()">Rules</button></li>
+                <li><a href="/" data-path="/" onclick="event.preventDefault(); navigate('/', event); closeDrawer()">Home</a></li>
+                <li><a href="/rules/" data-path="/rules" onclick="event.preventDefault(); navigate('/rules', event); closeDrawer()">Rules</a></li>
                 <li>
-                    <button data-path="/social" onclick="navigate('/social', event); closeDrawer()">Social</button>
+                    <a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event); closeDrawer()">Social</a>
                 </li>
                 <li>
-                    <button data-path="/account" onclick="navigate('/account', event); closeDrawer()">Sign In</button>
+                    <a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event); closeDrawer()">Sign In</a>
                 </li>
                 <li class="nav-admin-item" style="display: none">
-                    <button data-path="/admin" onclick="navigate('/admin', event); closeDrawer()">Admin Page</button>
+                    <a href="/admin/" data-path="/admin" onclick="event.preventDefault(); navigate('/admin', event); closeDrawer()">Admin Page</a>
                 </li>
             </ul>
             <div class="drawer-theme-row">
