@@ -2,6 +2,16 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
+        <script>
+            (function () {
+                var crawler = !!(navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || ""));
+                document.documentElement.classList.add(crawler ? "afo-crawler" : "afo-app");
+                if (!crawler) return;
+                var q = new URLSearchParams(location.search).get("p") || "";
+                q = q.split("?")[0].split("#")[0].replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (/^\/[a-z0-9-]+$/i.test(q) && q !== "/main") location.replace(q + "/" + location.hash);
+            })();
+        </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <meta name="theme-color" content="#0b1120" />
         <title>AllForOne SMP</title>
@@ -507,6 +517,26 @@
                 font-weight: 500;
             }
 
+            .crawl-fallback {
+                max-width: 900px;
+                margin: 0 auto;
+                padding: calc(var(--nav-height) + 2rem) 1.25rem 3rem;
+                line-height: 1.6;
+            }
+            .crawl-fallback h1 {
+                margin-bottom: 0.5rem;
+            }
+            .crawl-fallback h2 {
+                margin: 1.5rem 0 0.5rem;
+            }
+            .crawl-fallback ul {
+                padding-left: 1.25rem;
+            }
+            .afo-app .crawl-fallback,
+            .afo-crawler .content-shell {
+                display: none;
+            }
+
             .content-shell {
                 position: fixed;
                 top: calc(var(--nav-height) + var(--safe-top) + var(--banner-height));
@@ -766,6 +796,22 @@
         </div>
 
         <div class="ripple-overlay" id="rippleOverlay"></div>
+        <main class="crawl-fallback" id="crawlFallback">
+            <h1>AllForOne SMP</h1>
+            <p>
+                AllForOne SMP is a Minecraft Java Edition survival server. Read the rules, apply to be whitelisted, then
+                follow the steps to join.
+            </p>
+            <h2>Pages</h2>
+            <ul>
+                <li><a href="/rules/">Rules</a>: the server rules every player has to follow.</li>
+                <li><a href="/join/">How to Join</a>: step by step guide to getting onto the server.</li>
+                <li><a href="/apply/">Apply</a>: the application form to be whitelisted.</li>
+                <li><a href="/faq/">FAQ</a>: answers to common questions.</li>
+                <li><a href="/social/">Social</a>: the community posts page.</li>
+            </ul>
+        </main>
+
         <div class="content-shell" id="contentShell"></div>
 
         <script>
