@@ -1245,15 +1245,15 @@
                         <div class="form-group">
                             <label>Media</label>
                             <p class="hint" style="margin-bottom: 0.6rem">
-                                Images must be exactly 16:9 (for example 1920×1080 or 1280×720). Images that aren't that
-                                exact ratio will be rejected. Each image or video becomes its own slide in the carousel,
+                                Images of any size or shape are fine; they are shown whole in the carousel. Each image or
+                                video becomes its own slide in the carousel,
                                 sharing this title and description. Files are uploaded to the backend when you publish,
                                 up to 50 MB each.
                             </p>
 
                             <div class="upload-zone" onclick="document.getElementById('newsImageInput').click()">
                                 <p>Click to upload an image</p>
-                                <small>Must be exactly 16:9 — PNG or JPG</small>
+                                <small>PNG, JPG, WebP or GIF</small>
                             </div>
                             <input
                                 type="file"
@@ -1339,8 +1339,6 @@
             const OLD_STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
             const OLD_BANNER_API_BASE = "https://a1-backend.tail1b131d.ts.net";
 
-            const REQUIRED_RATIO = 16 / 9;
-            const RATIO_TOLERANCE = 0.01;
             const HIDDEN_PLAYERS_POLL_MS = 5 * 1000;
 
             let bread = null;
@@ -2026,16 +2024,7 @@
                     return;
                 }
                 try {
-                    const { width, height, objectUrl } = await getImageDimensions(file);
-                    const ratio = width / height;
-                    if (Math.abs(ratio - REQUIRED_RATIO) > RATIO_TOLERANCE) {
-                        URL.revokeObjectURL(objectUrl);
-                        showToast(
-                            `Image is ${width}×${height}, which is not 16:9. Please upload an image with an exact 16:9 ratio (e.g. 1920×1080).`,
-                            "error"
-                        );
-                        return;
-                    }
+                    const { objectUrl } = await getImageDimensions(file);
                     pendingMedia.push({ type: "image", file, previewUrl: objectUrl });
                     renderMediaItemList();
                 } catch (err) {
