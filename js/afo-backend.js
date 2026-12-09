@@ -613,6 +613,12 @@
                     },
                     news: { read: { expr: "true" }, write: { expr: admin } },
                     admin: { read: { expr: admin }, write: { expr: admin } },
+                    applications: {
+                        read: { expr: admin },
+                        create: { expr: "request.data.ownerId == null && request.data.status == 'pending'" },
+                        update: { expr: admin },
+                        delete: { expr: admin }
+                    },
                     accounts: {
                         read: { expr: owned("uid") + " || " + admin },
                         create: {

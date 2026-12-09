@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                if (/bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|embedly|discord/i.test(navigator.userAgent)) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Apply | AllForOne SMP</title>
+        <meta name="description" content="Apply to play on the AllForOne SMP Minecraft server." />
+        <link rel="canonical" href="https://allforonesmp.github.io/apply/" />
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.github.io/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
+            rel="stylesheet" />
+
+        
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme_v2";
+                function getStored() {
+                    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+                }
+                function setStored(v) {
+                    try { localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "dark");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "dark");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+
+        <style>
+            :root {
+                --primary-blue: #4a90e2;
+                --light-blue: #e8f4f8;
+                --lighter-blue: #f5fbfd;
+                --dark-blue: #2c5f8d;
+                --accent-blue: #5ba3f5;
+                --text-dark: #1a2332;
+                --text-medium: #4a5568;
+                --text-light: #718096;
+                --border-color: #d4e8f0;
+                --white: #ffffff;
+                --error: #e74c3c;
+                --success: #27ae60;
+                --shadow-sm: 0 1px 3px rgba(74, 144, 226, 0.08);
+                --shadow-md: 0 4px 12px rgba(74, 144, 226, 0.12);
+                --shadow-lg: 0 10px 30px rgba(74, 144, 226, 0.15);
+                --admin-gold: #f6c90e;
+                --admin-gold-dark: #c9a800;
+                --admin-gradient: linear-gradient(135deg, #f6c90e 0%, #ff8c00 100%);
+            }
+
+            :root[data-theme="dark"] {
+                --primary-blue: #5ba3f5;
+                --light-blue: #1e2a38;
+                --lighter-blue: #141c26;
+                --dark-blue: #7db8f8;
+                --accent-blue: #5ba3f5;
+                --text-dark: #eef2f7;
+                --text-medium: #b7c2cf;
+                --text-light: #8a97a6;
+                --border-color: #2c3b4a;
+                --white: #1a232e;
+                --error: #ff6b5b;
+                --success: #3ecf7e;
+                --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+                --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+                --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            html {
+                transition: background-color 0.25s ease;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "DM Sans", sans-serif;
+                background: linear-gradient(135deg, var(--lighter-blue) 0%, var(--light-blue) 100%);
+                color: var(--text-dark);
+                min-height: 100vh;
+                line-height: 1.6;
+                transition: background-color 0.25s ease, color 0.25s ease;
+            }
+
+            .card, .note, footer, .step-num, .copy-box {
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-family: "Spectral", serif;
+                font-weight: 700;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 1.5rem auto 0;
+                padding: 0 1.25rem 3rem;
+            }
+            .page-title {
+                font-size: 2.2rem;
+                color: var(--primary-blue);
+                text-align: center;
+                margin-bottom: 0.4rem;
+            }
+            .page-lede {
+                text-align: center;
+                color: var(--text-medium);
+                margin-bottom: 1.75rem;
+            }
+            .card {
+                background: var(--white);
+                border-radius: 16px;
+                box-shadow: var(--shadow-md);
+                border: 1px solid var(--border-color);
+                padding: 1.75rem 2rem;
+                margin-bottom: 1.75rem;
+            }
+            .section-title {
+                font-size: 1.55rem;
+                color: var(--dark-blue);
+                margin-bottom: 1.1rem;
+                padding-bottom: 0.6rem;
+                border-bottom: 2px solid var(--border-color);
+            }
+            .section-desc {
+                color: var(--text-medium);
+                margin: -0.4rem 0 1.25rem;
+                font-size: 0.95rem;
+            }
+            .field {
+                margin-bottom: 1.35rem;
+            }
+            .field:last-child {
+                margin-bottom: 0;
+            }
+            .field label,
+            .field .label {
+                display: block;
+                font-weight: 600;
+                color: var(--text-dark);
+                margin-bottom: 0.35rem;
+            }
+            .req {
+                color: var(--error);
+                margin-left: 0.15rem;
+            }
+            .help {
+                display: block;
+                color: var(--text-light);
+                font-size: 0.85rem;
+                margin-bottom: 0.45rem;
+            }
+            .field input[type="text"],
+            .field textarea {
+                width: 100%;
+                font: inherit;
+                color: var(--text-dark);
+                background: var(--lighter-blue);
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                padding: 0.65rem 0.85rem;
+            }
+            .field textarea {
+                min-height: 110px;
+                resize: vertical;
+                line-height: 1.5;
+            }
+            .field input.mono {
+                font-family: "Atkinson Hyperlegible Mono", monospace;
+            }
+            .field.invalid input,
+            .field.invalid textarea {
+                border-color: var(--error);
+            }
+            .field-error {
+                display: none;
+                color: var(--error);
+                font-size: 0.85rem;
+                margin-top: 0.35rem;
+            }
+            .field.invalid .field-error {
+                display: block;
+            }
+            .counter {
+                display: block;
+                text-align: right;
+                color: var(--text-light);
+                font-size: 0.8rem;
+                margin-top: 0.25rem;
+            }
+            .choices {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+            .choice {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: var(--lighter-blue);
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                padding: 0.55rem 0.95rem;
+                cursor: pointer;
+                font-weight: 500;
+                color: var(--text-dark);
+            }
+            .choice input {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+            .choice:has(input:checked) {
+                border-color: var(--primary-blue);
+            }
+            .submit-row {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .submit-btn {
+                background: var(--primary-blue);
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                padding: 0.75rem 1.6rem;
+                font-weight: 700;
+                font-size: 1rem;
+                cursor: pointer;
+                font-family: inherit;
+            }
+            .submit-btn:hover {
+                background: var(--dark-blue);
+            }
+            .submit-btn:disabled {
+                opacity: 0.6;
+                cursor: default;
+            }
+            .form-msg {
+                font-size: 0.95rem;
+                color: var(--text-medium);
+            }
+            .form-msg.error {
+                color: var(--error);
+            }
+            .note {
+                background: var(--light-blue);
+                border-left: 4px solid var(--primary-blue);
+                border-radius: 8px;
+                padding: 1.1rem 1.4rem;
+                color: var(--text-medium);
+                font-size: 0.95rem;
+                margin-bottom: 1.75rem;
+            }
+            .note a {
+                color: var(--primary-blue);
+                font-weight: 600;
+            }
+            .done-card {
+                display: none;
+                text-align: center;
+            }
+            .done-card h2 {
+                color: var(--success);
+                margin-bottom: 0.5rem;
+            }
+            .done-card p {
+                color: var(--text-medium);
+                margin-bottom: 1rem;
+            }
+            .done-card a {
+                color: var(--primary-blue);
+                font-weight: 600;
+            }
+            .submitted .done-card {
+                display: block;
+            }
+            .submitted #applyForm {
+                display: none;
+            }
+            .hp {
+                position: absolute;
+                left: -9999px;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+            }
+            footer {
+                background: var(--text-dark);
+                color: #a0aec0;
+                text-align: center;
+                padding: 2rem;
+                font-size: 0.9rem;
+            }
+            :root[data-theme="dark"] footer {
+                background: #0d1319;
+            }
+            @media (max-width: 640px) {
+                .card {
+                    padding: 1.4rem 1.3rem;
+                }
+                .page-title {
+                    font-size: 1.8rem;
+                }
+                .section-title {
+                    font-size: 1.3rem;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="/css/refresh.css?v=3" />
+    </head>
+
+    <body class="afo-page">
+        <div class="container" id="page">
+            <h1 class="page-title">Apply to Play</h1>
+            <p class="page-lede">Fill out this form to be considered for the AllForOne SMP whitelist.</p>
+
+            <div class="note">
+                Read the <a href="/rules/" target="_top">rules</a> before applying. This form is anonymous: it is not
+                linked to a website account or an email address. Staff will contact you on Discord.
+            </div>
+
+            <form id="applyForm" novalidate>
+                <div class="card">
+                    <h2 class="section-title">About You</h2>
+
+                    <div class="field" id="f-discord">
+                        <label for="discord">Discord username<span class="req">*</span></label>
+                        <span class="help">Your exact Discord username so staff can message you, for example <b>steve_builds</b>.</span>
+                        <input type="text" id="discord" maxlength="40" autocomplete="off" spellcheck="false" />
+                        <span class="field-error">Enter your Discord username.</span>
+                    </div>
+
+                    <div class="field" id="f-minecraft">
+                        <label for="minecraft">Exact Minecraft username<span class="req">*</span></label>
+                        <span class="help">Spelled exactly as it is in game. 3 to 16 characters: letters, numbers and underscores only.</span>
+                        <input type="text" id="minecraft" class="mono" maxlength="16" autocomplete="off" spellcheck="false" />
+                        <span class="field-error">Enter a valid Minecraft username (3 to 16 letters, numbers or underscores).</span>
+                    </div>
+
+                    <div class="field" id="f-invited">
+                        <label for="invited">Who invited you?<span class="req">*</span></label>
+                        <span class="help">The Discord or Minecraft name of the person who invited you.</span>
+                        <input type="text" id="invited" maxlength="60" autocomplete="off" spellcheck="false" />
+                        <span class="field-error">Tell us who invited you.</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="section-title">Your Plans</h2>
+
+                    <div class="field" id="f-reason">
+                        <label for="reason">Why do you want to join?<span class="req">*</span></label>
+                        <textarea id="reason" maxlength="1500"></textarea>
+                        <span class="counter" data-for="reason"></span>
+                        <span class="field-error">Write at least 20 characters.</span>
+                    </div>
+
+                    <div class="field" id="f-short">
+                        <label for="shortGoals">Short term goals after joining<span class="req">*</span></label>
+                        <span class="help">What you plan to do in your first days or weeks.</span>
+                        <textarea id="shortGoals" maxlength="1500"></textarea>
+                        <span class="counter" data-for="shortGoals"></span>
+                        <span class="field-error">Write at least 20 characters.</span>
+                    </div>
+
+                    <div class="field" id="f-long">
+                        <label for="longGoals">Long term goals after joining<span class="req">*</span></label>
+                        <span class="help">What you want to build or achieve over months on the server.</span>
+                        <textarea id="longGoals" maxlength="1500"></textarea>
+                        <span class="counter" data-for="longGoals"></span>
+                        <span class="field-error">Write at least 20 characters.</span>
+                    </div>
+
+                    <div class="field" id="f-bedrock">
+                        <span class="label">If you had the option, would you play on Bedrock Edition?<span class="req">*</span></span>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="bedrock" value="yes" /> Yes</label>
+                            <label class="choice"><input type="radio" name="bedrock" value="no" /> No</label>
+                            <label class="choice"><input type="radio" name="bedrock" value="maybe" /> Maybe</label>
+                        </div>
+                        <span class="field-error">Pick an answer.</span>
+                    </div>
+
+                    <div class="hp" aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input type="text" id="website" tabindex="-1" autocomplete="off" />
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="submit-row">
+                        <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+                        <span class="form-msg" id="formMsg"></span>
+                    </div>
+                </div>
+            </form>
+
+            <div class="card done-card">
+                <h2>Application Sent</h2>
+                <p>Thanks for applying. Staff will review it and contact you on Discord.</p>
+                <p><a href="/join/" target="_top">Back to How to Join</a></p>
+            </div>
+        </div>
+
+        <footer>
+            <p>AllForOne SMP &mdash; contact staff with any questions.</p>
+        </footer>
+
+        <script>
+            "use strict";
+
+            const MIN_TEXT = 20;
+            const MC_NAME = /^[A-Za-z0-9_]{3,16}$/;
+            const API = "https://203-7-6-56.sslip.io/api/v1/allforone-main";
+            const KEY = "pk_live_fWfSL2SUnV8zUhu8R9j6YiIx";
+
+            const form = document.getElementById("applyForm");
+            const btn = document.getElementById("submitBtn");
+            const msg = document.getElementById("formMsg");
+
+            function val(id) {
+                return document.getElementById(id).value.trim();
+            }
+
+            function setInvalid(fieldId, bad) {
+                document.getElementById(fieldId).classList.toggle("invalid", bad);
+                return bad;
+            }
+
+            function updateCounter(el) {
+                const c = document.querySelector('.counter[data-for="' + el.id + '"]');
+                if (c) c.textContent = el.value.length + " / " + el.maxLength;
+            }
+
+            document.querySelectorAll(".field textarea").forEach((t) => {
+                updateCounter(t);
+                t.addEventListener("input", () => updateCounter(t));
+            });
+
+            document.querySelectorAll(".field input, .field textarea").forEach((el) => {
+                el.addEventListener("input", () => el.closest(".field").classList.remove("invalid"));
+                el.addEventListener("change", () => el.closest(".field").classList.remove("invalid"));
+            });
+
+            function validate() {
+                const bedrock = form.querySelector('input[name="bedrock"]:checked');
+                const checks = [
+                    setInvalid("f-discord", val("discord").length < 2),
+                    setInvalid("f-minecraft", !MC_NAME.test(val("minecraft"))),
+                    setInvalid("f-invited", val("invited").length < 2),
+                    setInvalid("f-reason", val("reason").length < MIN_TEXT),
+                    setInvalid("f-short", val("shortGoals").length < MIN_TEXT),
+                    setInvalid("f-long", val("longGoals").length < MIN_TEXT),
+                    setInvalid("f-bedrock", !bedrock)
+                ];
+                const first = document.querySelector(".field.invalid");
+                if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+                return !checks.some(Boolean) ? bedrock.value : null;
+            }
+
+            function showSent() {
+                document.getElementById("page").classList.add("submitted");
+                window.scrollTo(0, 0);
+            }
+
+            async function submitApplication(data) {
+                let res;
+                try {
+                    res = await fetch(API + "/collections/applications", {
+                        method: "POST",
+                        headers: { "x-api-key": KEY, "Content-Type": "application/json" },
+                        credentials: "omit",
+                        cache: "no-store",
+                        body: JSON.stringify({ data: data })
+                    });
+                } catch (_) {
+                    throw new Error("Could not reach the server. Check your connection and try again.");
+                }
+                if (res.ok) return;
+                let body = null;
+                try {
+                    body = await res.json();
+                } catch (_) {}
+                if (res.status === 429) throw new Error("Too many attempts. Wait a minute and try again.");
+                if (res.status === 403) throw new Error("Applications are not open right now. Contact staff on Discord.");
+                throw new Error((body && body.error) || "Something went wrong (" + res.status + "). Try again later.");
+            }
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                msg.textContent = "";
+                msg.classList.remove("error");
+                const bedrock = validate();
+                if (!bedrock) {
+                    msg.textContent = "Fix the highlighted fields.";
+                    msg.classList.add("error");
+                    return;
+                }
+                if (val("website")) {
+                    showSent();
+                    return;
+                }
+                btn.disabled = true;
+                btn.textContent = "Sending...";
+                try {
+                    await submitApplication({
+                        discord: val("discord"),
+                        minecraftUsername: val("minecraft"),
+                        invitedBy: val("invited"),
+                        reason: val("reason"),
+                        shortTermGoals: val("shortGoals"),
+                        longTermGoals: val("longGoals"),
+                        wouldPlayBedrock: bedrock,
+                        status: "pending",
+                        submittedAt: new Date().toISOString()
+                    });
+                    form.reset();
+                    showSent();
+                } catch (err) {
+                    msg.textContent = err.message;
+                    msg.classList.add("error");
+                } finally {
+                    btn.disabled = false;
+                    btn.textContent = "Submit Application";
+                }
+            });
+        </script>
+    </body>
+</html>
