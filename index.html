@@ -552,6 +552,11 @@
                 display: block;
                 background: var(--white);
             }
+            @media (hover: none), (pointer: coarse) {
+                .frame-slot iframe {
+                    width: 100%;
+                }
+            }
 
             .frame-loader {
                 position: absolute;
@@ -683,7 +688,7 @@
                 }
             }
         </style>
-        <link rel="stylesheet" href="/css/refresh.css" />
+        <link rel="stylesheet" href="/css/refresh.css?v=2" />
     </head>
     <body>
         <nav>
