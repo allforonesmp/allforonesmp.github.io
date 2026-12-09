@@ -702,6 +702,7 @@
                 <ul class="nav-links" id="navLinks">
                     <li><a href="/" data-path="/" onclick="event.preventDefault(); navigate('/', event)">Home</a></li>
                     <li><a href="/rules/" data-path="/rules" onclick="event.preventDefault(); navigate('/rules', event)">Rules</a></li>
+                    <li><a href="/join/" data-path="/join" onclick="event.preventDefault(); navigate('/join', event)">How to Join</a></li>
                     <li><a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event)">Social</a></li>
                     <li><a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event)">Sign In</a></li>
                     <li class="nav-admin-item" style="display: none"><a href="/admin/" data-path="/admin" onclick="event.preventDefault(); navigate('/admin', event)">Admin Page</a></li>
@@ -740,6 +741,7 @@
             <ul class="drawer-links" id="drawerLinks">
                 <li><a href="/" data-path="/" onclick="event.preventDefault(); navigate('/', event); closeDrawer()">Home</a></li>
                 <li><a href="/rules/" data-path="/rules" onclick="event.preventDefault(); navigate('/rules', event); closeDrawer()">Rules</a></li>
+                <li><a href="/join/" data-path="/join" onclick="event.preventDefault(); navigate('/join', event); closeDrawer()">How to Join</a></li>
                 <li>
                     <a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event); closeDrawer()">Social</a>
                 </li>
@@ -866,6 +868,7 @@
             const ROUTES = {
                 "/": BASE + "main.html",
                 "/rules": BASE + "rules/index.html",
+                "/join": BASE + "join/index.html",
                 "/social": BASE + "social/index.html",
                 "/account": BASE + "account/index.html",
                 "/admin": BASE + "admin/index.html"
@@ -873,6 +876,7 @@
             const PAGE_TITLES = {
                 "/": "AllForOne SMP",
                 "/rules": "Rules | AllForOne SMP",
+                "/join": "How to Join | AllForOne SMP",
                 "/social": "Social | AllForOne SMP",
                 "/account": "Account | AllForOne SMP",
                 "/admin": "Admin | AllForOne SMP"
