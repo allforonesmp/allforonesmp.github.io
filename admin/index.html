@@ -656,6 +656,60 @@
                 gap: 0.5rem;
             }
 
+            .app-entry {
+                padding: 1rem 1.1rem;
+                background: var(--lighter-blue);
+                border-radius: 10px;
+                border: 1px solid var(--border-color);
+                margin-bottom: 0.75rem;
+            }
+            .app-entry .app-head {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+                flex-wrap: wrap;
+                margin-bottom: 0.75rem;
+            }
+            .app-entry .app-head .info {
+                flex: 1;
+                min-width: 150px;
+            }
+            .app-entry .app-head strong {
+                display: block;
+                font-family: "Atkinson Hyperlegible Mono", monospace;
+            }
+            .app-entry .app-head small {
+                color: var(--text-medium);
+            }
+            .app-entry .actions {
+                display: flex;
+                gap: 0.5rem;
+                flex-wrap: wrap;
+            }
+            .app-entry dl {
+                display: grid;
+                grid-template-columns: 180px 1fr;
+                gap: 0.4rem 1rem;
+                font-size: 0.92rem;
+            }
+            .app-entry dt {
+                font-weight: 600;
+                color: var(--text-dark);
+            }
+            .app-entry dd {
+                color: var(--text-medium);
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            @media (max-width: 700px) {
+                .app-entry dl {
+                    grid-template-columns: 1fr;
+                }
+                .app-entry dd {
+                    margin-bottom: 0.4rem;
+                }
+            }
+
             .hidden-add-row {
                 display: flex;
                 gap: 0.6rem;
@@ -860,6 +914,7 @@
         <div id="adminApp">
             <nav class="admin-tabs">
                 <button class="admin-tab active" data-tab="accounts" onclick="showTab('accounts')">Accounts</button>
+                <button class="admin-tab" data-tab="applications" onclick="showTab('applications')">Applications</button>
                 <button class="admin-tab" data-tab="news" onclick="showTab('news')">News</button>
                 <button class="admin-tab" data-tab="downtime" onclick="showTab('downtime')">Downtime</button>
                 <button class="admin-tab" data-tab="banner" onclick="showTab('banner')">Banner</button>
@@ -892,6 +947,26 @@
                             dashboard's rules, so the backend also knows who is approved.
                         </p>
                         <div id="accountList"><div class="empty-state">Loading accounts...</div></div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-applications">
+                    <div class="section-title">Applications</div>
+                    <div class="card">
+                        <p class="hint" style="margin-bottom: 1rem">
+                            Applications sent from the Apply page. They are anonymous and not linked to any account or
+                            email. Contact applicants on Discord.
+                        </p>
+                        <div class="hidden-add-row" style="margin-bottom: 1rem">
+                            <select id="applicationFilter" onchange="renderApplicationList()">
+                                <option value="pending">New</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="denied">Denied</option>
+                                <option value="all">All</option>
+                            </select>
+                            <button class="btn btn-outline" onclick="loadApplications()">Refresh</button>
+                        </div>
+                        <div id="applicationList"><div class="empty-state">Loading applications...</div></div>
                     </div>
                 </section>
 
@@ -1422,6 +1497,76 @@
             let accountsTimer = null;
             const ACCOUNT_LABELS = { pending: "Waiting for approval", approved: "Approved", rejected: "Not approved", deleted: "Deleted" };
 
+            let currentApplications = [];
+            let applicationsTimer = null;
+            const APPLICATION_LABELS = { pending: "New", accepted: "Accepted", denied: "Denied" };
+            const BEDROCK_LABELS = { yes: "Yes", no: "No", maybe: "Maybe" };
+
+            window.loadApplications = async function () {
+                try {
+                    bread = bread || (await hub.client());
+                    if (!bread) throw { error: "The backend is not connected." };
+                    currentApplications = await bread.collection("applications").get({ limit: 500, orderBy: "createdAt", order: "desc" });
+                    renderApplicationList();
+                } catch (e) {
+                    document.getElementById("applicationList").innerHTML =
+                        '<div class="empty-state">Could not load applications: ' + escapeHtml(hub.errorText(e)) + "</div>";
+                }
+            };
+
+            window.renderApplicationList = function () {
+                const list = document.getElementById("applicationList");
+                const filter = document.getElementById("applicationFilter").value;
+                const rows = currentApplications.filter((a) => filter === "all" || (a.status || "pending") === filter);
+                list.innerHTML = "";
+                if (!rows.length) {
+                    list.innerHTML = '<div class="empty-state">No applications here.</div>';
+                    return;
+                }
+                rows.forEach((a) => {
+                    const status = a.status || "pending";
+                    const when = a.submittedAt || a.createdAt;
+                    const date = when && !isNaN(new Date(when)) ? formatDateTime(new Date(when)) : "";
+                    const buttons = [];
+                    if (status !== "accepted") buttons.push('<button class="btn btn-primary btn-small" data-action="accepted">Accept</button>');
+                    if (status !== "denied") buttons.push('<button class="btn btn-outline btn-small" data-action="denied">Deny</button>');
+                    buttons.push('<button class="btn btn-danger" data-action="delete">Delete</button>');
+                    const fields = [
+                        ["Discord", a.discord],
+                        ["Minecraft username", a.minecraftUsername],
+                        ["Invited by", a.invitedBy],
+                        ["Why they want to join", a.reason],
+                        ["Short term goals", a.shortTermGoals],
+                        ["Long term goals", a.longTermGoals],
+                        ["Would play on Bedrock", BEDROCK_LABELS[a.wouldPlayBedrock] || a.wouldPlayBedrock]
+                    ];
+                    const el = document.createElement("div");
+                    el.className = "app-entry";
+                    el.innerHTML = `<div class="app-head"><div class="info"><strong>${escapeHtml(a.minecraftUsername || "(no username)")}</strong><small>${escapeHtml(APPLICATION_LABELS[status] || status)}${date ? " &middot; " + escapeHtml(date) : ""}</small></div>
+                        <div class="actions">${buttons.join("")}</div></div>
+                        <dl>${fields.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v || "")}</dd>`).join("")}</dl>`;
+                    el.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => applicationAction(a, b.dataset.action)));
+                    list.appendChild(el);
+                });
+            };
+
+            async function applicationAction(app, action) {
+                const name = app.minecraftUsername || "this application";
+                try {
+                    if (action === "delete") {
+                        if (!confirm(`Delete the application from ${name}? This cannot be undone.`)) return;
+                        await bread.collection("applications").delete(app.id);
+                        showToast("Application deleted.", "success");
+                    } else {
+                        await bread.collection("applications").update(app.id, { status: action, reviewedAt: new Date().toISOString() });
+                        showToast(`${name} marked as ${APPLICATION_LABELS[action].toLowerCase()}.`, "success");
+                    }
+                    loadApplications();
+                } catch (e) {
+                    showToast("Could not update the application: " + hub.errorText(e), "error");
+                }
+            }
+
             window.loadAccounts = async function () {
                 try {
                     currentAccounts = await hub.listAccounts();
@@ -1494,6 +1639,9 @@
                 if (adminStarted) return;
                 adminStarted = true;
                 loadAccounts();
+                loadApplications();
+                if (applicationsTimer) clearInterval(applicationsTimer);
+                applicationsTimer = setInterval(loadApplications, 30000);
                 if (accountsTimer) clearInterval(accountsTimer);
                 accountsTimer = setInterval(loadAccounts, 30000);
                 adminUnsubs.push(
