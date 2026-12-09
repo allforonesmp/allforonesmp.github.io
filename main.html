@@ -1426,6 +1426,7 @@
             (function () {
                 "use strict";
 
+                const LIVE_STATUS_ENABLED = false;
                 const STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
                 const SERVER_STATE_POLL_MS = 2 * 1000;
                 const HIDDEN_PLAYERS_POLL_MS = 10 * 1000;
@@ -1509,6 +1510,11 @@
                 window.addEventListener("afo-hidden-players-updated", renderStatusPill);
 
                 window.loadLiveStatus = function () {
+                    if (!LIVE_STATUS_ENABLED) {
+                        const pill = document.getElementById("statusPill");
+                        if (pill) pill.style.display = "none";
+                        return;
+                    }
                     pollServerState();
                     pollHiddenPlayers();
                     setInterval(pollServerState, SERVER_STATE_POLL_MS);
@@ -1517,7 +1523,7 @@
             })();
         </script>
 
-        <script src="/js/afo-backend.js?v=2"></script>
+        <script src="/js/afo-backend.js?v=3"></script>
         <script>
             "use strict";
 
@@ -1677,18 +1683,6 @@
                 return raw;
             }
 
-            async function fallbackMediaUrl(m, failedUrl) {
-                if (!m || !m.filename) return null;
-                try {
-                    const c = await window.AFO_HUB.client();
-                    if (!c || !c.files || typeof c.files.url !== "function") return null;
-                    const url = c.files.url(m.filename);
-                    return url && url !== failedUrl ? url : null;
-                } catch (_) {
-                    return null;
-                }
-            }
-
             function emptyMedia(wrap, el) {
                 const box = document.createElement("div");
                 box.className = "carousel-media carousel-media-empty";
@@ -1704,14 +1698,16 @@
                 let retried = false;
                 el.addEventListener("error", async function () {
                     const failed = el.currentSrc || el.src;
-                    console.warn("[news] media failed to load:", failed);
-                    if (!retried) {
+                    if (!retried && window.AFO && window.AFO.isBackendFile(failed)) {
                         retried = true;
-                        const next = await fallbackMediaUrl(m, failed);
-                        if (next) {
-                            el.src = next;
+                        try {
+                            el.src = await window.AFO.fileSrc(failed);
                             return;
+                        } catch (err) {
+                            console.warn("[news] media failed to load:", failed, err && err.message);
                         }
+                    } else {
+                        console.warn("[news] media failed to load:", failed);
                     }
                     emptyMedia(wrap, el);
                 });

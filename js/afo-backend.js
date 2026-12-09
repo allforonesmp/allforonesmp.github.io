@@ -682,6 +682,52 @@
         }
     };
 
+    function isBackendFile(url) {
+        return typeof url === "string" && url.indexOf(hub.ORIGIN + "/") === 0 && url.indexOf("/files/") !== -1;
+    }
+
+    var fileCache = {};
+    function fileSrc(url) {
+        var clean = String(url).split("#")[0];
+        if (fileCache[clean]) return fileCache[clean];
+        fileCache[clean] = fetch(clean, { headers: { "x-api-key": hub.KEY }, mode: "cors" })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.blob();
+            })
+            .then(function (blob) {
+                return URL.createObjectURL(blob);
+            })
+            .catch(function (err) {
+                console.warn("[afo-backend] file request failed:", clean, err && err.message);
+                if (clean.indexOf("apiKey=") !== -1) throw err;
+                return clean + (clean.indexOf("?") === -1 ? "?" : "&") + "apiKey=" + encodeURIComponent(hub.KEY);
+            });
+        return fileCache[clean];
+    }
+
+    window.AFO.isBackendFile = isBackendFile;
+    window.AFO.fileSrc = fileSrc;
+
+    document.addEventListener(
+        "error",
+        function (e) {
+            var el = e.target;
+            if (!el || (el.tagName !== "IMG" && el.tagName !== "VIDEO")) return;
+            if (el.hasAttribute("data-afo-file")) return;
+            var src = el.currentSrc || el.src;
+            if (!isBackendFile(src)) return;
+            el.setAttribute("data-afo-file", "1");
+            fileSrc(src).then(
+                function (next) {
+                    if (el.isConnected) el.src = next;
+                },
+                function () {}
+            );
+        },
+        true
+    );
+
     if (parentHub) {
         window.addEventListener("pagehide", function () {
             localUnsubs.forEach(function (un) {
