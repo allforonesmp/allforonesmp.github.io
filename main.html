@@ -201,16 +201,15 @@
             .hero-media {
                 position: relative;
                 overflow: hidden;
+                height: clamp(440px, 74vh, 760px);
                 background: var(--well);
             }
-            .hero-media img {
+            .hero-media > img {
                 width: 100%;
-                height: auto;
-                min-height: 220px;
-                max-height: min(78vh, 640px);
+                height: 100%;
                 display: block;
                 object-fit: cover;
-                object-position: left center;
+                object-position: center 38%;
             }
             .hero-overlay {
                 position: absolute;
@@ -218,10 +217,36 @@
                 background: linear-gradient(
                     to top,
                     var(--bg) 0%,
-                    color-mix(in srgb, var(--bg) 70%, transparent) 28%,
-                    transparent 65%
+                    color-mix(in srgb, var(--bg) 78%, transparent) 22%,
+                    color-mix(in srgb, var(--bg) 25%, transparent) 50%,
+                    transparent 72%
                 );
                 pointer-events: none;
+            }
+            .hero-wordmark {
+                position: absolute;
+                z-index: 1;
+                left: max(2rem, calc((100% - 1200px) / 2 + 2rem));
+                bottom: 4.5rem;
+                width: min(560px, calc(100% - 4rem));
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.7rem;
+                margin: 0;
+                line-height: 0;
+            }
+            .hero-wordmark img {
+                display: block;
+                height: auto;
+                filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+            }
+            .hero-wordmark .wm-main {
+                width: 100%;
+            }
+            .hero-wordmark .wm-sub {
+                width: 76%;
+                margin-left: 1.5%;
             }
             .hero-content {
                 position: relative;
@@ -295,8 +320,9 @@
                 transform: translateY(1px);
             }
             @media (min-width: 1240px) {
-                .hero-media img {
-                    min-height: 380px;
+                .hero-wordmark {
+                    bottom: 2.25rem;
+                    width: min(600px, 44vw);
                 }
                 .hero-content {
                     position: absolute;
@@ -1125,8 +1151,14 @@
                     font-size: 1.6rem;
                     gap: 0.5rem;
                 }
-                .hero-media img {
-                    min-height: 160px;
+                .hero-media {
+                    height: clamp(340px, 58vh, 480px);
+                }
+                .hero-wordmark {
+                    left: 0.85rem;
+                    width: min(88%, 420px);
+                    bottom: 3rem;
+                    gap: 0.45rem;
                 }
                 .hero-content {
                     padding: 0 0.85rem;
@@ -1174,10 +1206,23 @@
     <body class="afo-page">
         
         <header class="hero-banner">
-            <h1 class="visually-hidden">AllForOne SMP</h1>
             <div class="hero-media">
-                <img id="heroBannerImg" src="https://allforonesmp.github.io/images/banner.png" alt="AllForOne SMP Banner" />
+                <img
+                    id="heroBannerImg"
+                    src="https://allforonesmp.github.io/images/hero/hero-1600.jpg"
+                    srcset="
+                        https://allforonesmp.github.io/images/hero/hero-900.jpg   900w,
+                        https://allforonesmp.github.io/images/hero/hero-1600.jpg 1600w,
+                        https://allforonesmp.github.io/images/hero/hero-2560.jpg 2560w
+                    "
+                    sizes="100vw"
+                    fetchpriority="high"
+                    alt="A lit-up futuristic city around a round sunken garden on the AllForOne SMP server at dusk" />
                 <div class="hero-overlay"></div>
+                <h1 class="hero-wordmark">
+                    <img class="wm-main" src="https://allforonesmp.github.io/images/hero/allforone.png" width="1600" height="271" alt="AllForOne" />
+                    <img class="wm-sub" src="https://allforonesmp.github.io/images/hero/evontaria.png" width="1280" height="223" alt="Evontaria" />
+                </h1>
             </div>
             <div class="hero-content">
                 <div class="hero-card">
