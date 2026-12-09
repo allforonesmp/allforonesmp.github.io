@@ -128,7 +128,6 @@
             }
 
             .card,
-            .admin-header,
             .login-card,
             input,
             textarea,
@@ -221,51 +220,20 @@
                 font-size: 0.9rem;
                 overflow-wrap: anywhere;
             }
-            .import-log {
-                margin-top: 1rem;
-                font-size: 0.85rem;
-                color: var(--text-medium);
-                white-space: pre-wrap;
-                max-height: 260px;
-                overflow-y: auto;
-            }
-            .import-log:empty {
-                display: none;
-            }
-
-            /* ── HEADER ── (mirrors hero-banner treatment) */
-            .admin-header {
-                background: var(--white);
-                border-bottom: 1px solid var(--border-color);
-                padding: 1.1rem 2rem;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                box-shadow: var(--shadow-sm);
+            .admin-tabs {
                 position: sticky;
                 top: 0;
                 z-index: 100;
-                flex-wrap: wrap;
-                gap: 0.75rem;
-            }
-            .admin-header .logo {
-                font-family: "Spectral", serif;
-                font-size: 1.4rem;
-                color: var(--primary-blue);
-            }
-            .admin-header .logo span {
-                color: var(--text-light);
-                font-family: "DM Sans", sans-serif;
-                font-weight: 400;
-                font-size: 0.95rem;
-                margin-left: 0.6rem;
-            }
-            .header-actions {
                 display: flex;
-                align-items: center;
-                gap: 0.9rem;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                justify-content: center;
+                padding: 0.9rem 1rem;
+                background: var(--white);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: var(--shadow-sm);
             }
-            .logout-btn {
+            .admin-tab {
                 background: var(--lighter-blue);
                 color: var(--text-medium);
                 border: 2px solid var(--border-color);
@@ -277,10 +245,28 @@
                 font-family: "DM Sans", sans-serif;
                 transition: all 0.18s;
             }
-            .logout-btn:hover {
-                background: var(--light-blue);
+            .admin-tab:hover {
                 border-color: var(--primary-blue);
                 color: var(--primary-blue);
+            }
+            .admin-tab.active {
+                background: var(--primary-blue);
+                border-color: var(--primary-blue);
+                color: #fff;
+            }
+            .admin-tab-logout {
+                margin-left: auto;
+            }
+            .tab-panel {
+                display: none;
+            }
+            .tab-panel.active {
+                display: block;
+            }
+            @media (max-width: 700px) {
+                .admin-tab-logout {
+                    margin-left: 0;
+                }
             }
 
             .admin-layout {
@@ -670,30 +656,6 @@
                 gap: 0.5rem;
             }
 
-            /* Hidden players list */
-            .hidden-player-entry {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                padding: 0.75rem 1rem;
-                background: var(--lighter-blue);
-                border-radius: 10px;
-                border: 1px solid var(--border-color);
-                margin-bottom: 0.6rem;
-                gap: 0.75rem;
-            }
-            .hidden-player-entry .info {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                font-weight: 600;
-                color: var(--text-dark);
-                font-size: 0.95rem;
-            }
-            .hidden-player-entry .eye-icon {
-                color: var(--text-light);
-                font-size: 0.85rem;
-            }
             .hidden-add-row {
                 display: flex;
                 gap: 0.6rem;
@@ -896,16 +858,18 @@
 
         
         <div id="adminApp">
-            <div class="admin-header">
-                <span class="logo">AllForOne SMP<span>Admin Panel</span></span>
-                <div class="header-actions">
-                    <span class="signed-in-as" id="signedInAs"></span>
-                    <button class="logout-btn" onclick="logout()">Log out</button>
-                </div>
-            </div>
+            <nav class="admin-tabs">
+                <button class="admin-tab active" data-tab="accounts" onclick="showTab('accounts')">Accounts</button>
+                <button class="admin-tab" data-tab="news" onclick="showTab('news')">News</button>
+                <button class="admin-tab" data-tab="banner" onclick="showTab('banner')">Banner</button>
+                <button class="admin-tab" data-tab="info" onclick="showTab('info')">Info Message</button>
+                <button class="admin-tab" data-tab="join" onclick="showTab('join')">Join Code Info</button>
+                <button class="admin-tab" data-tab="downtime" onclick="showTab('downtime')">Downtime</button>
+                <button class="admin-tab admin-tab-logout" onclick="logout()">Log out</button>
+            </nav>
 
             <div class="admin-layout">
-                <div>
+                <section class="tab-panel active" id="tab-accounts">
                     <div class="section-title">Accounts</div>
                     <div class="card">
                         <p class="hint" style="margin-bottom: 1rem">
@@ -929,9 +893,108 @@
                         </p>
                         <div id="accountList"><div class="empty-state">Loading accounts...</div></div>
                     </div>
-                </div>
+                </section>
 
-                <div>
+                <section class="tab-panel" id="tab-news">
+                    <div class="section-title">News Posts</div>
+                    <div class="card">
+                        <h3
+                            id="newsFormHeading"
+                            style="margin-bottom: 1.25rem; color: var(--primary-blue); font-size: 1.2rem">
+                            Add News Item
+                        </h3>
+
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input
+                                type="text"
+                                id="newsTitle"
+                                placeholder="News headline"
+                                spellcheck="true"
+                                autocorrect="on"
+                                autocapitalize="sentences" />
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea
+                                id="newsDescription"
+                                placeholder="News details... paste a link and it becomes clickable automatically"
+                                spellcheck="true"
+                                autocorrect="on"
+                                autocapitalize="sentences"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Media</label>
+                            <p class="hint" style="margin-bottom: 0.6rem">
+                                Images of any size or shape are fine; they are shown whole in the carousel. Each image or
+                                video becomes its own slide in the carousel,
+                                sharing this title and description. Files are uploaded to the backend when you publish,
+                                up to 50 MB each.
+                            </p>
+
+                            <div class="upload-zone" onclick="document.getElementById('newsImageInput').click()">
+                                <p>Click to upload an image</p>
+                                <small>PNG, JPG, WebP or GIF</small>
+                            </div>
+                            <input
+                                type="file"
+                                id="newsImageInput"
+                                accept="image/*"
+                                style="display: none"
+                                onchange="handleImageSelect(event)" />
+
+                            <div class="upload-zone" onclick="document.getElementById('newsVideoInput').click()">
+                                <p>Click to upload a video file</p>
+                                <small>MP4 recommended</small>
+                            </div>
+                            <input
+                                type="file"
+                                id="newsVideoInput"
+                                accept="video/*"
+                                style="display: none"
+                                onchange="handleVideoSelect(event)" />
+
+                            <div class="media-add-row">
+                                <input
+                                    type="url"
+                                    id="newsVideoLinkInput"
+                                    placeholder="Paste a YouTube link…"
+                                    style="flex: 1; min-width: 200px" />
+                                <button class="btn btn-outline btn-small" onclick="addVideoLink()">
+                                    Add Video Link
+                                </button>
+                            </div>
+
+                            <div class="media-item-list" id="mediaItemList"></div>
+                        </div>
+
+                        <button class="btn btn-success" id="newsSubmitBtn" onclick="submitNews()">Publish News</button>
+                        <button
+                            class="btn btn-outline"
+                            id="newsCancelEditBtn"
+                            style="display: none; margin-left: 0.6rem"
+                            onclick="cancelEditNews()">
+                            Cancel Edit
+                        </button>
+
+                        <div style="margin-top: 1.75rem">
+                            <h4
+                                style="
+                                    margin-bottom: 1rem;
+                                    color: var(--text-medium);
+                                    font-size: 0.9rem;
+                                    font-family: &quot;DM Sans&quot;;
+                                    font-weight: 700;
+                                ">
+                                PUBLISHED NEWS
+                            </h4>
+                            <div id="newsList"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-banner">
                     <div class="section-title">Notification Banner</div>
                     <div class="card">
                         <div class="toggle-row">
@@ -1044,10 +1107,9 @@
                         <button class="btn btn-primary" onclick="saveBanner()">Save Banner</button>
                         <span id="bannerSaveStatus" class="status-line">Saved</span>
                     </div>
-                </div>
+                </section>
 
-                
-                <div>
+                <section class="tab-panel" id="tab-info">
                     <div class="section-title">Info Message</div>
                     <div class="card">
                         <p class="hint" style="margin-bottom: 1.25rem">
@@ -1089,10 +1151,9 @@
                         <button class="btn btn-primary" onclick="saveInfoMessage()">Save Info Message</button>
                         <span id="infoSaveStatus" class="status-line">Saved</span>
                     </div>
-                </div>
+                </section>
 
-                
-                <div>
+                <section class="tab-panel" id="tab-join">
                     <div class="section-title">Join Code &amp; Server Info</div>
                     <div class="card">
                         <div class="two-col">
@@ -1109,64 +1170,9 @@
                         <button class="btn btn-primary" onclick="saveServerInfo()">Save Server Info</button>
                         <span id="serverInfoStatus" class="status-line">Saved</span>
                     </div>
-                </div>
+                </section>
 
-                
-                <div>
-                    <div class="section-title">Hidden Players</div>
-                    <div class="card">
-                        <p class="hint" style="margin-bottom: 1.25rem">
-                            Usernames added here will never show as "online" on the homepage status pill — for anyone
-                            viewing the site. They're also excluded from the
-                            online player count. This does not hide them in-game, only on the public site. Matching
-                            is case-insensitive.
-                        </p>
-
-                        <div id="hpConnectRow">
-                            <p class="hint" style="margin-bottom: 0.6rem">
-                                Hidden players are still stored on the live stats backend, so this section needs that
-                                backend's admin password.
-                            </p>
-                            <div class="hidden-add-row">
-                                <input
-                                    type="password"
-                                    id="hpPassword"
-                                    placeholder="Live stats backend password"
-                                    onkeydown="if(event.key==='Enter'){event.preventDefault();connectHiddenPlayers();}" />
-                                <button class="btn btn-primary" onclick="connectHiddenPlayers()">Connect</button>
-                            </div>
-                        </div>
-
-                        <div class="hidden-add-row" id="hpAddRow" style="display: none">
-                            <input
-                                type="text"
-                                id="hiddenPlayerInput"
-                                placeholder="e.g. Kaidaz18"
-                                spellcheck="false"
-                                autocorrect="off"
-                                autocapitalize="off"
-                                onkeydown="if(event.key==='Enter'){event.preventDefault();addHiddenPlayer();}" />
-                            <button class="btn btn-primary" onclick="addHiddenPlayer()">Add</button>
-                        </div>
-
-                        <div style="margin-top: 1.5rem">
-                            <h4
-                                style="
-                                    margin-bottom: 1rem;
-                                    color: var(--text-medium);
-                                    font-size: 0.9rem;
-                                    font-family: &quot;DM Sans&quot;;
-                                    font-weight: 700;
-                                ">
-                                CURRENTLY HIDDEN
-                            </h4>
-                            <div id="hiddenPlayerList"><div class="empty-state">No players hidden.</div></div>
-                        </div>
-                    </div>
-                </div>
-
-                
-                <div>
+                <section class="tab-panel" id="tab-downtime">
                     <div class="section-title">Server Downtime</div>
                     <div class="card">
                         <div class="three-col">
@@ -1210,121 +1216,7 @@
                             <div id="downtimeList"><div class="empty-state">No downtimes scheduled.</div></div>
                         </div>
                     </div>
-                </div>
-
-                
-                <div>
-                    <div class="section-title">News Posts</div>
-                    <div class="card">
-                        <h3
-                            id="newsFormHeading"
-                            style="margin-bottom: 1.25rem; color: var(--primary-blue); font-size: 1.2rem">
-                            Add News Item
-                        </h3>
-
-                        <div class="form-group">
-                            <label>Title</label>
-                            <input
-                                type="text"
-                                id="newsTitle"
-                                placeholder="News headline"
-                                spellcheck="true"
-                                autocorrect="on"
-                                autocapitalize="sentences" />
-                        </div>
-                        <div class="form-group">
-                            <label>Description</label>
-                            <textarea
-                                id="newsDescription"
-                                placeholder="News details... paste a link and it becomes clickable automatically"
-                                spellcheck="true"
-                                autocorrect="on"
-                                autocapitalize="sentences"></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Media</label>
-                            <p class="hint" style="margin-bottom: 0.6rem">
-                                Images of any size or shape are fine; they are shown whole in the carousel. Each image or
-                                video becomes its own slide in the carousel,
-                                sharing this title and description. Files are uploaded to the backend when you publish,
-                                up to 50 MB each.
-                            </p>
-
-                            <div class="upload-zone" onclick="document.getElementById('newsImageInput').click()">
-                                <p>Click to upload an image</p>
-                                <small>PNG, JPG, WebP or GIF</small>
-                            </div>
-                            <input
-                                type="file"
-                                id="newsImageInput"
-                                accept="image/*"
-                                style="display: none"
-                                onchange="handleImageSelect(event)" />
-
-                            <div class="upload-zone" onclick="document.getElementById('newsVideoInput').click()">
-                                <p>Click to upload a video file</p>
-                                <small>MP4 recommended</small>
-                            </div>
-                            <input
-                                type="file"
-                                id="newsVideoInput"
-                                accept="video/*"
-                                style="display: none"
-                                onchange="handleVideoSelect(event)" />
-
-                            <div class="media-add-row">
-                                <input
-                                    type="url"
-                                    id="newsVideoLinkInput"
-                                    placeholder="Paste a YouTube link…"
-                                    style="flex: 1; min-width: 200px" />
-                                <button class="btn btn-outline btn-small" onclick="addVideoLink()">
-                                    Add Video Link
-                                </button>
-                            </div>
-
-                            <div class="media-item-list" id="mediaItemList"></div>
-                        </div>
-
-                        <button class="btn btn-success" id="newsSubmitBtn" onclick="submitNews()">Publish News</button>
-                        <button
-                            class="btn btn-outline"
-                            id="newsCancelEditBtn"
-                            style="display: none; margin-left: 0.6rem"
-                            onclick="cancelEditNews()">
-                            Cancel Edit
-                        </button>
-
-                        <div style="margin-top: 1.75rem">
-                            <h4
-                                style="
-                                    margin-bottom: 1rem;
-                                    color: var(--text-medium);
-                                    font-size: 0.9rem;
-                                    font-family: &quot;DM Sans&quot;;
-                                    font-weight: 700;
-                                ">
-                                PUBLISHED NEWS
-                            </h4>
-                            <div id="newsList"><div class="spinner"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="section-title">Import From Old Backend</div>
-                    <div class="card">
-                        <p class="hint" style="margin-bottom: 1.25rem">
-                            Copies the banner, info message, server IP, downtimes and news posts from the old backend
-                            into the new one. News images and videos hosted on Cloudinary are downloaded and uploaded to
-                            the new backend. Posts that were already imported are skipped, so it is safe to run more than
-                            once. Your browser needs to be able to reach the old backend for this to work.
-                        </p>
-                        <button class="btn btn-primary" id="importBtn" onclick="importFromOldBackend()">Start Import</button>
-                        <div class="import-log" id="importLog"></div>
-                    </div>
-                </div>
+                </section>
             </div>
         </div>
 
@@ -1336,10 +1228,15 @@
             "use strict";
 
             const hub = window.AFO_HUB;
-            const OLD_STATS_API_BASE = "https://desktop-nvjfv1m.tail1b131d.ts.net";
-            const OLD_BANNER_API_BASE = "https://a1-backend.tail1b131d.ts.net";
 
-            const HIDDEN_PLAYERS_POLL_MS = 5 * 1000;
+            window.showTab = function (name) {
+                document.querySelectorAll(".admin-tab[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+                document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-" + name));
+                try {
+                    sessionStorage.setItem("afo_admin_tab", name);
+                } catch (_) {}
+                window.scrollTo(0, 0);
+            };
 
             let bread = null;
             let currentUser = null;
@@ -1407,9 +1304,13 @@
                     showLoginPanel("noAccess");
                     return;
                 }
-                document.getElementById("signedInAs").textContent = currentUser.email || "";
                 document.getElementById("loginScreen").style.display = "none";
                 document.getElementById("adminApp").style.display = "block";
+                let savedTab = null;
+                try {
+                    savedTab = sessionStorage.getItem("afo_admin_tab");
+                } catch (_) {}
+                if (savedTab && document.getElementById("tab-" + savedTab)) showTab(savedTab);
                 initAdmin();
             }
 
@@ -1505,7 +1406,6 @@
                 accountsTimer = null;
                 currentAccounts = [];
                 siteFormsFilled = false;
-                disconnectHiddenPlayers();
                 try {
                     if (bread) await bread.auth.logout();
                 } catch (_) {}
@@ -1797,126 +1697,6 @@
                 }
             };
 
-            let hpToken = null;
-            let hpTimer = null;
-            let currentHiddenPlayers = [];
-
-            async function hpFetch(path, options = {}) {
-                const headers = Object.assign({ "Content-Type": "application/json" }, options.headers || {});
-                if (hpToken) headers.Authorization = `Bearer ${hpToken}`;
-                let res;
-                try {
-                    res = await fetch(`${OLD_STATS_API_BASE}${path}`, { ...options, headers });
-                } catch (networkErr) {
-                    throw new Error(`Could not reach the live stats backend: ${networkErr.message}`);
-                }
-                if (res.status === 401) {
-                    disconnectHiddenPlayers();
-                    throw new Error("Live stats backend session expired. Connect again.");
-                }
-                const rawText = await res.text().catch(() => "");
-                let parsed = null;
-                if (rawText) {
-                    try {
-                        parsed = JSON.parse(rawText);
-                    } catch (_) {}
-                }
-                if (!res.ok) throw new Error((parsed && parsed.error) || rawText || `HTTP ${res.status}`);
-                return parsed;
-            }
-
-            window.connectHiddenPlayers = async function () {
-                const pw = document.getElementById("hpPassword").value.trim();
-                if (!pw) return;
-                try {
-                    const res = await fetch(`${OLD_STATS_API_BASE}/api/admin/login`, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ password: pw })
-                    });
-                    if (!res.ok) {
-                        showToast("Incorrect live stats backend password.", "error");
-                        return;
-                    }
-                    const data = await res.json();
-                    hpToken = data.token;
-                    document.getElementById("hpPassword").value = "";
-                    document.getElementById("hpConnectRow").style.display = "none";
-                    document.getElementById("hpAddRow").style.display = "";
-                    loadHiddenPlayers();
-                } catch (e) {
-                    showToast("Could not reach the live stats backend: " + e.message, "error");
-                }
-            };
-
-            function disconnectHiddenPlayers() {
-                hpToken = null;
-                if (hpTimer) clearInterval(hpTimer);
-                hpTimer = null;
-                document.getElementById("hpConnectRow").style.display = "";
-                document.getElementById("hpAddRow").style.display = "none";
-            }
-
-            function loadHiddenPlayers() {
-                async function refresh() {
-                    try {
-                        const data = await hpFetch("/api/hidden-players");
-                        currentHiddenPlayers = (data && data.hiddenPlayers) || [];
-                        renderHiddenPlayerList();
-                    } catch (_) {}
-                }
-                refresh();
-                if (hpTimer) clearInterval(hpTimer);
-                hpTimer = setInterval(refresh, HIDDEN_PLAYERS_POLL_MS);
-            }
-            function renderHiddenPlayerList() {
-                const list = document.getElementById("hiddenPlayerList");
-                list.innerHTML = "";
-                if (!currentHiddenPlayers.length) {
-                    list.innerHTML = '<div class="empty-state">No players hidden.</div>';
-                    return;
-                }
-                currentHiddenPlayers.forEach((name) => {
-                    const el = document.createElement("div");
-                    el.className = "hidden-player-entry";
-                    el.innerHTML = `<div class="info"><span class="eye-icon">&#128065;</span>${escapeHtml(name)}</div>
-                        <button class="btn btn-danger" data-name="${escapeHtml(name)}">Remove</button>`;
-                    el.querySelector("button").addEventListener("click", () => removeHiddenPlayer(name));
-                    list.appendChild(el);
-                });
-            }
-            window.addHiddenPlayer = async function () {
-                const input = document.getElementById("hiddenPlayerInput");
-                const name = input.value.trim();
-                if (!name) {
-                    showToast("Enter a username first.", "error");
-                    return;
-                }
-                if (currentHiddenPlayers.some((n) => n.toLowerCase() === name.toLowerCase())) {
-                    showToast("That player is already hidden.", "error");
-                    return;
-                }
-                try {
-                    await hpFetch("/api/hidden-players", { method: "POST", body: JSON.stringify({ name }) });
-                    currentHiddenPlayers.push(name);
-                    renderHiddenPlayerList();
-                    input.value = "";
-                    showToast(`${name} is now hidden.`, "success");
-                } catch (e) {
-                    showToast("Error: " + e.message, "error");
-                }
-            };
-            async function removeHiddenPlayer(name) {
-                try {
-                    await hpFetch(`/api/hidden-players/${encodeURIComponent(name)}`, { method: "DELETE" });
-                    currentHiddenPlayers = currentHiddenPlayers.filter((n) => n.toLowerCase() !== name.toLowerCase());
-                    renderHiddenPlayerList();
-                    showToast(`${name} is no longer hidden.`, "success");
-                } catch (e) {
-                    showToast("Error: " + e.message, "error");
-                }
-            }
-
             let currentDowntimes = [];
             function renderDowntimeList() {
                 const list = document.getElementById("downtimeList");
@@ -2140,6 +1920,7 @@
                 document.getElementById("newsFormHeading").textContent = "Edit News Item";
                 document.getElementById("newsSubmitBtn").textContent = "Save Changes";
                 document.getElementById("newsCancelEditBtn").style.display = "inline-block";
+                showTab("news");
                 document.getElementById("newsTitle").scrollIntoView({ behavior: "smooth", block: "center" });
             };
 
@@ -2224,129 +2005,6 @@
                     showToast("News deleted.", "success");
                 } catch (e) {
                     showToast("Error: " + errText(e), "error");
-                }
-            };
-
-            function importLog(line) {
-                const el = document.getElementById("importLog");
-                el.textContent += line + "\n";
-                el.scrollTop = el.scrollHeight;
-            }
-
-            async function oldGet(path) {
-                const bases = path === "/api/banner" ? [OLD_BANNER_API_BASE, OLD_STATS_API_BASE] : [OLD_STATS_API_BASE, OLD_BANNER_API_BASE];
-                let lastErr = null;
-                for (const base of bases) {
-                    try {
-                        const res = await fetch(base + path, { cache: "no-store" });
-                        if (res.ok) return await res.json();
-                        lastErr = new Error(`HTTP ${res.status}`);
-                    } catch (e) {
-                        lastErr = e;
-                    }
-                }
-                throw lastErr || new Error("Unknown error");
-            }
-
-            function isCloudinary(url) {
-                return typeof url === "string" && /(^|\.)cloudinary\.com\//i.test(url.replace(/^https?:\/\//, ""));
-            }
-
-            async function rehostCloudinary(url) {
-                const res = await fetch(url);
-                if (!res.ok) throw new Error(`download failed (HTTP ${res.status})`);
-                const blob = await res.blob();
-                const name = decodeURIComponent(url.split("?")[0].split("/").pop() || "media");
-                const file = new File([blob], name, { type: blob.type || "application/octet-stream" });
-                return uploadFile(file);
-            }
-
-            window.importFromOldBackend = async function () {
-                if (!confirm("Import data from the old backend? Existing banner, info message, server IP and downtimes on the new backend will be replaced.")) return;
-                const btn = document.getElementById("importBtn");
-                btn.disabled = true;
-                btn.textContent = "Importing…";
-                document.getElementById("importLog").textContent = "";
-                try {
-                    const steps = [
-                        ["/api/banner", "banner", (d) => d],
-                        ["/api/info-message", "info", (d) => ({ enabled: !!d.enabled, title: d.title || "", text: d.text || "" })],
-                        ["/api/server-info", "server", (d) => ({ serverIp: (d.serverIp || "").trim() })]
-                    ];
-                    for (const [path, id, map] of steps) {
-                        try {
-                            const d = await oldGet(path);
-                            if (d && typeof d === "object") {
-                                const clean = Object.assign({}, map(d));
-                                ["id", "docId", "ownerId", "createdAt", "updatedAt", "created", "updated"].forEach((k) => delete clean[k]);
-                                await saveSiteDoc(id, clean);
-                                importLog(`Imported ${id}.`);
-                            }
-                        } catch (e) {
-                            importLog(`Could not import ${id}: ${errText(e)}`);
-                        }
-                    }
-
-                    try {
-                        const d = await oldGet("/api/downtimes");
-                        const items = (d.downtimes || []).filter((x) => x && x.startTimestamp).map((x, i) => {
-                            const item = { id: "dt_old_" + (x.id != null ? x.id : i), label: x.label || "Maintenance", startTimestamp: x.startTimestamp };
-                            if (x.endTimestamp) item.endTimestamp = x.endTimestamp;
-                            return item;
-                        });
-                        await saveDowntimes(items);
-                        importLog(`Imported ${items.length} downtime${items.length === 1 ? "" : "s"}.`);
-                    } catch (e) {
-                        importLog(`Could not import downtimes: ${errText(e)}`);
-                    }
-
-                    let oldNews = [];
-                    try {
-                        const d = await oldGet("/api/news");
-                        oldNews = d.news || [];
-                    } catch (e) {
-                        importLog(`Could not load old news: ${errText(e)}`);
-                    }
-                    const news = bread.collection("news");
-                    for (const item of oldNews.slice().reverse()) {
-                        const docId = "old-" + String(item.id).replace(/\//g, "_");
-                        if (currentNewsList.some((x) => x.id === docId)) {
-                            importLog(`Skipped "${item.title || "Untitled"}" (already imported).`);
-                            continue;
-                        }
-                        let media = Array.isArray(item.media) ? item.media : item.imageUrl ? [{ type: "image", url: item.imageUrl }] : [];
-                        const outMedia = [];
-                        const uploaded = [];
-                        let failed = false;
-                        for (const m of media) {
-                            if ((m.type === "image" || m.type === "video-file") && isCloudinary(m.url)) {
-                                try {
-                                    const up = await rehostCloudinary(m.url);
-                                    uploaded.push(up.filename);
-                                    outMedia.push({ type: m.type, url: up.url, filename: up.filename });
-                                } catch (e) {
-                                    importLog(`  Media in "${item.title || "Untitled"}" failed: ${errText(e)}`);
-                                    failed = true;
-                                }
-                            } else if (m && m.url) {
-                                outMedia.push({ type: m.type || "image", url: m.url });
-                            }
-                        }
-                        try {
-                            await news.create({ title: item.title || "Untitled", description: item.description || "", media: outMedia }, docId);
-                            importLog(`Imported "${item.title || "Untitled"}"${failed ? " (some media missing)" : ""}.`);
-                        } catch (e) {
-                            await deleteFiles(uploaded);
-                            importLog(`Could not import "${item.title || "Untitled"}": ${errText(e)}`);
-                        }
-                    }
-                    siteFormsFilled = false;
-                    hub.refresh("site");
-                    hub.refresh("news");
-                    importLog("Done.");
-                } finally {
-                    btn.disabled = false;
-                    btn.textContent = "Start Import";
                 }
             };
 
