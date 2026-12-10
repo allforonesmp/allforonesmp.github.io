@@ -1,0 +1,17 @@
+# AllForOne SMP
+
+> AllForOne SMP is a whitelisted Minecraft Java Edition survival server running Minecraft Java 26.2 with the Fabric loader. Players read the rules, apply to be whitelisted, install two required mods, and then join. Mods are kept in sync automatically by AutoModpack.
+
+## Pages
+
+- [Home](https://allforonesmp.github.io/): server status, latest news and the join steps.
+- [Rules](https://allforonesmp.github.io/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
+- [How to Join](https://allforonesmp.github.io/join/): step by step setup: install Fabric for Minecraft Java 26.2, add AutoModpack and the Defixus anti-cheat mod, add the server, verify the AutoModpack fingerprint, then register in game with /register.
+- [Apply](https://allforonesmp.github.io/apply/): the whitelist application form. An admin reviews each application.
+- [FAQ](https://allforonesmp.github.io/faq/): answers about getting started, land and claims, PvP, economy and trading, farms, conduct, and disputes and appeals.
+- [Social](https://allforonesmp.github.io/social/): community posts, polls, events and PvP challenges.
+
+## Notes
+
+- The server IP is shown on the How to Join page after a player agrees to the rules.
+- Only Minecraft Java Edition is supported.
