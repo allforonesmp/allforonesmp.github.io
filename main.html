@@ -154,8 +154,6 @@
             .info-card,
             .form-container,
             .downtime-container,
-            .fingerprint-box,
-            .fingerprint-value,
             .connection-id-box,
             .server-offline-block,
             .downtime-alert,
@@ -585,8 +583,7 @@
             .join-left,
             .join-right,
             .join-left > *,
-            .code-reveal > *,
-            .fingerprint-row {
+            .code-reveal > * {
                 min-width: 0;
             }
             .join-left {
@@ -754,68 +751,6 @@
             }
             .code-reveal.visible {
                 display: flex;
-            }
-
-            .fingerprint-box {
-                background: var(--lighter-blue);
-                border: 2px dashed var(--primary-blue);
-                border-radius: 12px;
-                padding: 1rem 1.25rem;
-            }
-            .fingerprint-box h3 {
-                font-size: 0.8rem;
-                font-weight: 700;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: var(--text-light);
-                margin-bottom: 0.6rem;
-                font-family: "DM Sans", sans-serif;
-            }
-            .fingerprint-row {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                flex-wrap: wrap;
-            }
-            .fingerprint-value {
-                flex: 1;
-                min-width: 0;
-                font-family: monospace;
-                font-size: 0.85rem;
-                color: var(--text-dark);
-                background: var(--white);
-                border: 1px solid var(--border-color);
-                border-radius: 8px;
-                padding: 0.5rem 0.75rem;
-                overflow-x: auto;
-                white-space: nowrap;
-            }
-            .fingerprint-copy-btn {
-                flex-shrink: 0;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 0.4rem;
-                background: var(--primary-blue);
-                color: white;
-                border: none;
-                border-radius: 8px;
-                padding: 0.55rem 0.9rem;
-                font-size: 0.85rem;
-                font-weight: 600;
-                font-family: "DM Sans", sans-serif;
-                cursor: pointer;
-                transition:
-                    background 0.18s,
-                    transform 0.15s;
-                white-space: nowrap;
-            }
-            .fingerprint-copy-btn:hover {
-                background: var(--dark-blue);
-                transform: translateY(-1px);
-            }
-            .fingerprint-copy-btn.copied {
-                background: var(--success);
             }
 
             @keyframes fadeUp {
@@ -1274,14 +1209,6 @@
                     width: 100%;
                     justify-content: space-between;
                 }
-                .fingerprint-row {
-                    flex-direction: column;
-                    align-items: stretch;
-                    flex-wrap: nowrap;
-                }
-                .fingerprint-copy-btn {
-                    justify-content: center;
-                }
                 .form-embed-wrap iframe {
                     height: 1200px;
                 }
@@ -1404,20 +1331,6 @@
                                         </button>
                                     </div>
                                 </div>
-                                <div class="fingerprint-box">
-                                    <h3>AutoModpack Server Fingerprint</h3>
-                                    <div class="fingerprint-row">
-                                        <div class="fingerprint-value" id="fingerprintValue">
-                                            ecf3cc8e7699b5df6dd55dcdfb6b167714b1e60d713ff99b71c0c93c6e38f3b7
-                                        </div>
-                                        <button
-                                            class="fingerprint-copy-btn"
-                                            id="fingerprintCopyBtn"
-                                            onclick="copyFingerprint()">
-                                            Copy
-                                        </button>
-                                    </div>
-                                </div>
                             </div>
                         </div>
 
@@ -1459,41 +1372,27 @@
                             <div class="form-body" id="howToJoinBody">
                                 <h3 style="font-size: 1rem; margin-bottom: 0.85rem">First Steps</h3>
                                 <ol class="howto-list">
-                                    <li>Read and agree to the server rules above.</li>
+                                    <li>Read the rules.</li>
+                                    <li>Apply to be whitelisted.</li>
                                     <li>
-                                        Download and move
-                                        <a
-                                            href="https://cdn.modrinth.com/data/k68glP2e/versions/19PcQww7/automodpack-mc26.2-fabric-4.0.5.jar?mr_download_reason=standalone&mr_game_version=26.2&mr_loader=fabric"
-                                            >AutoModpack</a
-                                        >
-                                        and
-                                        <a
-                                            href="https://cdn.modrinth.com/data/sCAhKklX/versions/gNSWLB0k/defixus-1.0.5.jar?mr_download_reason=standalone&mr_game_version=26.2&mr_loader=fabric"
-                                            >Defixus Anti-Cheat</a
-                                        >
-                                        into your <b>mods folder</b>
+                                        Install the
+                                        <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener">Fabric Loader</a>
+                                        for Minecraft Java <b>26.4</b>.
                                     </li>
                                     <li>
-                                        Put the server I.P adress into the adress bar in java edition: <b>203.7.6.56</b>
+                                        Install
+                                        <a href="https://modrinth.com/mod/sCAhKklX/versions?g=26.4&l=fabric" target="_blank" rel="noopener">Defixus Anti-Cheat</a>
+                                        by moving it into your <b>mods folder</b>.
+                                    </li>
+                                    <li>Add the server in Multiplayer using the server IP.</li>
+                                    <li>
+                                        Register your account by typing <b>/register PASSWORD PASSWORD</b>, for example
+                                        <b>/register soup40 soup40</b>.
                                     </li>
                                     <li>
-                                        Paste in the AutoModpack fingerprint located under Access the server I.P and
-                                        click verify
-                                    </li>
-                                    <li>
-                                        AutoModpack will download all of the mods to your client and then you restart
-                                        minecraft
-                                    </li>
-                                    <li>
-                                        After joining you need to register your account, type
-                                        <b>/register PASSWORD PASWORD</b> E.G: <b>/register soup40 soup40</b> That will
-                                        set your password to soup40.
-                                    </li>
-                                    <li>
-                                        You may also be prompted apon joining with something saying <b>/login</b>, this
-                                        means you type <b>/login PASSWORD</b> E.G: <b>/login soup40</b> This will log
-                                        you into your account. This only tells you to do it if you have not logged in
-                                        within <b>5 hours</b> or if you have <b>switched computers or wifi networks</b>
+                                        Log in when asked by typing <b>/login PASSWORD</b>, for example
+                                        <b>/login soup40</b>. This only happens if you have not logged in within
+                                        <b>5 hours</b> or you have <b>switched computers or Wi-Fi networks</b>.
                                     </li>
                                 </ol>
                             </div>
@@ -1695,20 +1594,6 @@
                     setTimeout(() => {
                         btn.classList.remove("copied");
                         label.textContent = "Copy";
-                    }, 1500);
-                });
-            };
-
-            window.copyFingerprint = function () {
-                const text = document.getElementById("fingerprintValue").textContent.trim();
-                const btn = document.getElementById("fingerprintCopyBtn");
-                navigator.clipboard.writeText(text).then(() => {
-                    const original = btn.textContent;
-                    btn.textContent = "Copied!";
-                    btn.classList.add("copied");
-                    setTimeout(() => {
-                        btn.textContent = original;
-                        btn.classList.remove("copied");
                     }, 1500);
                 });
             };
