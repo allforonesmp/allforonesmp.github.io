@@ -4,6 +4,7 @@
         <script>
             (function () {
                 if (window.top !== window) return;
+                if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || "")) return;
                 var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
                 if (p === "" || p === "/main") p = "/";
                 location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
