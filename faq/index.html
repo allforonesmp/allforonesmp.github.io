@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <title>FAQ | AllForOne SMP</title>
         <meta name="description" content="Answers to common questions about joining and playing on the AllForOne SMP Minecraft server." />
         <link rel="canonical" href="https://allforonesmp.github.io/faq/" />
@@ -1000,6 +1001,26 @@
                     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
                 }[c]));
             }
+        </script>
+        <script>
+            (function () {
+                var items = [];
+                document.querySelectorAll(".faq-item").forEach(function (item) {
+                    var q = item.querySelector(".faq-question span");
+                    var a = item.querySelector(".faq-answer");
+                    if (!q || !a) return;
+                    items.push({
+                        "@type": "Question",
+                        name: q.textContent.trim(),
+                        acceptedAnswer: { "@type": "Answer", text: a.textContent.replace(/\s+/g, " ").trim() }
+                    });
+                });
+                if (!items.length) return;
+                var tag = document.createElement("script");
+                tag.type = "application/ld+json";
+                tag.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items });
+                document.head.appendChild(tag);
+            })();
         </script>
     </body>
 </html>
