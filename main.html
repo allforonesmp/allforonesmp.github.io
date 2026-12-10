@@ -367,18 +367,59 @@
                 border: 1px solid var(--border-color);
                 overflow: hidden;
             }
-            .carousel-track-container {
+            .news-section .carousel-wrapper {
+                background: none;
+                border: none;
+                border-radius: 0;
+                box-shadow: none;
+                overflow: visible;
+            }
+            .news-section .carousel-track-container {
                 overflow: hidden;
-                border-radius: 20px 20px 0 0;
+                border-radius: 0;
+                padding: 0.75rem 0 1rem;
+                touch-action: pan-y;
             }
             .carousel-track {
-                display: flex;
-                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+                display: grid;
+                transform: none;
             }
             .carousel-slide {
-                min-width: 100%;
+                grid-area: 1 / 1;
+                justify-self: center;
+                align-self: start;
+                width: min(340px, 76%);
                 display: flex;
                 flex-direction: column;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                overflow: hidden;
+                cursor: pointer;
+                transform: translateX(calc(var(--offset, 0) * 88%)) scale(var(--scale, 1));
+                opacity: var(--fade, 1);
+                z-index: var(--layer, 1);
+                transition:
+                    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                    box-shadow 0.7s ease;
+                will-change: transform, opacity;
+            }
+            .carousel-slide.is-active {
+                cursor: default;
+                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+            }
+            .carousel-slide.is-hidden {
+                visibility: hidden;
+                pointer-events: none;
+                transition:
+                    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                    visibility 0s linear 0.7s;
+            }
+            .carousel-slide:not(.is-active) .carousel-media,
+            .carousel-slide:not(.is-active) .carousel-info a {
+                pointer-events: none;
             }
             .carousel-media {
                 width: 100%;
@@ -419,16 +460,18 @@
                 position: relative;
             }
             .carousel-info {
-                padding: 1.75rem 2rem;
+                padding: 1rem 1.15rem 1.2rem;
             }
             .carousel-info h3 {
-                font-size: 1.5rem;
+                font-size: 1.12rem;
+                line-height: 1.3;
                 color: var(--text-dark);
-                margin-bottom: 0.75rem;
+                margin-bottom: 0.45rem;
             }
             .carousel-info p {
                 color: var(--text-medium);
-                line-height: 1.7;
+                font-size: 0.92rem;
+                line-height: 1.55;
                 white-space: pre-wrap;
                 word-break: break-word;
             }
@@ -443,8 +486,8 @@
                 align-items: center;
                 justify-content: center;
                 gap: 1rem;
-                padding: 1rem;
-                border-top: 1px solid var(--border-color);
+                padding: 0.25rem 1rem 0;
+                border-top: none;
             }
             .carousel-btn {
                 background: var(--primary-blue);
@@ -1144,14 +1187,8 @@
                 .section-title {
                     font-size: 1.9rem;
                 }
-                .carousel-info {
-                    padding: 1.25rem 1.25rem 1.5rem;
-                }
-                .carousel-info h3 {
-                    font-size: 1.2rem;
-                }
-                .carousel-info p {
-                    font-size: 0.92rem;
+                .carousel-slide {
+                    width: min(300px, 74%);
                 }
                 .form-embed-wrap iframe {
                     height: 1100px;
@@ -1270,9 +1307,9 @@
                             <div class="carousel-track" id="carouselTrack"></div>
                         </div>
                         <div class="carousel-controls">
-                            <button class="carousel-btn" onclick="carouselPrev()">&#8592;</button>
+                            <button class="carousel-btn" aria-label="Previous news" onclick="carouselPrev()">&#8592;</button>
                             <div class="carousel-dots" id="carouselDots"></div>
-                            <button class="carousel-btn" onclick="carouselNext()">&#8594;</button>
+                            <button class="carousel-btn" aria-label="Next news" onclick="carouselNext()">&#8594;</button>
                         </div>
                     </div>
                     <div id="newsEmpty" class="news-empty" style="display: none">No news yet – check back soon!</div>
@@ -1848,7 +1885,8 @@
                 slides.forEach((_, i) => {
                     const dot = document.createElement("button");
                     dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-                    dot.onclick = () => goToSlide(i);
+                    dot.setAttribute("aria-label", `Show news ${i + 1} of ${slides.length}`);
+                    dot.onclick = () => userMove(i);
                     dots.appendChild(dot);
                 });
 
@@ -1867,6 +1905,7 @@
                     );
                 }
                 goToSlide(startIdx);
+                startAutoCycle();
             }
 
             let currentSlideKey = null;
@@ -1874,14 +1913,108 @@
                 if (slides.length === 0) return;
                 carouselIndex = (idx + slides.length) % slides.length;
                 currentSlideKey = { newsId: slides[carouselIndex].newsId, mediaIndex: slides[carouselIndex].mediaIndex };
-                document.getElementById("carouselTrack").style.transform = `translateX(-${carouselIndex * 100}%)`;
+                layoutSlides();
                 document
                     .querySelectorAll(".carousel-dot")
                     .forEach((d, i) => d.classList.toggle("active", i === carouselIndex));
             }
 
-            window.carouselPrev = () => goToSlide(carouselIndex - 1);
-            window.carouselNext = () => goToSlide(carouselIndex + 1);
+            function layoutSlides() {
+                const els = document.querySelectorAll("#carouselTrack .carousel-slide");
+                const n = els.length;
+                els.forEach((el, i) => {
+                    let o = i - carouselIndex;
+                    if (n > 2) {
+                        if (o > n / 2) o -= n;
+                        if (o < -n / 2) o += n;
+                    }
+                    const d = Math.abs(o);
+                    const shown = d <= 1;
+                    const step = d <= 1 ? o : Math.sign(o) * 1.6;
+                    el.style.setProperty("--offset", step);
+                    el.style.setProperty("--scale", d === 0 ? 1 : 0.84);
+                    el.style.setProperty("--fade", d === 0 ? 1 : shown ? 0.45 : 0);
+                    el.style.setProperty("--layer", 10 - Math.min(d, 9));
+                    el.classList.toggle("is-active", d === 0);
+                    el.classList.toggle("is-hidden", !shown);
+                    el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+                    if (d !== 0) {
+                        const v = el.querySelector("video");
+                        if (v && !v.paused) v.pause();
+                    }
+                });
+            }
+
+            function userMove(idx) {
+                stopAutoCycle();
+                goToSlide(idx);
+            }
+
+            window.carouselPrev = () => userMove(carouselIndex - 1);
+            window.carouselNext = () => userMove(carouselIndex + 1);
+
+            let autoCycleTimer = null;
+            let autoCycleStopped = false;
+            let carouselHovered = false;
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function stopAutoCycle() {
+                autoCycleStopped = true;
+                clearInterval(autoCycleTimer);
+                autoCycleTimer = null;
+            }
+
+            function startAutoCycle() {
+                if (autoCycleTimer || autoCycleStopped || reduceMotion) return;
+                autoCycleTimer = setInterval(() => {
+                    if (slides.length < 2 || carouselHovered || document.hidden) return;
+                    const active = document.querySelector("#carouselTrack .carousel-slide.is-active");
+                    if (active && active.querySelector("video, iframe")) return;
+                    goToSlide(carouselIndex + 1);
+                }, 6000);
+            }
+
+            (function setupCarouselInput() {
+                const track = document.getElementById("carouselTrack");
+                const container = track.parentElement;
+                track.addEventListener("click", (e) => {
+                    const slide = e.target.closest(".carousel-slide");
+                    if (!slide || slide.classList.contains("is-active")) return;
+                    const idx = Array.prototype.indexOf.call(track.children, slide);
+                    if (idx >= 0) userMove(idx);
+                });
+                container.addEventListener("mouseenter", () => (carouselHovered = true));
+                container.addEventListener("mouseleave", () => (carouselHovered = false));
+                container.addEventListener("focusin", () => (carouselHovered = true));
+                container.addEventListener("focusout", () => (carouselHovered = false));
+                let startX = null;
+                let startY = null;
+                container.addEventListener(
+                    "touchstart",
+                    (e) => {
+                        startX = e.touches[0].clientX;
+                        startY = e.touches[0].clientY;
+                    },
+                    { passive: true }
+                );
+                container.addEventListener(
+                    "touchend",
+                    (e) => {
+                        if (startX === null) return;
+                        const dx = e.changedTouches[0].clientX - startX;
+                        const dy = e.changedTouches[0].clientY - startY;
+                        startX = null;
+                        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                            userMove(carouselIndex + (dx < 0 ? 1 : -1));
+                        }
+                    },
+                    { passive: true }
+                );
+                container.addEventListener("keydown", (e) => {
+                    if (e.key === "ArrowLeft") window.carouselPrev();
+                    if (e.key === "ArrowRight") window.carouselNext();
+                });
+            })();
 
             
             let serverOnline = true;
