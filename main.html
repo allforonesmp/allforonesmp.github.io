@@ -154,8 +154,6 @@
             .info-card,
             .form-container,
             .downtime-container,
-            .fingerprint-box,
-            .fingerprint-value,
             .connection-id-box,
             .server-offline-block,
             .downtime-alert,
@@ -585,8 +583,7 @@
             .join-left,
             .join-right,
             .join-left > *,
-            .code-reveal > *,
-            .fingerprint-row {
+            .code-reveal > * {
                 min-width: 0;
             }
             .join-left {
@@ -754,68 +751,6 @@
             }
             .code-reveal.visible {
                 display: flex;
-            }
-
-            .fingerprint-box {
-                background: var(--lighter-blue);
-                border: 2px dashed var(--primary-blue);
-                border-radius: 12px;
-                padding: 1rem 1.25rem;
-            }
-            .fingerprint-box h3 {
-                font-size: 0.8rem;
-                font-weight: 700;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
-                color: var(--text-light);
-                margin-bottom: 0.6rem;
-                font-family: "DM Sans", sans-serif;
-            }
-            .fingerprint-row {
-                display: flex;
-                align-items: center;
-                gap: 0.6rem;
-                flex-wrap: wrap;
-            }
-            .fingerprint-value {
-                flex: 1;
-                min-width: 0;
-                font-family: monospace;
-                font-size: 0.85rem;
-                color: var(--text-dark);
-                background: var(--white);
-                border: 1px solid var(--border-color);
-                border-radius: 8px;
-                padding: 0.5rem 0.75rem;
-                overflow-x: auto;
-                white-space: nowrap;
-            }
-            .fingerprint-copy-btn {
-                flex-shrink: 0;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 0.4rem;
-                background: var(--primary-blue);
-                color: white;
-                border: none;
-                border-radius: 8px;
-                padding: 0.55rem 0.9rem;
-                font-size: 0.85rem;
-                font-weight: 600;
-                font-family: "DM Sans", sans-serif;
-                cursor: pointer;
-                transition:
-                    background 0.18s,
-                    transform 0.15s;
-                white-space: nowrap;
-            }
-            .fingerprint-copy-btn:hover {
-                background: var(--dark-blue);
-                transform: translateY(-1px);
-            }
-            .fingerprint-copy-btn.copied {
-                background: var(--success);
             }
 
             @keyframes fadeUp {
@@ -1274,14 +1209,6 @@
                     width: 100%;
                     justify-content: space-between;
                 }
-                .fingerprint-row {
-                    flex-direction: column;
-                    align-items: stretch;
-                    flex-wrap: nowrap;
-                }
-                .fingerprint-copy-btn {
-                    justify-content: center;
-                }
                 .form-embed-wrap iframe {
                     height: 1200px;
                 }
@@ -1401,20 +1328,6 @@
                                             <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
                                             <svg class="icon-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
                                             <span class="ip-copy-text">Copy</span>
-                                        </button>
-                                    </div>
-                                </div>
-                                <div class="fingerprint-box">
-                                    <h3>AutoModpack Server Fingerprint</h3>
-                                    <div class="fingerprint-row">
-                                        <div class="fingerprint-value" id="fingerprintValue">
-                                            ecf3cc8e7699b5df6dd55dcdfb6b167714b1e60d713ff99b71c0c93c6e38f3b7
-                                        </div>
-                                        <button
-                                            class="fingerprint-copy-btn"
-                                            id="fingerprintCopyBtn"
-                                            onclick="copyFingerprint()">
-                                            Copy
                                         </button>
                                     </div>
                                 </div>
@@ -1681,20 +1594,6 @@
                     setTimeout(() => {
                         btn.classList.remove("copied");
                         label.textContent = "Copy";
-                    }, 1500);
-                });
-            };
-
-            window.copyFingerprint = function () {
-                const text = document.getElementById("fingerprintValue").textContent.trim();
-                const btn = document.getElementById("fingerprintCopyBtn");
-                navigator.clipboard.writeText(text).then(() => {
-                    const original = btn.textContent;
-                    btn.textContent = "Copied!";
-                    btn.classList.add("copied");
-                    setTimeout(() => {
-                        btn.textContent = original;
-                        btn.classList.remove("copied");
                     }, 1500);
                 });
             };
