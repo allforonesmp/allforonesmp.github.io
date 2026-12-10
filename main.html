@@ -382,13 +382,16 @@
             }
             .carousel-track {
                 display: grid;
+                grid-template-rows: auto;
                 transform: none;
+                transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
             }
             .carousel-slide {
                 grid-area: 1 / 1;
                 justify-self: center;
                 align-self: start;
-                width: min(340px, 76%);
+                width: var(--card-w, min(560px, 88%));
+                max-height: var(--card-max, none);
                 display: flex;
                 flex-direction: column;
                 background: var(--surface);
@@ -423,7 +426,8 @@
             }
             .carousel-media {
                 width: 100%;
-                aspect-ratio: 16 / 9;
+                height: 100%;
+                aspect-ratio: auto;
                 object-fit: cover;
                 background: var(--lighter-blue);
                 display: block;
@@ -458,6 +462,39 @@
             }
             .carousel-media-wrap {
                 position: relative;
+                flex: 0 0 auto;
+                height: var(--media-h, auto);
+                aspect-ratio: 16 / 9;
+            }
+            .carousel-media-wrap > .carousel-media-empty {
+                height: 100%;
+            }
+            .carousel-slide .carousel-info {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+            .carousel-wrapper.is-row .carousel-slide {
+                flex-direction: row;
+                height: var(--card-h, auto);
+            }
+            .carousel-wrapper.is-row .carousel-media-wrap {
+                width: 56%;
+                height: 100%;
+                aspect-ratio: auto;
+            }
+            .carousel-wrapper.is-row .carousel-info {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                padding: 1.25rem 1.4rem;
+            }
+            .carousel-wrapper.is-row .carousel-info h3 {
+                font-size: 1.3rem;
+            }
+            .carousel-wrapper.is-row .carousel-info p {
+                font-size: 0.97rem;
             }
             .carousel-info {
                 padding: 1rem 1.15rem 1.2rem;
@@ -1187,9 +1224,6 @@
                 .section-title {
                     font-size: 1.9rem;
                 }
-                .carousel-slide {
-                    width: min(300px, 74%);
-                }
                 .form-embed-wrap iframe {
                     height: 1100px;
                 }
@@ -1904,6 +1938,7 @@
                         slides.findIndex((s) => s.newsId === startStoryId)
                     );
                 }
+                fitCarousel();
                 goToSlide(startIdx);
                 startAutoCycle();
             }
@@ -1918,6 +1953,52 @@
                     .querySelectorAll(".carousel-dot")
                     .forEach((d, i) => d.classList.toggle("active", i === carouselIndex));
             }
+
+            function fitCarousel() {
+                const wrapper = document.getElementById("newsCarouselWrapper");
+                const container = wrapper && wrapper.querySelector(".carousel-track-container");
+                if (!container || !container.clientWidth) return;
+                const vw = container.clientWidth;
+                const vh = window.innerHeight;
+                const title = document.querySelector(".news-section .section-title");
+                const controls = wrapper.querySelector(".carousel-controls");
+                const titleH = title ? title.offsetHeight + 24 : 0;
+                const controlsH = controls ? controls.offsetHeight : 56;
+                const avail = Math.max(240, vh - titleH - controlsH - 48);
+                const st = wrapper.style;
+
+                const rowW = Math.min(vw * 0.82, 900);
+                const useRow = rowW >= 600 && vw / vh > 1.1;
+                if (useRow) {
+                    const cardH = Math.round(Math.max(220, Math.min(rowW * 0.44, avail)));
+                    wrapper.classList.add("is-row");
+                    st.setProperty("--card-w", Math.round(rowW) + "px");
+                    st.setProperty("--card-h", cardH + "px");
+                    st.setProperty("--card-max", cardH + "px");
+                    st.removeProperty("--media-h");
+                } else {
+                    const cardW = Math.min(vw * 0.9, 620);
+                    const infoMin = Math.min(170, avail * 0.45);
+                    const mediaH = Math.round(Math.max(110, Math.min((cardW * 9) / 16, avail - infoMin)));
+                    wrapper.classList.remove("is-row");
+                    st.setProperty("--card-w", Math.round(cardW) + "px");
+                    st.setProperty("--media-h", mediaH + "px");
+                    st.setProperty("--card-max", Math.round(avail) + "px");
+                    st.removeProperty("--card-h");
+                }
+                if (slides.length) layoutSlides();
+            }
+
+            (function watchCarouselSize() {
+                let t = null;
+                const run = () => {
+                    clearTimeout(t);
+                    t = setTimeout(fitCarousel, 120);
+                };
+                window.addEventListener("resize", run);
+                window.addEventListener("orientationchange", run);
+                if (window.visualViewport) window.visualViewport.addEventListener("resize", run);
+            })();
 
             function layoutSlides() {
                 const els = document.querySelectorAll("#carouselTrack .carousel-slide");
@@ -1943,6 +2024,9 @@
                         if (v && !v.paused) v.pause();
                     }
                 });
+                const track = document.getElementById("carouselTrack");
+                const active = track.querySelector(".carousel-slide.is-active");
+                if (active) track.style.height = active.offsetHeight + "px";
             }
 
             function userMove(idx) {
