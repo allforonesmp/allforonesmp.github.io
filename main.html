@@ -391,7 +391,6 @@
                 justify-self: center;
                 align-self: start;
                 width: var(--card-w, min(560px, 88%));
-                max-height: var(--card-max, none);
                 display: flex;
                 flex-direction: column;
                 background: var(--surface);
@@ -471,18 +470,19 @@
             }
             .carousel-slide .carousel-info {
                 flex: 1 1 auto;
-                min-height: 0;
-                overflow-y: auto;
-                overscroll-behavior: contain;
             }
             .carousel-wrapper.is-row .carousel-slide {
                 flex-direction: row;
-                height: var(--card-h, auto);
+                min-height: var(--card-h, 0);
             }
             .carousel-wrapper.is-row .carousel-media-wrap {
                 width: 56%;
-                height: 100%;
+                height: auto;
                 aspect-ratio: auto;
+            }
+            .carousel-wrapper.is-row .carousel-media-wrap > .carousel-media {
+                position: absolute;
+                inset: 0;
             }
             .carousel-wrapper.is-row .carousel-info {
                 display: flex;
@@ -1967,6 +1967,13 @@
                 const avail = Math.max(240, vh - titleH - controlsH - 48);
                 const st = wrapper.style;
 
+                const infos = () => wrapper.querySelectorAll(".carousel-slide .carousel-info");
+                const tallestInfo = () => {
+                    let m = 0;
+                    infos().forEach((el) => (m = Math.max(m, el.scrollHeight)));
+                    return m;
+                };
+
                 const rowW = Math.min(vw * 0.82, 900);
                 const useRow = rowW >= 600 && vw / vh > 1.1;
                 if (useRow) {
@@ -1974,17 +1981,16 @@
                     wrapper.classList.add("is-row");
                     st.setProperty("--card-w", Math.round(rowW) + "px");
                     st.setProperty("--card-h", cardH + "px");
-                    st.setProperty("--card-max", cardH + "px");
                     st.removeProperty("--media-h");
                 } else {
                     const cardW = Math.min(vw * 0.9, 620);
-                    const infoMin = Math.min(170, avail * 0.45);
-                    const mediaH = Math.round(Math.max(110, Math.min((cardW * 9) / 16, avail - infoMin)));
                     wrapper.classList.remove("is-row");
                     st.setProperty("--card-w", Math.round(cardW) + "px");
-                    st.setProperty("--media-h", mediaH + "px");
-                    st.setProperty("--card-max", Math.round(avail) + "px");
                     st.removeProperty("--card-h");
+                    const infoH = tallestInfo();
+                    const fullMedia = (cardW * 9) / 16;
+                    const mediaH = Math.round(Math.max(110, Math.min(fullMedia, avail - infoH)));
+                    st.setProperty("--media-h", mediaH + "px");
                 }
                 if (slides.length) layoutSlides();
             }
@@ -1997,6 +2003,7 @@
                 };
                 window.addEventListener("resize", run);
                 window.addEventListener("orientationchange", run);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
                 if (window.visualViewport) window.visualViewport.addEventListener("resize", run);
             })();
 
