@@ -699,3 +699,68 @@ nav:has(.nav-inner),
         transform: none;
     }
 }
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-media > img {
+        animation: afo-hero-settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+        will-change: translate, scale;
+    }
+    .hero-wordmark .wm-main,
+    .hero-wordmark .wm-sub,
+    .hero-content {
+        animation: afo-hero-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .hero-wordmark .wm-main {
+        animation-delay: 0.25s;
+    }
+    .hero-wordmark .wm-sub {
+        animation-delay: 0.42s;
+    }
+    .hero-content {
+        animation-delay: 0.62s;
+    }
+
+    .afo-motion .afo-reveal {
+        opacity: 0;
+        translate: 0 18px;
+        transition:
+            opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+            translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .afo-motion .afo-reveal.afo-in {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes afo-hero-settle {
+    from {
+        opacity: 0;
+        scale: 1.08;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes afo-hero-rise {
+    from {
+        opacity: 0;
+        translate: 0 22px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
