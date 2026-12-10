@@ -391,7 +391,7 @@
 
                     <div class="field" id="f-reason">
                         <label for="reason">Why do you want to join?<span class="req">*</span></label>
-                        <span class="help">Explain your answer in your own words. Short or low effort answers written just to reach the minimum length will be denied.</span>
+                        <span class="help">Explain your answer in your own words. Pasting is turned off, and each answer must be different from your other answers and from any application you sent before. Short or low effort answers written just to reach the minimum length will be denied.</span>
                         <textarea id="reason" maxlength="1500"></textarea>
                         <span class="counter" data-for="reason"></span>
                         <span class="field-error">Explain this in more detail: at least 60 characters and 10 words.</span>
@@ -465,11 +465,92 @@
                 return document.getElementById(id).value.trim();
             }
 
+            const ANSWER_IDS = ["reason", "shortGoals", "longGoals"];
+            const ANSWER_FIELDS = { reason: "f-reason", shortGoals: "f-short", longGoals: "f-long" };
+            const PREV_KEY = "afo_apply_prev_v1";
+            const SHORT_MSG = "Explain this in more detail: at least 60 characters and 10 words.";
+            const SAME_FIELD_MSG = "This is the same as another answer on this form. Write a different answer for each question.";
+            const SAME_PREV_MSG = "This is the same as an answer from an application you sent before. Write a new answer.";
+            const PASTE_MSG = "Pasting is turned off. Type your answer yourself.";
+
             function tooShort(id) {
                 const text = val(id);
                 const words = text.split(/\s+/).filter((w) => /[A-Za-z0-9]{2,}/.test(w));
                 return text.length < MIN_TEXT || words.length < MIN_WORDS || /(.)\1{5,}/.test(text);
             }
+
+            function words(text) {
+                return text
+                    .toLowerCase()
+                    .replace(/[^a-z0-9\s]/g, " ")
+                    .split(/\s+/)
+                    .filter(Boolean);
+            }
+
+            function tooSimilar(a, b) {
+                const wa = words(a);
+                const wb = words(b);
+                if (!wa.length || !wb.length) return false;
+                const ja = wa.join(" ");
+                const jb = wb.join(" ");
+                if (ja === jb) return true;
+                const shorter = ja.length <= jb.length ? ja : jb;
+                const longer = shorter === ja ? jb : ja;
+                if (shorter.length >= 40 && longer.includes(shorter)) return true;
+                const sa = new Set(wa);
+                const sb = new Set(wb);
+                let shared = 0;
+                sa.forEach((w) => {
+                    if (sb.has(w)) shared++;
+                });
+                return shared / Math.min(sa.size, sb.size) >= 0.8 && Math.min(sa.size, sb.size) >= 6;
+            }
+
+            function loadPrev() {
+                try {
+                    const list = JSON.parse(localStorage.getItem(PREV_KEY) || "[]");
+                    return Array.isArray(list) ? list.filter((x) => typeof x === "string") : [];
+                } catch (_) {
+                    return [];
+                }
+            }
+
+            function savePrev(answers) {
+                try {
+                    const list = loadPrev().concat(answers).slice(-60);
+                    localStorage.setItem(PREV_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
+
+            function answerProblem(id) {
+                if (tooShort(id)) return SHORT_MSG;
+                const text = val(id);
+                for (const other of ANSWER_IDS) {
+                    if (other !== id && val(other) && tooSimilar(text, val(other))) return SAME_FIELD_MSG;
+                }
+                if (loadPrev().some((p) => tooSimilar(text, p))) return SAME_PREV_MSG;
+                return "";
+            }
+
+            function setFieldMessage(fieldId, text) {
+                const e = document.querySelector("#" + fieldId + " .field-error");
+                if (e) e.textContent = text;
+            }
+
+            ANSWER_IDS.forEach((id) => {
+                const el = document.getElementById(id);
+                const block = (e) => {
+                    e.preventDefault();
+                    setFieldMessage(ANSWER_FIELDS[id], PASTE_MSG);
+                    document.getElementById(ANSWER_FIELDS[id]).classList.add("invalid");
+                };
+                el.addEventListener("paste", block);
+                el.addEventListener("drop", block);
+                el.addEventListener("beforeinput", (e) => {
+                    if (e.inputType === "insertFromPaste" || e.inputType === "insertFromDrop" || e.inputType === "insertFromPasteAsQuotation") block(e);
+                });
+                el.addEventListener("contextmenu", (e) => e.preventDefault());
+            });
 
             function setInvalid(fieldId, bad) {
                 document.getElementById(fieldId).classList.toggle("invalid", bad);
@@ -497,9 +578,11 @@
                     setInvalid("f-discord", val("discord").length < 2),
                     setInvalid("f-minecraft", !MC_NAME.test(val("minecraft"))),
                     setInvalid("f-invited", val("invited").length < 2),
-                    setInvalid("f-reason", tooShort("reason")),
-                    setInvalid("f-short", tooShort("shortGoals")),
-                    setInvalid("f-long", tooShort("longGoals")),
+                    ...ANSWER_IDS.map((id) => {
+                        const problem = answerProblem(id);
+                        if (problem) setFieldMessage(ANSWER_FIELDS[id], problem);
+                        return setInvalid(ANSWER_FIELDS[id], !!problem);
+                    }),
                     setInvalid("f-bedrock", !bedrock)
                 ];
                 const first = document.querySelector(".field.invalid");
@@ -563,6 +646,7 @@
                         status: "pending",
                         submittedAt: new Date().toISOString()
                     });
+                    savePrev(ANSWER_IDS.map(val));
                     form.reset();
                     showSent();
                 } catch (err) {
