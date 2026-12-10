@@ -585,18 +585,16 @@
             var admins = Array.from(new Set((adminEmails || hub.ADMIN_EMAILS).map(function (e) {
                 return String(e).trim().toLowerCase();
             }))).filter(Boolean).sort();
-            var approvedList = Array.from(new Set(admins.concat((approvedEmails || []).map(function (e) {
-                return String(e).trim().toLowerCase();
-            })))).filter(Boolean).sort();
             var admin = anyEmail(admins);
-            var approved = anyEmail(approvedList);
             var signedIn = "request.auth.uid != null";
             function owned(field) {
                 return "(" + signedIn + " && resource.data." + field + " == request.auth.uid)";
             }
+            var member = "(" + signedIn + " && request.auth.verified == true)";
             function creates(field) {
-                return approved + " && request.data." + field + " == request.auth.uid";
+                return member + " && request.data." + field + " == request.auth.uid";
             }
+            var notAnnouncement = "request.data.authorAdmin == false && request.data.kind != 'announcement' && request.data.pinned == false";
             return {
                 version: 1,
                 default: {
@@ -637,14 +635,14 @@
                     },
                     social_posts: {
                         read: { expr: "true" },
-                        create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
-                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        create: { expr: "(" + creates("authorId") + " && " + notAnnouncement + ") || " + admin },
+                        update: { expr: "(" + member + " && " + owned("authorId") + " && " + notAnnouncement + ") || " + admin },
                         delete: { expr: owned("authorId") + " || " + admin }
                     },
                     social_comments: {
                         read: { expr: "true" },
                         create: { expr: "(" + creates("authorId") + " && request.data.authorAdmin == false) || " + admin },
-                        update: { expr: "(" + approved + " && " + owned("authorId") + ") || " + admin },
+                        update: { expr: "(" + member + " && " + owned("authorId") + " && request.data.authorAdmin == false) || " + admin },
                         delete: { expr: owned("authorId") + " || " + owned("postAuthorId") + " || " + admin }
                     },
                     social_reactions: {
@@ -656,7 +654,7 @@
                     social_votes: {
                         read: { expr: "true" },
                         create: { expr: creates("userId") },
-                        update: { expr: "(" + approved + " && " + owned("userId") + ") || " + admin },
+                        update: { expr: "(" + member + " && " + owned("userId") + ") || " + admin },
                         delete: { expr: owned("userId") + " || " + admin }
                     },
                     social_reports: {

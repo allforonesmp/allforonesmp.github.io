@@ -1634,7 +1634,17 @@
                 </div>
 
                 <div id="cChallengeFields">
-                    <label class="field" for="cChallengeEnd">Submissions close</label>
+                    <label class="field" for="cChallengeType">Type of challenge</label>
+                    <select id="cChallengeType" onchange="syncChallengeType()">
+                        <option value="pvp">Consensual PvP</option>
+                        <option value="build">Build contest</option>
+                        <option value="other">Other challenge</option>
+                    </select>
+                    <p class="muted" id="cChallengePvpNote" style="margin-top: 0.4rem; font-size: 0.85rem">
+                        PvP only happens between players who accept the challenge. Attacking anyone who has not accepted
+                        breaks the server rules.
+                    </p>
+                    <label class="field" for="cChallengeEnd">Deadline</label>
                     <input type="datetime-local" id="cChallengeEnd" />
                     <label class="field" for="cChallengePrize">Prize</label>
                     <input id="cChallengePrize" maxlength="120" placeholder="Optional" />
@@ -1721,7 +1731,7 @@
                 build: { label: "Build", hint: "Show off something you made", body: "Describe your build" },
                 poll: { label: "Vote", hint: "Ask the community", body: "What is this vote about?" },
                 event: { label: "Event", hint: "Plan a meetup", body: "What is happening?" },
-                challenge: { label: "Challenge", hint: "Build contest", body: "Rules and theme" },
+                challenge: { label: "Challenge", hint: "Consensual PvP, build contest or anything else", body: "Rules, terms and what counts as a win" },
                 discussion: { label: "Discussion", hint: "Talk about anything", body: "What is on your mind?" },
                 announcement: { label: "Announcement", hint: "Admins only", body: "Announcement text" }
             };
@@ -2105,7 +2115,7 @@
                 const past = evs.filter(ended).sort((a, b) => when(b) - when(a));
                 const sec = (t) => `<h3 style="font-family:Bebas Neue,sans-serif;font-size:1.5rem;color:var(--primary-blue);margin:0.5rem 0">${t}</h3>`;
                 let h = "";
-                if (!evs.length) h = emptyHtml("No events yet", "Plan a meetup, build contest or server party.");
+                if (!evs.length) h = emptyHtml("No events yet", "Plan a meetup, a challenge or a server party.");
                 if (upcoming.length) h += sec("Upcoming") + upcoming.map(postHtml).join("");
                 if (past.length) h += sec("Past") + past.map(postHtml).join("");
                 $("viewArea").innerHTML = h;
@@ -2366,23 +2376,36 @@
                 </div>`;
             }
 
+            const CHALLENGE_TYPES = { pvp: "Consensual PvP", build: "Build contest", other: "Challenge" };
+
+            function challengeType(p) {
+                const t = (p.challenge || {}).type;
+                return CHALLENGE_TYPES[t] ? t : "build";
+            }
+
+            window.syncChallengeType = function () {
+                $("cChallengePvpNote").classList.toggle("hidden", $("cChallengeType").value !== "pvp");
+            };
+
             function challengeHtml(p) {
                 const c = p.challenge || {};
+                const type = challengeType(p);
                 const now = Date.now();
                 const entries = state.comments.filter((x) => x.postId === p.id && !x.parentId).length;
                 let status;
                 if (p.winnerId) status = `<span class="countdown" style="color:var(--gold)">Winner: ${esc(nameOf(p.winnerId, p.winnerName))}</span>`;
-                else if (c.endsAt && c.endsAt < now) status = "<span>Submissions closed</span>";
+                else if (c.endsAt && c.endsAt < now) status = "<span>Closed</span>";
                 else if (c.endsAt) status = `<span class="countdown">Closes in ${until(c.endsAt)}</span>`;
                 else status = '<span class="countdown">Open</span>';
                 return `<div class="event-box">
                     <div class="event-info">
-                        <div>${status}</div>
+                        <div><b>${esc(CHALLENGE_TYPES[type])}</b> &middot; ${status}</div>
+                        ${type === "pvp" ? "<div>Only players who accept can take part. PvP without agreement breaks the rules.</div>" : ""}
                         ${c.endsAt ? `<div>Deadline <b>${esc(fmtDate(c.endsAt, true))}</b></div>` : ""}
                         ${c.prize ? `<div>Prize <b>${esc(c.prize)}</b></div>` : ""}
-                        <div>${entries} ${entries === 1 ? "entry" : "entries"} in the comments</div>
+                        <div>${entries} ${type === "build" ? (entries === 1 ? "entry" : "entries") : entries === 1 ? "player accepted" : "players accepted"} in the comments</div>
                     </div>
-                    ${state.user && !(c.endsAt && c.endsAt < now) ? `<div class="rsvp"><button class="btn btn-sm" onclick="enterChallenge('${esc(p.id)}')">Enter as a build post</button></div>` : ""}
+                    ${state.user && !(c.endsAt && c.endsAt < now) ? `<div class="rsvp"><button class="btn btn-sm" onclick="enterChallenge('${esc(p.id)}')">${type === "build" ? "Enter as a build post" : "Accept challenge"}</button></div>` : ""}
                 </div>`;
             }
 
@@ -2606,10 +2629,8 @@
                     toast("This account has been removed by an admin.", "error");
                     return false;
                 }
-                if (state.approval !== "approved") {
-                    const msgs = { rejected: "An admin did not approve this account.", pending: "Your account is waiting for an admin to approve it." };
-                    toast(msgs[state.approval] || "Checking your account. Try again in a moment.", "error");
-                    refreshApproval();
+                if (state.approval === "rejected") {
+                    toast("An admin did not approve this account.", "error");
                     return false;
                 }
                 return true;
@@ -3062,8 +3083,29 @@
                 setTimeout(() => URL.revokeObjectURL(a.href), 2000);
             };
 
-            window.enterChallenge = function (challengeId) {
+            window.enterChallenge = async function (challengeId) {
                 if (!requireProfile()) return;
+                const ch = state.posts.find((p) => p.id === challengeId);
+                if (ch && challengeType(ch) !== "build") {
+                    if (ch.locked) {
+                        toast("This challenge is locked.", "error");
+                        return;
+                    }
+                    const already = state.comments.some((x) => x.postId === ch.id && x.entry && x.authorId === state.user.id);
+                    if (already) {
+                        toast("You already accepted this challenge.");
+                        return;
+                    }
+                    if (challengeType(ch) === "pvp" && !confirm("Accept this PvP challenge? You agree to fight under the terms in the post.")) return;
+                    try {
+                        await createDoc(C.comments, { postId: ch.id, parentId: "", body: "Accepted this challenge.", authorId: state.user.id, authorName: myName(), authorAdmin: !!state.admin, postAuthorId: ch.authorId || "", entry: true });
+                        hub.refresh(C.comments);
+                        toast("Challenge accepted.");
+                    } catch (e) {
+                        toast(hub.errorText(e), "error");
+                    }
+                    return;
+                }
                 openComposer("build");
                 composer.challengeId = challengeId;
                 const c = state.posts.find((p) => p.id === challengeId);
@@ -3162,7 +3204,6 @@
                 const kinds = ["build", "poll", "event", "challenge", "discussion"];
                 if (state.admin) kinds.push("announcement");
                 return kinds
-                    .filter((k) => k !== "challenge" || state.admin)
                     .map((k) => `<button type="button" data-kind="${k}" class="${k === composer.kind ? "active" : ""}${k === "announcement" ? " ann" : ""}">${KINDS[k].label}<small>${KINDS[k].hint}</small></button>`)
                     .join("");
             }
@@ -3176,6 +3217,7 @@
                 $("cPollFields").classList.toggle("hidden", k !== "poll");
                 $("cEventFields").classList.toggle("hidden", k !== "event");
                 $("cChallengeFields").classList.toggle("hidden", k !== "challenge");
+                syncChallengeType();
                 $("cAnnFields").classList.toggle("hidden", k !== "announcement");
                 $("cBodyLabel").textContent = KINDS[k].body;
                 $("cTitle").placeholder = k === "poll" ? "What should we vote on?" : k === "announcement" ? "Announcement title" : "Give it a title";
@@ -3260,6 +3302,7 @@
                     $("cEventEnd").value = toLocalInput(ev.endsAt);
                     $("cEventLoc").value = ev.location || "";
                     const ch = p.challenge || {};
+                    $("cChallengeType").value = CHALLENGE_TYPES[ch.type] ? ch.type : "build";
                     $("cChallengeEnd").value = toLocalInput(ch.endsAt);
                     $("cChallengePrize").value = ch.prize || "";
                     $("cAnnPin").checked = !!p.pinned;
@@ -3268,6 +3311,7 @@
                     composer.kind = kind && KINDS[kind] ? kind : "build";
                     if (composer.kind === "announcement" && !state.admin) composer.kind = "discussion";
                     ["cTitle", "cBody", "cTags", "cCoords", "cCollab", "cPollEnd", "cEventStart", "cEventEnd", "cEventLoc", "cChallengeEnd", "cChallengePrize"].forEach((id) => ($(id).value = ""));
+                    $("cChallengeType").value = "pvp";
                     $("cDim").value = "";
                     $("cPollShow").value = "after";
                     $("cPollMulti").checked = false;
@@ -3425,7 +3469,7 @@
                     }
                     data.event = { startsAt: s, endsAt: e, location: $("cEventLoc").value.trim() };
                 }
-                if (k === "challenge") data.challenge = { endsAt: fromLocalInput($("cChallengeEnd").value), prize: $("cChallengePrize").value.trim() };
+                if (k === "challenge") data.challenge = { type: $("cChallengeType").value, endsAt: fromLocalInput($("cChallengeEnd").value), prize: $("cChallengePrize").value.trim() };
                 if (k === "announcement") {
                     data.level = composer.annLevel;
                     data.pinned = $("cAnnPin").checked;
