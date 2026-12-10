@@ -37,7 +37,7 @@
             var y = window.scrollY || 0;
             var h = hero.offsetHeight || 1;
             if (y > h) return;
-            img.style.translate = "0 " + (y * 0.3).toFixed(1) + "px";
+            img.style.translate = "0 " + (y * 0.2).toFixed(1) + "px";
         }
         window.addEventListener(
             "scroll",
@@ -66,7 +66,7 @@
                 return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
             });
             queue.forEach(function (el, i) {
-                el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+                el.style.transitionDelay = Math.min(i, 6) * 120 + "ms";
                 el.classList.add("afo-in");
                 el.addEventListener(
                     "transitionend",
@@ -98,6 +98,60 @@
             io.observe(el);
         });
     }
+
+    var scrollAnim = null;
+
+    function cancelScroll() {
+        if (scrollAnim) {
+            cancelAnimationFrame(scrollAnim);
+            scrollAnim = null;
+        }
+    }
+
+    function slowScrollTo(targetY) {
+        cancelScroll();
+        var startY = window.scrollY || 0;
+        var maxY = document.documentElement.scrollHeight - window.innerHeight;
+        targetY = Math.max(0, Math.min(targetY, maxY));
+        var dist = targetY - startY;
+        if (Math.abs(dist) < 2) return;
+        var duration = Math.min(1800, 900 + Math.abs(dist) * 0.35);
+        var start = null;
+        function step(t) {
+            if (start === null) start = t;
+            var p = Math.min(1, (t - start) / duration);
+            var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            window.scrollTo(0, startY + dist * e);
+            scrollAnim = p < 1 ? requestAnimationFrame(step) : null;
+        }
+        scrollAnim = requestAnimationFrame(step);
+    }
+
+    ["wheel", "touchstart", "keydown"].forEach(function (type) {
+        window.addEventListener(type, cancelScroll, { passive: true });
+    });
+
+    var nativeIntoView = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (opts) {
+        if (!opts || typeof opts !== "object" || opts.behavior !== "smooth") {
+            return nativeIntoView.apply(this, arguments);
+        }
+        var rect = this.getBoundingClientRect();
+        var y = (window.scrollY || 0) + rect.top;
+        if (opts.block === "center") y -= (window.innerHeight - rect.height) / 2;
+        else if (opts.block === "end") y -= window.innerHeight - rect.height;
+        slowScrollTo(y);
+    };
+
+    document.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (!a) return;
+        var id = a.getAttribute("href").slice(1);
+        var target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        slowScrollTo((window.scrollY || 0) + target.getBoundingClientRect().top - 16);
+    });
 
     function init() {
         startHero();
