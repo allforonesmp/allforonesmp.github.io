@@ -1,2 +1,2 @@
 # allforonesmp.github.io
-A 24/7 Minecraft Education Edition server!
+Website for AllForOne SMP, a whitelisted Minecraft Java Edition survival server. Not affiliated with One For All SMP.
