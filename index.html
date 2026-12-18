@@ -655,6 +655,85 @@
                 }
             }
 
+            .nav-more {
+                position: relative;
+            }
+            .nav-links .nav-more-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+            }
+            .nav-more-arrow {
+                width: 0.5rem;
+                height: 0.5rem;
+                border-right: 2px solid currentColor;
+                border-bottom: 2px solid currentColor;
+                transform: rotate(-45deg);
+                transition: transform 0.3s var(--ease-out);
+            }
+            .nav-more.open .nav-more-arrow {
+                transform: rotate(45deg) translate(-2px, -2px);
+            }
+            .nav-more.open .nav-more-btn,
+            .nav-more.has-active .nav-more-btn {
+                color: var(--primary-blue);
+                background: var(--light-blue);
+            }
+            .nav-more-menu {
+                position: absolute;
+                top: calc(100% + 0.5rem);
+                right: 0;
+                min-width: 170px;
+                list-style: none;
+                padding: 0.4rem;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(20px);
+                border: 1.5px solid var(--border-color);
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(74, 144, 226, 0.15);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px);
+                transform-origin: top right;
+                transition:
+                    opacity 0.22s var(--ease-standard),
+                    transform 0.3s var(--ease-out),
+                    visibility 0s linear 0.3s;
+                z-index: 120;
+            }
+            :root[data-theme="dark"] .nav-more-menu {
+                background: rgba(20, 28, 38, 0.97);
+            }
+            .nav-more.open .nav-more-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                transition:
+                    opacity 0.22s var(--ease-standard),
+                    transform 0.3s var(--ease-out),
+                    visibility 0s;
+            }
+            .nav-more-menu li {
+                opacity: 0;
+                transform: translateY(-10px);
+                transition:
+                    opacity 0.25s var(--ease-standard),
+                    transform 0.35s var(--ease-out);
+                transition-delay: 0s;
+            }
+            .nav-more.open .nav-more-menu li {
+                opacity: 1;
+                transform: translateY(0);
+                transition-delay: calc(var(--i, 0) * 45ms + 40ms);
+            }
+            .nav-links .nav-more-menu a {
+                display: block;
+                width: 100%;
+            }
+            .nav-links .nav-more-menu a::after {
+                display: none;
+            }
+
             @media (max-width: 900px) {
                 .nav-links button,
                 .nav-links a {
@@ -739,7 +818,7 @@
                     <li><a href="/rules/" data-path="/rules" onclick="event.preventDefault(); navigate('/rules', event)">Rules</a></li>
                     <li><a href="/join/" data-path="/join" onclick="event.preventDefault(); navigate('/join', event)">How to Join</a></li>
                     <li><a href="/apply/" data-path="/apply" onclick="event.preventDefault(); navigate('/apply', event)">Apply</a></li>
-                    <li><a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event)">Social</a></li>
+                    <li data-more="1"><a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event)">Social</a></li>
                     <li><a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event)">Sign In</a></li>
                     <li class="nav-admin-item" style="display: none"><a href="/admin/" data-path="/admin" onclick="event.preventDefault(); navigate('/admin', event)">Admin Page</a></li>
                 </ul>
@@ -1347,6 +1426,62 @@
             }
             window.AFO.onAuth(refreshAccountNav);
             refreshAccountNav();
+        </script>
+        <script>
+            (function () {
+                const LIMIT = 6;
+                const list = document.getElementById("navLinks");
+                if (!list) return;
+                const items = Array.from(list.children);
+                if (items.length <= LIMIT) return;
+                const more = document.createElement("li");
+                more.className = "nav-more";
+                more.innerHTML =
+                    '<button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false">More<span class="nav-more-arrow"></span></button><ul class="nav-more-menu"></ul>';
+                const btn = more.querySelector(".nav-more-btn");
+                const menu = more.querySelector(".nav-more-menu");
+                const candidates = items.filter((li) => li.hasAttribute("data-more"));
+                items
+                    .slice()
+                    .reverse()
+                    .forEach((li) => {
+                        if (!candidates.includes(li) && !li.querySelector('[data-path="/"]')) candidates.push(li);
+                    });
+                const moved = [];
+                let remaining = items.length;
+                while (remaining > LIMIT && candidates.length) {
+                    moved.push(candidates.shift());
+                    remaining--;
+                }
+                items.filter((li) => moved.includes(li)).forEach((li, i) => {
+                    li.style.setProperty("--i", i);
+                    menu.appendChild(li);
+                });
+                list.appendChild(more);
+                function setOpen(open) {
+                    more.classList.toggle("open", open);
+                    btn.setAttribute("aria-expanded", open ? "true" : "false");
+                }
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    setOpen(!more.classList.contains("open"));
+                });
+                menu.addEventListener("click", (e) => {
+                    if (e.target.closest("a")) setOpen(false);
+                });
+                document.addEventListener("click", (e) => {
+                    if (!more.contains(e.target)) setOpen(false);
+                });
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") setOpen(false);
+                });
+                window.addEventListener("blur", () => setOpen(false));
+                function syncActive() {
+                    more.classList.toggle("has-active", !!menu.querySelector("a.active"));
+                }
+                new MutationObserver(syncActive).observe(menu, { attributes: true, subtree: true, attributeFilter: ["class"] });
+                syncActive();
+            })();
         </script>
     </body>
 </html>
