@@ -9,6 +9,7 @@ AllForOne SMP (also written All For One SMP) is not One For All SMP. They are se
 - [Home](https://allforonesmp.com/): server status, latest news and the join steps.
 - [Rules](https://allforonesmp.com/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
 - [How to Join](https://allforonesmp.com/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.com/mod, join the server, set a password with /register, then complete the tutorial. Simple Voice Chat is optional.
+- [Mod](https://allforonesmp.com/mod/): download the AllForOne SMP mod (AllForOne Essentials 0.1.0) for Fabric on Minecraft Java 26.4. Requires Fabric API.
 - [Apply](https://allforonesmp.com/apply/): the whitelist application form. An admin reviews each application.
 - [FAQ](https://allforonesmp.com/faq/): answers about getting started, land and claims, PvP, economy and trading, farms, conduct, and disputes and appeals.
 - [Social](https://allforonesmp.com/social/): community posts, polls, events and PvP challenges.
