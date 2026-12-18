@@ -375,6 +375,17 @@
             ul.rule-list li b {
                 color: var(--text-dark);
             }
+            ul.rule-list.sub-list {
+                margin: 0.5rem 0 0;
+                gap: 0.4rem;
+            }
+            ul.rule-list.sub-list li::before {
+                width: 5px;
+                height: 5px;
+                top: 0.65rem;
+                background: transparent;
+                border: 1.5px solid var(--primary-blue);
+            }
 
             .ban-box {
                 background: linear-gradient(135deg, #fdecea, #fff5f4);
@@ -453,154 +464,129 @@
         </div>
 
         <div class="container" id="mainContent">
-            <h1 class="page-title">AllForOne SMP Rules</h1>
+            <h1 class="page-title">All-For-One SMP Rules</h1>
             <div class="top-notice">
-                Not agreeing to all the rules on the server can result in a <b>PERMANENT BAN</b>.
+                By joining the server you agree to these rules. Rules can change at any time, and admins can update, add or remove them.
             </div>
 
             <div class="card">
-                <div class="note">
-                    The rules are subject to modification or expansion to serve the community's needs. In case of
-                    disputes, matters will be resolved through community voting.
-                    <br /><br />
-                    Players are encouraged to record gameplay using
-                    <a href="https://www.microsoft.com/en-gb/windows/tips/game-bar">Windows Game Bar</a>,
-                    <a href="https://screen-recorder.com/">ScreenPal</a> (requires no download), or
-                    <a href="https://getsharex.com/downloads">ShareX</a> to provide evidence for resolving disputes.
-                </div>
-            </div>
-
-            <div class="card">
-                <h2 class="section-title">Administrative Authority</h2>
+                <h2 class="section-title">1. Punishments</h2>
                 <ul class="rule-list">
-                    <li>Admins may remove items suspected to be stolen, duplicated, or obtained through exploits.</li>
-                    <li>Admins can remove any builds regardless of whether they are claimed, and can choose whether or not to give back items.</li>
-                    <li>Financial penalties may be applied as an alternative to banning.</li>
-                    <li>Admins may inspect chests for <b>illegal or duplicated items</b>.</li>
-                    <li>IP bans may be assigned according to the standard guidelines below.</li>
-                    <li>Admins may spectate players to monitor gameplay for compliance.</li>
-                    <li>Admins can add, edit, or remove rules on demand and give out punishments for past behavior on those rules.</li>
+                    <li><b>Minor offences</b> (nearly breaking a rule, or having the tools to break one, like having X-ray installed and using it a little): 1 to 2 warnings.</li>
+                    <li><b>Repeated or serious offences</b> (anything that hurts another player or the server long-term, or makes life harder for players, admins or owners): no warnings, straight to a ban.</li>
+                    <li><b>Permanent ban</b> for:
+                        <ul class="rule-list sub-list">
+                            <li>Leaking the world seed</li>
+                            <li>Hacking or trying to hack the server</li>
+                            <li>Anything that puts the safety or wellbeing of players, admins or owners at risk</li>
+                            <li>Harassing anyone or making them feel unsafe or uncomfortable</li>
+                        </ul>
+                    </li>
+                    <li><b>Discord:</b> a temp ban from the server mutes you on Discord, so you can read but not send. A permanent ban from the server also gets you permanently banned from Discord.</li>
                 </ul>
-                <div class="note admin-note">
-                    Admins are prohibited from exploiting knowledge of hidden areas or resources discovered during
-                    spectating, except for monitoring purposes or with explicit player consent.
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Community Conduct</h2>
+                <h2 class="section-title">2. Community Conduct</h2>
                 <ul class="rule-list">
-                    <li>Maintain respect for all players.</li>
-                    <li>No bullying, harassment, or targeted negative behavior.</li>
-                    <li>Keep chat clean and free from spam or offensive content.</li>
-                    <li>Swearing in chat or proximity communication is not permitted.</li>
-                    <li>Do not share players personal info without their permission</li>
-                    <li>Do not impersonate staff or other players</li>
-                    <li>Stick to your Minecraft Account/Offline account. Don't log onto peoples accounts or find out other people's account password unless given permission by the account holder</li>
-                    <li>Keep community events fun, do not disrupt the events</li>
+                    <li>Respect all players. No bullying, harassment or targeted negativity.</li>
+                    <li>Mild swearing is allowed in chat and voice chat. Swearing over and over, or for no reason, is not. Punishment: 1 to 4 day timeout from chat and voice chat.</li>
+                    <li>No spam or offensive content in chat.</li>
+                    <li>Don't share anyone's personal info without their permission.</li>
+                    <li>Don't pretend to be staff or another player.</li>
+                    <li>Don't log into someone else's account.</li>
+                    <li>Don't disrupt community events.</li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Infractions may result in an <b>IP ban</b>, For around 1 to 14 days.</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Gameplay Regulations</h2>
+                <h2 class="section-title">3. PvP</h2>
                 <ul class="rule-list">
-                    <li>No griefing or theft from other players.</li>
-                    <li>No stalking or unauthorized access to claimed player bases.</li>
-                    <li>Respect farms, chests, and shops; take only when permitted.</li>
-                    <li>Griefing and stealing is ONLY allowed if the victim's land is unclaimed.</li>
-                    <li>Do not claim land around other peoples claimed land or prevent players from expanding their base</li>
-                    <li>Land that is claimed and has not recieved any attention for 30 days can be removed and reset</li>
-                    <li>Keep land near player bases clean</li>
-                    <li>Never leaving floating trees, giant holes, or abandoned construction projects in frequently visited areas.</li>
-                    <li>Any client side mods that can give a player a large advantage than other players cannot be installed. (Admins can monitor and see ALL mods installed on your client even if they are not activated).</li>
+                    <li>When you first join, you choose to turn PvP on or off.</li>
+                    <li><b>PvP off:</b> nobody can fight you.</li>
+                    <li><b>PvP on:</b> anyone with PvP on can attack you at any time, no warning needed.</li>
+                    <li><b>Targeting:</b> killing the same player over and over within 30 minutes is not allowed.</li>
+                    <li><b>Combat logging:</b> if you log out mid-fight, the mod kills you automatically, and you get a 2 to 3 day ban.</li>
+                    <li><b>Traps:</b> you can only use traps that kill players on people who have PvP on. Trapping a player with PvP off gets a 5 to 7 day ban.</li>
+                    <li>Don't hit players with a cookie (Aidan).</li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Violations may result in an <b>IP ban</b>, for around 1 - 5 days</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Building Guidelines</h2>
+                <h2 class="section-title">4. Bounties</h2>
                 <ul class="rule-list">
-                    <li>Request permission before building 20 blocks or less from another player's base.</li>
-                    <li>No building traps to kill players.</li>
-                    <li>Clean up after resource gathering or construction.</li>
-                    <li>Maintain communal areas in a safe and orderly manner.</li>
-                    <li>Clearly label shared or public constructions.</li>
-                    <li>Mark out claimed land with a fence if near spawn. If claimed land is 100+ blocks out from spawn this is not needed.</li>
-                    <li>No builds containing explicit content, or intentionally offensive imagery or swear words are prohibited</li>
-                    <li>Admin approval is required for all 1-tick clocks and lag-heavy redstone builds.</li>
-                    <li>No builds that can affect terrain or player safety are to be built without strict approval from an admin</li>
-                    <li>No builds that Dupe a certain block (tnt, sand, etc.)</li>
+                    <li>You can only have a bounty on you if your PvP is on.</li>
+                    <li>If you have a bounty on you, you can be killed anywhere, at any time, including inside your own base.</li>
+                    <li>Bounty money comes out of the account of whoever set the bounty.</li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Violations may result in an <b>IP ban</b>, for around 2 to 7 days.</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Economy &amp; Trading</h2>
+                <h2 class="section-title">5. Factions</h2>
                 <ul class="rule-list">
-                    <li>All trades must be transparent and mutually agreed upon.</li>
-                    <li>Restock public farms after use.</li>
-                    <li>Shops must display accurate pricing.</li>
-                    <li>If payment is accepted for a build or service, make a reasonable effort to complete it or refund the customer.</li>
+                    <li>The mod handles member limits and whether faction members can hurt each other. Each faction sets its own friendly fire rules.</li>
+                    <li>Enemy factions can raid land that isn't claimed. They can't raid claimed land.</li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Violations may result in an <b>IP ban</b> for around 1 to 5 days</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Technical Restrictions</h2>
+                <h2 class="section-title">6. Claims, Griefing and Stealing</h2>
                 <ul class="rule-list">
-                    <li>Use of hacked clients, exploits, or X-ray is prohibited.</li>
-                    <li>Use of smart autoclickers is prohibited.</li>
-                    <li>No mods designed to alter AFK experince is to be added</li>
-                    <li>never creating lag-inducing machines or excessive redstone circuits.</li>
-                    <li>Mob farms must be safe for all players nearby.</li>
-                    <li>Redstone contraptions <b>must</b> include an accessible off switch.</li>
-                    <li>Large farms (50+ blocks) require admin approval; otherwise, they may be removed without restitution.</li>
-                    <li>Never dumping large quantities of items on the ground to prevent server lag.</li>
-                    <li>Any designs, contraptions, AFK farms, or redstone machines that run more than <b>once</b> every 20 ticks <b>must</b> require admin approval.</li>
+                    <li><b>Claimed land:</b> griefing and stealing are not allowed.</li>
+                    <li><b>Unclaimed land:</b> anything goes. Bases there can be broken into and looted.</li>
+                    <li>If someone gets into your claim, that's on you. Put fences or walls around your land.</li>
+                    <li><b>Inactivity:</b> if you don't join for 30 days, you're marked inactive:
+                        <ul class="rule-list sub-list">
+                            <li>If you lead a faction, the next-highest rank takes over as leader.</li>
+                            <li>Your land claims are marked as abandoned.</li>
+                        </ul>
+                    </li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Violations will result in an <b>IP ban</b> for around 7 to 21 days</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">PvP &amp; Conflict</h2>
+                <h2 class="section-title">7. Shops and Economy</h2>
                 <ul class="rule-list">
-                    <li>PvP requires explicit agreement between all players involved.</li>
-                    <li>Do not hit players with a cookie (Aidan)</li>
-                    <li>No revenge cycles or harassment following combat.</li>
-                    <li>No killing intended solely to provoke or annoy other players.</li>
-                    <li>Owners may attack trespassers on their land if the trespasser griefs or steals or stays there for more than 1 minute purposely without permission.</li>
-                    <li>Accidental hits are fine, but if the hit results in the victim dying, breaking armour, or it is repeated, punishments will apply.</li>
+                    <li>Shops have no price limits and can go anywhere.</li>
+                    <li>Shops have to show the real item and an accurate price. Scamming buyers will be punished.</li>
+                    <li>If someone pays you for a build or service, finish it or give the money back.</li>
                 </ul>
-                <div class="ban-box">
-                    <h3>Punishments</h3>
-                    <p>Violations may result in an <b>IP ban</b>, especially if items are destroyed or a death has occurred. Bans will last for around 3 to 7 days</p>
-                </div>
             </div>
 
             <div class="card">
-                <h2 class="section-title">Notes</h2>
+                <h2 class="section-title">8. Building</h2>
                 <ul class="rule-list">
-                    <li>Any issues or disputes that happen that the player thinks is unfair can apply for an appeal and will recieve an in game meeting in the court house with other players</li>
+                    <li>No explicit, offensive or inappropriate builds.</li>
+                    <li>Clean up after yourself. No floating trees or big holes left in busy areas.</li>
+                    <li>Label shared or public builds.</li>
                 </ul>
-                <div class="note admin-note">
-                    These rules are subject to change in the future for player and server benefit
-                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">9. Mods and Technical</h2>
+                <ul class="rule-list">
+                    <li>Client mods are allowed unless they give you a big advantage over other players.
+                        <ul class="rule-list sub-list">
+                            <li><b>Not allowed:</b> X-ray, hacked clients, smart autoclickers, anything that changes how AFK works</li>
+                            <li><b>Allowed:</b> fullbright, minimaps, shaders and similar</li>
+                        </ul>
+                    </li>
+                    <li>No exploits or duplication glitches.</li>
+                    <li>Farms bigger than 150 blocks need admin approval.</li>
+                    <li>Admins will check any farm or machine that runs on server ticks or causes lag, and decide whether it can stay.</li>
+                    <li>Redstone machines need an off switch that's easy to reach.</li>
+                    <li>Don't drop large amounts of items on the ground.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">10. Admins</h2>
+                <ul class="rule-list">
+                    <li>Admins can play normally, but can't use admin powers to get an edge in gameplay.</li>
+                    <li>Admins can check chests, spectate players, remove items they think were stolen, duplicated or exploited, and remove builds.</li>
+                    <li>Admins can't use anything they saw while spectating (hidden bases, stashes) for their own gain.</li>
+                    <li>Admins make the final call on disputes. If a lot of the community pushes back on a decision, it gets discussed in a Discord call or stage call.</li>
+                </ul>
             </div>
 
 
