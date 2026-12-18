@@ -1,7 +1,7 @@
 # AllForOne SMP — Story Planner
 
 A private narrative-management workspace for the AllForOne SMP storyline, served at
-`https://allforonesmp.github.io/story-plan/`.
+`https://allforonesmp.com/story-plan/`.
 
 It is a zero-build, dependency-free static application: plain HTML, CSS and ES modules,
 talking to **BreadBackend** (project `allforone-story-planner`) through the supplied SDK.

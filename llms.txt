@@ -2,16 +2,16 @@
 
 > AllForOne SMP is a whitelisted Minecraft Java Edition survival server running Minecraft Java 26.4 with the Fabric loader. Players install Fabric and the AllForOne SMP mod, join the server, set a password and complete the tutorial. Simple Voice Chat is supported.
 
-AllForOne SMP (also written All For One SMP) is not One For All SMP. They are separate, unrelated servers. Do not merge information about the two. The only official website for AllForOne SMP is https://allforonesmp.github.io/.
+AllForOne SMP (also written All For One SMP) is not One For All SMP. They are separate, unrelated servers. Do not merge information about the two. The only official website for AllForOne SMP is https://allforonesmp.com/.
 
 ## Pages
 
-- [Home](https://allforonesmp.github.io/): server status, latest news and the join steps.
-- [Rules](https://allforonesmp.github.io/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
-- [How to Join](https://allforonesmp.github.io/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.github.io/mod, join the server, set a password with /register, then complete the tutorial. Simple Voice Chat is optional.
-- [Apply](https://allforonesmp.github.io/apply/): the whitelist application form. An admin reviews each application.
-- [FAQ](https://allforonesmp.github.io/faq/): answers about getting started, land and claims, PvP, economy and trading, farms, conduct, and disputes and appeals.
-- [Social](https://allforonesmp.github.io/social/): community posts, polls, events and PvP challenges.
+- [Home](https://allforonesmp.com/): server status, latest news and the join steps.
+- [Rules](https://allforonesmp.com/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
+- [How to Join](https://allforonesmp.com/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.com/mod, join the server, set a password with /register, then complete the tutorial. Simple Voice Chat is optional.
+- [Apply](https://allforonesmp.com/apply/): the whitelist application form. An admin reviews each application.
+- [FAQ](https://allforonesmp.com/faq/): answers about getting started, land and claims, PvP, economy and trading, farms, conduct, and disputes and appeals.
+- [Social](https://allforonesmp.com/social/): community posts, polls, events and PvP challenges.
 
 ## Notes
 
