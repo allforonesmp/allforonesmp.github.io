@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || "")) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <title>About | AllForOne SMP</title>
+        <meta name="description" content="About AllForOne SMP, a whitelisted Oceania Minecraft Java survival server for Australian players. History, features, lore and the team. Not affiliated with One For All SMP." />
+        <link rel="canonical" href="https://allforonesmp.com/info/" />
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://allforonesmp.com/info/" />
+        <meta property="og:title" content="About | AllForOne SMP" />
+        <meta property="og:description" content="About AllForOne SMP, a whitelisted Oceania Minecraft Java survival server for Australian players. History, features, lore and the team. Not affiliated with One For All SMP." />
+        <meta property="og:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="About | AllForOne SMP" />
+        <meta name="twitter:description" content="About AllForOne SMP, a whitelisted Oceania Minecraft Java survival server for Australian players. History, features, lore and the team. Not affiliated with One For All SMP." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/banner.png" />
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
+            rel="stylesheet" />
+
+        
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme_v2";
+                function getStored() {
+                    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+                }
+                function setStored(v) {
+                    try { localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "dark");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "dark");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+        <style>
+            :root {
+                --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            }
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                min-height: 100vh;
+                line-height: 1.6;
+                display: flex;
+                flex-direction: column;
+            }
+            .container {
+                flex: 1;
+                width: 100%;
+                max-width: 1100px;
+                margin: 1.5rem auto 0;
+                padding: 0 1.25rem 3rem;
+            }
+            .intro {
+                text-align: center;
+                margin-bottom: 1.75rem;
+            }
+            .intro img {
+                display: block;
+                width: min(520px, 90%);
+                height: auto;
+                margin: 0 auto 0.75rem;
+            }
+            .page-title {
+                font-size: 2.2rem;
+                text-align: center;
+                margin-bottom: 0.5rem;
+            }
+            .page-lede {
+                max-width: 680px;
+                margin: 0 auto;
+                color: var(--body);
+                font-size: 1.08rem;
+            }
+            .facts {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 0.75rem;
+                margin-bottom: 1.5rem;
+            }
+            .fact {
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: var(--radius-lg, 14px);
+                padding: 0.9rem 1rem;
+            }
+            .fact span {
+                display: block;
+                font-size: 0.78rem;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--muted);
+            }
+            .fact strong {
+                display: block;
+                color: var(--heading);
+                font-size: 1.1rem;
+                margin-top: 0.15rem;
+            }
+            .card {
+                padding: 1.6rem 1.75rem;
+                margin-bottom: 1.25rem;
+            }
+            .section-title {
+                margin-bottom: 1rem;
+            }
+            .card p {
+                color: var(--body);
+                margin-bottom: 0.8rem;
+            }
+            .card p:last-child {
+                margin-bottom: 0;
+            }
+            .card a {
+                color: var(--accent-text);
+            }
+            .timeline {
+                list-style: none;
+                position: relative;
+                padding-left: 1.5rem;
+            }
+            .timeline::before {
+                content: "";
+                position: absolute;
+                left: 0.35rem;
+                top: 0.4rem;
+                bottom: 0.4rem;
+                width: 2px;
+                background: var(--line);
+            }
+            .timeline li {
+                position: relative;
+                margin-bottom: 1.1rem;
+            }
+            .timeline li:last-child {
+                margin-bottom: 0;
+            }
+            .timeline li::before {
+                content: "";
+                position: absolute;
+                left: -1.5rem;
+                top: 0.45rem;
+                width: 0.85rem;
+                height: 0.85rem;
+                border-radius: 50%;
+                background: var(--surface);
+                border: 2px solid var(--accent);
+            }
+            .timeline li.now::before {
+                background: var(--accent);
+            }
+            .timeline .when {
+                font-size: 0.8rem;
+                text-transform: uppercase;
+                letter-spacing: 0.06em;
+                color: var(--muted);
+            }
+            .timeline h3 {
+                color: var(--heading);
+                font-size: 1.1rem;
+                margin: 0.1rem 0 0.25rem;
+            }
+            .timeline p {
+                margin: 0;
+            }
+            .features {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 0.85rem;
+            }
+            .feature {
+                background: var(--surface-2);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 1rem 1.1rem;
+            }
+            .feature h3 {
+                color: var(--heading);
+                font-size: 1.05rem;
+                margin-bottom: 0.3rem;
+            }
+            .feature p {
+                font-size: 0.95rem;
+                margin: 0;
+            }
+            .lore {
+                border-left: 3px solid var(--accent);
+            }
+            .team {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 0.85rem;
+            }
+            .member {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                background: var(--surface-2);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 1rem;
+            }
+            .face {
+                position: relative;
+                flex-shrink: 0;
+                width: 64px;
+                height: 64px;
+                border-radius: 8px;
+                overflow: hidden;
+                image-rendering: pixelated;
+                background-size: 512px 512px;
+                background-position: -64px -64px;
+            }
+            .face::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                image-rendering: pixelated;
+                background-image: inherit;
+                background-size: 512px 512px;
+                background-position: -320px -64px;
+            }
+            .member h3 {
+                color: var(--heading);
+                font-size: 1.1rem;
+                word-break: break-all;
+            }
+            .member span {
+                color: var(--muted);
+                font-size: 0.92rem;
+            }
+            .cta {
+                text-align: center;
+            }
+            .cta-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.75rem;
+                margin-top: 1rem;
+            }
+            .btn {
+                display: inline-block;
+                padding: 0.7rem 1.4rem;
+                border-radius: 10px;
+                font-weight: 600;
+                text-decoration: none;
+                border: 1px solid var(--accent);
+                transition:
+                    background 0.2s ease,
+                    color 0.2s ease;
+            }
+            .card a.btn-primary {
+                background: var(--accent);
+                color: var(--on-accent);
+            }
+            .card a.btn-primary:hover {
+                background: var(--accent-hover);
+            }
+            .card a.btn-ghost {
+                color: var(--accent-text);
+            }
+            .card a.btn-ghost:hover {
+                background: var(--accent-tint);
+            }
+            footer {
+                text-align: center;
+                padding: 2rem;
+                font-size: 0.9rem;
+            }
+            @media (max-width: 640px) {
+                .page-title {
+                    font-size: 1.8rem;
+                }
+                .card {
+                    padding: 1.25rem;
+                }
+                .facts {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .fact:last-child:nth-child(odd) {
+                    grid-column: 1 / -1;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="/css/refresh.css?v=5" />
+        <script src="/js/motion.js?v=2"></script>
+    </head>
+
+    <body class="afo-page">
+        <div class="container">
+            <div class="intro">
+                <h1 class="page-title">About AllForOne SMP</h1>
+                <p class="page-lede">
+                    AllForOne SMP is a whitelisted Minecraft Java survival server for Australia and the rest of Oceania.
+                    It is a premium place for friends to hang out, build and play survival the fair way.
+                </p>
+            </div>
+
+            <div class="facts">
+                <div class="fact"><span>Region</span><strong>Oceania</strong></div>
+                <div class="fact"><span>Edition</span><strong>Java 26.4</strong></div>
+                <div class="fact"><span>Season</span><strong>2: Evontaria</strong></div>
+                <div class="fact"><span>Community</span><strong>Around 15 players</strong></div>
+                <div class="fact"><span>Founded</span><strong>Early 2025</strong></div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">About the server</h2>
+                <p>
+                    AllForOne SMP is pure vanilla survival with a layer of quality of life features on top. Nothing
+                    changes how Minecraft plays at its core. The extras just make it easier to trade, protect your
+                    things and work with other players.
+                </p>
+                <p>
+                    The community is small on purpose. Most players are friends or friends of friends, so you get to
+                    know everyone online. The server is aimed at teenagers and is hosted locally in Australia on our
+                    own hardware, which keeps ping low for players across Oceania.
+                </p>
+                <p>
+                    Building is a big part of the server. Spawn and the AllForOne city were built to a high standard,
+                    and players are encouraged to make builds that look just as good. You can show off what you make on
+                    the <a href="/social/" target="_top">Social</a> page.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">History</h2>
+                <ul class="timeline">
+                    <li>
+                        <div class="when">Early 2025</div>
+                        <h3>Started on Bedrock</h3>
+                        <p>Kaidaz18 founded AllForOne SMP as a Bedrock Edition server for a group of friends.</p>
+                    </li>
+                    <li>
+                        <div class="when">Early 2026</div>
+                        <h3>Moved to Java Edition</h3>
+                        <p>
+                            The server moved to Minecraft Java with the Fabric loader and its own mod, AllForOne
+                            Essentials, which brought claims, the economy and factions.
+                        </p>
+                    </li>
+                    <li class="now">
+                        <div class="when">Now</div>
+                        <h3>Season 2: Evontaria</h3>
+                        <p>
+                            Seasons run for about six months. Evontaria is the second season. Each season starts with
+                            the Nether and the End locked. The Nether opens first and the End follows later. Unlock
+                            dates are posted in the news on the <a href="/" target="_top">home page</a>.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Features</h2>
+                <div class="features">
+                    <div class="feature">
+                        <h3>Land claims</h3>
+                        <p>Claim your land so your builds and items stay yours.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Economy</h3>
+                        <p>A server currency that you earn by selling items, working jobs and running a faction.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Shops</h3>
+                        <p>Buy and sell at the server shops, or set up a personal shop and trade with other players.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Factions</h3>
+                        <p>Start your own faction, earn money together and spend it on faction upgrades.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Jobs</h3>
+                        <p>Post jobs for other players and pay them to get things done, or take jobs to earn money yourself.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Bounties</h3>
+                        <p>Put a bounty on another player and let someone else collect it.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Voice chat</h3>
+                        <p>Simple Voice Chat is supported if you want to talk to players nearby.</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Build sharing</h3>
+                        <p>Post your builds on the website and see what everyone else has made.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Fair play</h2>
+                <p>
+                    AllForOne SMP is locked down. Advanced tracking mods log stolen items, exploits and unfair play, so
+                    cheaters get caught fast. The aim is to be the fairest SMP you can play, where everything you have
+                    is something you earned.
+                </p>
+                <p>Read the <a href="/rules/" target="_top">Rules</a> before you join.</p>
+            </div>
+
+            <div class="card lore">
+                <h2 class="section-title">The lore</h2>
+                <p>
+                    The AllForOne city stands on another planet. It was built for the future of civilisation, a place
+                    where humanity could start again.
+                </p>
+                <p>
+                    At the centre of the city is a beacon. Every player on the server was summoned by it as part of a
+                    new civilisation, sent to carry human history forward.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">The team</h2>
+                <div class="team">
+                    <div class="member">
+                        <div class="face" style="background-image: url('/images/Kai%27s%20Skin.png')" role="img" aria-label="Kaidaz18"></div>
+                        <div>
+                            <h3>Kaidaz18</h3>
+                            <span>Founder</span>
+                        </div>
+                    </div>
+                    <div class="member">
+                        <div class="face" style="background-image: url('/images/omega.png')" role="img" aria-label="O_M_E_G_A"></div>
+                        <div>
+                            <h3>O_M_E_G_A</h3>
+                            <span>Builder</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">Community and events</h2>
+                <p>
+                    Building events and other community events are planned for the future, possibly this season or
+                    the next. Announcements go out on Discord and the Social page first.
+                </p>
+                <p>
+                    Join the <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Discord server</a>
+                    to talk with other players, get help and hear about events.
+                </p>
+            </div>
+
+            <div class="card cta">
+                <h2 class="section-title">Want to play?</h2>
+                <p>Apply for the whitelist, then follow the setup guide to get on the server.</p>
+                <div class="cta-buttons">
+                    <a class="btn btn-primary" href="/join/" target="_top">How to Join</a>
+                    <a class="btn btn-ghost" href="/apply/" target="_top">Apply</a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>AllForOne SMP &mdash; contact staff with any questions.</p>
+        </footer>
+    </body>
+</html>

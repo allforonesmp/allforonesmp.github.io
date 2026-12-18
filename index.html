@@ -820,6 +820,7 @@
                     <li><a href="/apply/" data-path="/apply" onclick="event.preventDefault(); navigate('/apply', event)">Apply</a></li>
                     <li data-more="1"><a href="/social/" data-path="/social" onclick="event.preventDefault(); navigate('/social', event)">Social</a></li>
                     <li data-more="1"><a href="/gallery/" data-path="/gallery" onclick="event.preventDefault(); navigate('/gallery', event)">Gallery</a></li>
+                    <li data-more="1"><a href="/info/" data-path="/info" onclick="event.preventDefault(); navigate('/info', event)">About</a></li>
                     <li><a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event)">Sign In</a></li>
                     <li class="nav-admin-item" style="display: none"><a href="/admin/" data-path="/admin" onclick="event.preventDefault(); navigate('/admin', event)">Admin Page</a></li>
                 </ul>
@@ -866,6 +867,9 @@
                     <a href="/gallery/" data-path="/gallery" onclick="event.preventDefault(); navigate('/gallery', event); closeDrawer()">Gallery</a>
                 </li>
                 <li>
+                    <a href="/info/" data-path="/info" onclick="event.preventDefault(); navigate('/info', event); closeDrawer()">About</a>
+                </li>
+                <li>
                     <a href="/account/" data-path="/account" onclick="event.preventDefault(); navigate('/account', event); closeDrawer()">Sign In</a>
                 </li>
                 <li class="nav-admin-item" style="display: none">
@@ -903,6 +907,7 @@
                 <li><a href="/faq/">FAQ</a>: answers to common questions.</li>
                 <li><a href="/social/">Social</a>: the community posts page.</li>
                 <li><a href="/gallery/">Gallery</a>: images of the server.</li>
+                <li><a href="/info/">About</a>: the server's history, features, lore and team.</li>
             </ul>
         </main>
 
@@ -1014,6 +1019,7 @@
                 "/apply": BASE + "apply/index.html",
                 "/social": BASE + "social/index.html",
                 "/gallery": BASE + "gallery/index.html",
+                "/info": BASE + "info/index.html",
                 "/account": BASE + "account/index.html",
                 "/admin": BASE + "admin/index.html"
             };
@@ -1025,6 +1031,7 @@
                 "/apply": "Apply | AllForOne SMP",
                 "/social": "Social | AllForOne SMP",
                 "/gallery": "Gallery | AllForOne SMP",
+                "/info": "About | AllForOne SMP",
                 "/account": "Account | AllForOne SMP",
                 "/admin": "Admin | AllForOne SMP"
             };
