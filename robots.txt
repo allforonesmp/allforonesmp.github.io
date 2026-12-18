@@ -24,4 +24,4 @@ Allow: /
 Disallow: /story-plan
 Disallow: /story-plan/
 
-Sitemap: https://allforonesmp.github.io/sitemap.xml
+Sitemap: https://allforonesmp.com/sitemap.xml
