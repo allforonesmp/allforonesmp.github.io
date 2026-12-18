@@ -523,25 +523,211 @@
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Grab the server IP from our <a href="https://allforonesmp.com" target="_blank">Website</a>, it's located at the bottom of the page, add it to your Minecraft multiplayer list, and hop in. New players are asked to read the <b>Rules</b> page before building or trading with anyone.
+                            Apply on the <a href="/apply/" target="_top">application form</a>, then join our <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Discord server</a> to find out if you were accepted. Once you are whitelisted, install Fabric 26.4, Fabric API and the AllForOne SMP mod, then add the server IP in Minecraft. The full step-by-step guide is on the <a href="/join/" target="_top">How to Join</a> page.
                         </div></div></div>
                     </div>
                     <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Do I need to apply before joining?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes. Every player has to fill out the <a href="/apply/" target="_top">application form</a>. Staff review it and contact you on Discord. Once you are approved, you are added to the whitelist.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What do I need to fill in on the application?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Your Discord username, your exact Minecraft username, who invited you, why you want to join, and your short and long term goals on the server. Put some detail into the longer answers, short ones get sent back.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Where do I find the server IP?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            On the <a href="/join/" target="_top">How to Join</a> page, or at the bottom of the <a href="https://allforonesmp.com" target="_blank">homepage</a> after you tick the box saying you have read the rules. If the server is down for maintenance, the homepage shows when it will be back.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What happens the first time I join?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            You will be asked to set a password. Pick one that matches the requirements and remember it, you need it every time you join. After that you do the tutorial, then you choose whether PvP is on or off. Read the starting screens carefully. You can redo the tutorial later from your settings.
+                        </div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-setup">
+                <h2 class="section-title">Mod &amp; Setup</h2>
+                <div class="faq-list">
+                    <div class="faq-item" data-category="Mod & Setup">
                         <button class="faq-question" onclick="toggleItem(this)">
                             <span>What Minecraft version does the server run?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            We stay on the latest stable Java Edition release. If an update drops, check <b>#announcements</b> in Discord &mdash; we usually update within a few days once plugins catch up.
+                            Minecraft Java Edition <b>26.4</b> with the <b>Fabric</b> loader. Bedrock Edition can't join.
                         </div></div></div>
                     </div>
-                    <div class="faq-item" data-category="Getting Started">
+                    <div class="faq-item" data-category="Mod & Setup">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Do I need to apply or whitelist before joining?</span>
+                            <span>Do I need a mod to play?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Yes, you have to apply for the server using the <a href="/apply/" target="_top">application form</a>. Once your application is approved, you'll be added to the whitelist and can join the server.
+                            Yes. You need the <a href="/mod/" target="_top">AllForOne SMP mod</a> (AllForOne Essentials) and <a href="https://modrinth.com/mod/fabric-api/versions?g=26.4" target="_blank" rel="noopener">Fabric API</a> for 26.4 in your mods folder. The mod runs the economy, claims, shops, factions, PvP toggle and more.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Mod & Setup">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>My game crashes on launch. What do I do?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Check that you are on Minecraft 26.4, that you are using the Fabric profile, that Fabric API is in your mods folder, and that you have Java 25 or newer. If it still crashes, contact staff.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Mod & Setup">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Does the server have voice chat?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes. Download the Fabric 26.4 version of <a href="https://modrinth.com/plugin/simple-voice-chat/versions?g=26.4&amp;l=fabric" target="_blank" rel="noopener">Simple Voice Chat</a> and put it in your mods folder with the other mods.
+                        </div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-punishments">
+                <h2 class="section-title">Rules &amp; Punishments</h2>
+                <div class="faq-list">
+                    <div class="faq-item" data-category="Rules & Punishments">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Do I get a warning before being banned?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            For minor offences, yes: 1 to 2 warnings. Minor means nearly breaking a rule, or having the tools to break one, like having X-ray installed and using it a little. Repeated or serious offences skip the warnings and go straight to a ban.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Rules & Punishments">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What gets me permanently banned?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Leaking the world seed, hacking or trying to hack the server, anything that puts the safety or wellbeing of players, admins or owners at risk, and harassing anyone or making them feel unsafe or uncomfortable.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Rules & Punishments">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Does a server ban affect my Discord?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes. A temp ban from the server mutes you on Discord, so you can still read but not send messages. A permanent ban from the server also gets you permanently banned from Discord.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Rules & Punishments">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Can the rules change?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes. Rules can change at any time, and admins can update, add or remove them. By joining, you agree to the current rules, so check the <a href="/rules/" target="_top">Rules</a> page now and then.
+                        </div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-pvp">
+                <h2 class="section-title">PvP &amp; Bounties</h2>
+                <div class="faq-list">
+                    <div class="faq-item" data-category="PvP & Bounties">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>How does PvP work?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            When you first join, you choose to turn PvP on or off. With PvP off, nobody can fight you. With PvP on, anyone else with PvP on can attack you at any time, with no warning needed.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="PvP & Bounties">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Can I keep killing the same player?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            No. Killing the same player over and over within 30 minutes counts as targeting and is not allowed.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="PvP & Bounties">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What happens if I log out during a fight?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            The mod kills you automatically, and you get a 2 to 3 day ban for combat logging.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="PvP & Bounties">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Are traps allowed?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Traps that kill players can only be used on people who have PvP on. Trapping a player who has PvP off gets a 5 to 7 day ban.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="PvP & Bounties">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>How do bounties work?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            You can only have a bounty on you if your PvP is on. If you have one, you can be killed anywhere, at any time, including inside your own base. The bounty money comes out of the account of whoever set it.
+                        </div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" id="card-factions">
+                <h2 class="section-title">Factions</h2>
+                <div class="faq-list">
+                    <div class="faq-item" data-category="Factions">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Can members of my faction hurt each other?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            The mod handles that. Each faction sets its own friendly fire rules, and the mod also handles member limits.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Factions">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Can enemy factions raid my base?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Only if your land isn't claimed. Enemy factions can raid unclaimed land, but they can't raid claimed land.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Factions">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What happens to my faction if the leader goes inactive?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            If a faction leader doesn't join for 30 days, they are marked inactive and the next-highest rank takes over as leader.
                         </div></div></div>
                     </div>
                 </div>
@@ -556,16 +742,25 @@
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            If your base is within 100 blocks of spawn, mark the border with a fence so others know it's claimed. Further out, a clearly built perimeter or sign is enough. There's no in-game claim command &mdash; claims are honoured by community agreement and enforced by admins.
+                            Land is claimed through the AllForOne SMP mod. If you are not sure how, redo the tutorial from your settings or ask staff.
                         </div></div></div>
                     </div>
                     <div class="faq-item" data-category="Land & Claims">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can someone build right next to my base?</span>
+                            <span>Is griefing or stealing ever allowed?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Players should ask permission before building within 20 blocks of your base, and no one is allowed to box your claim in or block your ability to expand.
+                            On claimed land, never. On unclaimed land, anything goes: bases there can be broken into and looted.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Land & Claims">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Someone got into my claim. Is that against the rules?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Getting into your claim is on you, so put fences or walls around your land. Griefing or stealing inside a claim is still not allowed.
                         </div></div></div>
                     </div>
                     <div class="faq-item" data-category="Land & Claims">
@@ -574,115 +769,73 @@
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Claimed land that hasn't been touched in <b>30 days</b> can be removed and reset by admins for other players to use. Log in occasionally or let staff know if you'll be away for a while.
-                        </div></div></div>
-                    </div>
-                    <div class="faq-item" data-category="Land & Claims">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Is it ever okay to grief or steal?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Only if the land is genuinely <b>unclaimed</b>. Griefing or stealing from a claimed base is a rule violation and can lead to an IP ban.
-                        </div></div></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card" id="card-pvp-conflict">
-                <h2 class="section-title">PvP &amp; Conflict</h2>
-                <div class="faq-list">
-                    <div class="faq-item" data-category="PvP & Conflict">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can I just attack another player?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Only with explicit agreement from everyone involved. Unprovoked PvP, revenge attacks, or hitting someone just to annoy them isn't allowed.
-                        </div></div></div>
-                    </div>
-                    <div class="faq-item" data-category="PvP & Conflict">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Someone is trespassing on my claim &mdash; can I fight them?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Yes, if they're griefing, stealing, or deliberately staying on your land for more than a minute without permission, you're allowed to defend your claim.
-                        </div></div></div>
-                    </div>
-                    <div class="faq-item" data-category="PvP & Conflict">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>I hit someone by accident, am I in trouble?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Genuine accidents are fine. But if the accidental hit kills someone, breaks their armour, or keeps happening, it stops being accidental in the eyes of staff and punishments can apply.
+                            If you don't join for 30 days, you are marked inactive and your land claims are marked as abandoned.
                         </div></div></div>
                     </div>
                 </div>
             </div>
 
             <div class="card" id="card-economy">
-                <h2 class="section-title">Economy &amp; Trading</h2>
+                <h2 class="section-title">Shops &amp; Economy</h2>
                 <div class="faq-list">
-                    <div class="faq-item" data-category="Economy & Trading">
+                    <div class="faq-item" data-category="Shops & Economy">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>How do trades and shops work?</span>
+                            <span>Are there rules for shops?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            There's no central server economy plugin &mdash; trading is player to player. All trades must be transparent, agreed upon by both sides, and shops need to display accurate pricing.
+                            Shops have no price limits and can go anywhere. They have to show the real item and an accurate price. Scamming buyers will be punished.
                         </div></div></div>
                     </div>
-                    <div class="faq-item" data-category="Economy & Trading">
+                    <div class="faq-item" data-category="Shops & Economy">
                         <button class="faq-question" onclick="toggleItem(this)">
                             <span>I paid someone for a build and they never delivered. What now?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            The builder is expected to make a reasonable effort to finish the job or refund you. If that doesn't happen, you can file an appeal (see <b>Disputes &amp; Appeals</b> below) and it'll be reviewed by staff or brought to the in-game courthouse.
-                        </div></div></div>
-                    </div>
-                    <div class="faq-item" data-category="Economy & Trading">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can I use a public farm freely?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Yes, but please restock it after you use it so the next player isn't left with nothing.
+                            If someone is paid for a build or service, they have to finish it or give the money back. If they don't, contact staff.
                         </div></div></div>
                     </div>
                 </div>
             </div>
 
             <div class="card" id="card-technical">
-                <h2 class="section-title">Technical &amp; Farms</h2>
+                <h2 class="section-title">Mods &amp; Farms</h2>
                 <div class="faq-list">
-                    <div class="faq-item" data-category="Technical & Farms">
+                    <div class="faq-item" data-category="Mods & Farms">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can I build a big redstone farm or AFK machine?</span>
+                            <span>Which client mods are allowed?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Small personal farms are fine as long as they're safe and don't lag the server. Anything running more than once every 20 ticks, or any farm larger than 50 blocks, needs <b>admin approval</b> first &mdash; otherwise it may be removed without compensation.
+                            Mods are allowed unless they give you a big advantage over other players. Fullbright, minimaps, shaders and similar mods are fine. X-ray, hacked clients, smart autoclickers and anything that changes how AFK works are not allowed.
                         </div></div></div>
                     </div>
-                    <div class="faq-item" data-category="Technical & Farms">
+                    <div class="faq-item" data-category="Mods & Farms">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Do redstone contraptions need anything special?</span>
+                            <span>Can I build a big farm or redstone machine?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Yes &mdash; every contraption must have an accessible off switch so it can be shut down if it starts causing problems.
+                            Farms bigger than 150 blocks need admin approval. Admins will check any farm or machine that runs on server ticks or causes lag, and decide whether it can stay. Every redstone machine needs an off switch that's easy to reach.
                         </div></div></div>
                     </div>
-                    <div class="faq-item" data-category="Technical & Farms">
+                    <div class="faq-item" data-category="Mods & Farms">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Are hacked clients or X-ray allowed?</span>
+                            <span>Are dupes or exploits allowed?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            No. Hacked clients, exploits, and X-ray are strictly prohibited and can result in an IP ban, especially if server stability is affected.
+                            No. Exploits and duplication glitches are not allowed. Also don't drop large amounts of items on the ground.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Mods & Farms">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Are there building rules?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            No explicit, offensive or inappropriate builds. Clean up after yourself, so no floating trees or big holes left in busy areas. Label shared or public builds.
                         </div></div></div>
                     </div>
                 </div>
@@ -693,60 +846,68 @@
                 <div class="faq-list">
                     <div class="faq-item" data-category="Conduct & Community">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Is swearing allowed in chat?</span>
+                            <span>Is swearing allowed?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            No &mdash; swearing isn't permitted in chat or proximity voice/text communication. Keep it clean and respectful.
+                            Mild swearing is allowed in chat and voice chat. Swearing over and over, or for no reason, is not, and gets a 1 to 4 day timeout from chat and voice chat.
                         </div></div></div>
                     </div>
                     <div class="faq-item" data-category="Conduct & Community">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can I log into a friend's account to help them out?</span>
+                            <span>Can I log into a friend's account?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Only with the account holder's explicit permission. Otherwise, stick to your own Minecraft or offline account.
+                            No. Don't log into someone else's account.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Conduct & Community">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>What else should I avoid?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            No bullying, harassment or targeted negativity, no spam or offensive content in chat, don't share anyone's personal info without their permission, don't pretend to be staff or another player, and don't disrupt community events.
                         </div></div></div>
                     </div>
                 </div>
             </div>
 
             <div class="card" id="card-appeals">
-                <h2 class="section-title">Disputes &amp; Appeals</h2>
+                <h2 class="section-title">Admins &amp; Disputes</h2>
                 <div class="faq-list">
-                    <div class="faq-item" data-category="Disputes & Appeals">
+                    <div class="faq-item" data-category="Admins & Disputes">
                         <button class="faq-question" onclick="toggleItem(this)">
-                            <span>I got punished and I think it was unfair. What can I do?</span>
+                            <span>What can admins do?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            You can file an appeal, and you'll get an in-game meeting at the courthouse with other players to review the situation.
+                            Admins can check chests, spectate players, remove items they think were stolen, duplicated or exploited, and remove builds. They can play normally, but can't use admin powers to get an edge in gameplay, and can't use anything they saw while spectating for their own gain.
                         </div></div></div>
                     </div>
-                    <div class="faq-item" data-category="Disputes & Appeals">
+                    <div class="faq-item" data-category="Admins & Disputes">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>I think a decision was unfair. What can I do?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Admins make the final call on disputes. If a lot of the community pushes back on a decision, it gets discussed in a Discord call or stage call.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Admins & Disputes">
                         <button class="faq-question" onclick="toggleItem(this)">
                             <span>Should I record evidence for disputes?</span>
                             <span class="chevron">▾</span>
                         </button>
                         <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Yes, it really helps. We recommend recording gameplay with <a href="https://www.microsoft.com/en-gb/windows/tips/game-bar" target="_blank" rel="noopener">Windows Game Bar</a>, <a href="https://screen-recorder.com/" target="_blank" rel="noopener">ScreenPal</a> (no download needed), or <a href="https://getsharex.com/downloads" target="_blank" rel="noopener">ShareX</a> so any dispute can be resolved quickly and fairly.
-                        </div></div></div>
-                    </div>
-                    <div class="faq-item" data-category="Disputes & Appeals">
-                        <button class="faq-question" onclick="toggleItem(this)">
-                            <span>Can admins remove my items or builds?</span>
-                            <span class="chevron">▾</span>
-                        </button>
-                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
-                            Admins can remove items suspected of being stolen, duplicated, or exploit-obtained, and can remove builds regardless of claim status. They can choose whether or not to return removed items.
+                            It helps. You can record gameplay with <a href="https://www.microsoft.com/en-gb/windows/tips/game-bar" target="_blank" rel="noopener">Windows Game Bar</a>, <a href="https://screen-recorder.com/" target="_blank" rel="noopener">ScreenPal</a> (no download needed), or <a href="https://getsharex.com/downloads" target="_blank" rel="noopener">ShareX</a>.
                         </div></div></div>
                     </div>
                 </div>
             </div>
-
             <div class="note" style="margin-top: 0.5rem;">
-                Can't find your question here? Ask in <b>#help</b> on Discord or reach out to a staff member directly &mdash; and check the full <b>Rules</b> page for anything not covered above.
+                Can't find your question here? Ask in <b>#help</b> on <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Discord</a> or contact a staff member, and check the full <a href="/rules/" target="_top">Rules</a> page for anything not covered here.
             </div>
 
             <div class="no-results-msg item-hidden" id="noResultsMsg">
