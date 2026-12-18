@@ -18,14 +18,14 @@
         <meta name="title" content="AllForOne SMP" />
         <meta
             name="description"
-            content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+            content="AllForOne SMP is a premium, whitelisted Minecraft Java SMP for Australian players. Vanilla survival with keep inventory, factions, bounties and strict anti-cheat. Not affiliated with One For All SMP." />
 
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allforonesmp.com/" />
         <meta property="og:title" content="AllForOne SMP" />
         <meta
             property="og:description"
-            content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+            content="AllForOne SMP is a premium, whitelisted Minecraft Java SMP for Australian players. Vanilla survival with keep inventory, factions, bounties and strict anti-cheat. Not affiliated with One For All SMP." />
         <meta property="og:image" content="https://allforonesmp.com/images/banner.png" />
 
         <meta name="twitter:card" content="summary_large_image" />
@@ -33,7 +33,7 @@
         <meta name="twitter:title" content="AllForOne SMP" />
         <meta
             name="twitter:description"
-            content="Welcome to AllForOne SMP! Explore our rules, skin creator, and more." />
+            content="AllForOne SMP is a premium, whitelisted Minecraft Java SMP for Australian players. Vanilla survival with keep inventory, factions, bounties and strict anti-cheat. Not affiliated with One For All SMP." />
         <meta name="twitter:image" content="https://allforonesmp.com/images/banner.png" />
 
         <link rel="icon" type="image/png" href="https://allforonesmp.com/images/logo.png" />
@@ -352,6 +352,36 @@
                 flex: 1;
                 height: 2px;
                 background: linear-gradient(to right, var(--primary-blue), transparent);
+            }
+
+            .about-section {
+                margin-bottom: 3rem;
+            }
+            .about-card {
+                background: var(--white);
+                border: 1px solid var(--border-color);
+                border-radius: 20px;
+                box-shadow: var(--shadow-lg);
+                padding: 1.5rem 1.75rem;
+                line-height: 1.65;
+            }
+            .about-card p {
+                margin: 0 0 0.9rem;
+            }
+            .about-points {
+                list-style: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0;
+                margin: 1.1rem 0 0;
+            }
+            .about-points li {
+                border: 1px solid var(--border-color);
+                border-radius: 999px;
+                padding: 0.3rem 0.8rem;
+                font-size: 0.9rem;
+                color: var(--primary-blue);
             }
 
             /* ── NEWS CAROUSEL ── */
@@ -1248,7 +1278,7 @@
                         <span class="status-label" id="statusLabel">Checking…</span>
                         <span class="status-players" id="playerCount"></span>
                     </div>
-                    <p class="hero-lede">A Minecraft Java Edition survival server. Read the rules, then follow the steps below to join.</p>
+                    <p class="hero-lede">A premium, whitelisted vanilla SMP for Australian players. Secure, fair and built to last.</p>
                     <div class="hero-actions">
                         <a class="hero-cta" href="https://allforonesmp.com/join" target="_top">How to join</a>
                         <a class="hero-secondary" href="https://allforonesmp.com/rules" target="_blank">Server rules</a>
@@ -1260,6 +1290,34 @@
 
         
         <div class="page-content">
+            <section class="about-section">
+                <div class="section-title">What is AllForOne SMP?</div>
+                <div class="about-card">
+                    <p>
+                        AllForOne SMP is a premium, whitelisted Minecraft Java Edition SMP hosted in Australia for
+                        Australian players only. It is made for players who want to play vanilla survival in a secure, safe
+                        environment, without griefers, hackers or exploiters ruining the world.
+                    </p>
+                    <p>
+                        Build your base, make friends, join other players' factions and put bounties on your rivals. Keep
+                        inventory is on, so a death never costs you the gear you worked for.
+                    </p>
+                    <p>
+                        Every player is approved by an admin before they can join. Strict anti-cheat and anti-exploit
+                        protection runs at all times, and tracking logs stolen items, exploits and unfair play, so cheaters
+                        are caught fast. Everything you own on AllForOne is something you earned.
+                    </p>
+                    <ul class="about-points">
+                        <li>Whitelisted</li>
+                        <li>Australian players only</li>
+                        <li>Vanilla survival</li>
+                        <li>Keep inventory</li>
+                        <li>Factions and bounties</li>
+                        <li>Anti-cheat and anti-exploit</li>
+                    </ul>
+                </div>
+            </section>
+
             <section class="news-section">
                 <div class="section-title">Latest News</div>
                 <div class="carousel-wrapper" id="newsCarouselWrapper">
