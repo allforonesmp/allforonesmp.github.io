@@ -9,7 +9,7 @@ AllForOne SMP (also written All For One SMP) is not One For All SMP. They are se
 - [Home](https://allforonesmp.com/): server status, latest news and the join steps.
 - [Rules](https://allforonesmp.com/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
 - [How to Join](https://allforonesmp.com/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.com/mod, join the server, set a password with /register, then complete the tutorial. Simple Voice Chat is optional.
-- [Mod](https://allforonesmp.com/mod/): download the AllForOne SMP mod (AllForOne Essentials 0.1.0) for Fabric on Minecraft Java 26.4. Requires Fabric API.
+- [Mod](https://allforonesmp.com/mod/): download the AllForOne SMP mod (AllForOne Essentials 0.2.0) for Fabric on Minecraft Java 26.4. Requires Fabric API.
 - [Apply](https://allforonesmp.com/apply/): the whitelist application form. An admin reviews each application.
 - [FAQ](https://allforonesmp.com/faq/): answers about getting started, land and claims, PvP, economy and trading, farms, conduct, and disputes and appeals.
 - [About](https://allforonesmp.com/info/): server history (a Minecraft Education Edition school server in early 2025, a public Education Edition server in November 2025, the Infinity SMP on Education Edition in December 2025, Java Edition since January 2026), features, the current season (Season 2: Evontaria), lore, and the team: Kaidaz18 (founder) and O_M_E_G_A (builder). Australian players only, hosted in Australia.
