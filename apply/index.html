@@ -403,7 +403,7 @@
                         <span class="help">Explain your answer in your own words. Pasting is turned off, and each answer must be different from your other answers and from any application you sent before. Short or low effort answers written just to reach the minimum length will be denied.</span>
                         <textarea id="reason" maxlength="1500"></textarea>
                         <span class="counter" data-for="reason"></span>
-                        <span class="field-error">Explain this in more detail: at least 60 characters and 10 words.</span>
+                        <span class="field-error">Explain this in more detail: at least 50 characters and 10 words.</span>
                     </div>
 
                     <div class="field" id="f-short">
@@ -411,7 +411,7 @@
                         <span class="help">What you plan to do in your first days or weeks. Explain it properly, short or low effort answers will be denied.</span>
                         <textarea id="shortGoals" maxlength="1500"></textarea>
                         <span class="counter" data-for="shortGoals"></span>
-                        <span class="field-error">Explain this in more detail: at least 60 characters and 10 words.</span>
+                        <span class="field-error">Explain this in more detail: at least 50 characters and 10 words.</span>
                     </div>
 
                     <div class="field" id="f-long">
@@ -419,7 +419,7 @@
                         <span class="help">What you want to build or achieve over months on the server. Explain it properly, short or low effort answers will be denied.</span>
                         <textarea id="longGoals" maxlength="1500"></textarea>
                         <span class="counter" data-for="longGoals"></span>
-                        <span class="field-error">Explain this in more detail: at least 60 characters and 10 words.</span>
+                        <span class="field-error">Explain this in more detail: at least 50 characters and 10 words.</span>
                     </div>
 
                     <div class="field" id="f-bedrock">
@@ -460,7 +460,7 @@
         <script>
             "use strict";
 
-            const MIN_TEXT = 60;
+            const MIN_TEXT = 50;
             const MIN_WORDS = 10;
             const MC_NAME = /^[A-Za-z0-9_]{3,16}$/;
             const API = "https://203-7-6-56.sslip.io/api/v1/allforone-main";
@@ -477,7 +477,7 @@
             const ANSWER_IDS = ["reason", "shortGoals", "longGoals"];
             const ANSWER_FIELDS = { reason: "f-reason", shortGoals: "f-short", longGoals: "f-long" };
             const PREV_KEY = "afo_apply_prev_v1";
-            const SHORT_MSG = "Explain this in more detail: at least 60 characters and 10 words.";
+            const SHORT_MSG = "Explain this in more detail: at least 50 characters and 10 words.";
             const SAME_FIELD_MSG = "This is the same as another answer on this form. Write a different answer for each question.";
             const SAME_PREV_MSG = "This is the same as an answer from an application you sent before. Write a new answer.";
             const PASTE_MSG = "Pasting is turned off. Type your answer yourself.";
