@@ -617,6 +617,12 @@
                         update: { expr: admin },
                         delete: { expr: admin }
                     },
+                    bug_reports: {
+                        read: { expr: admin },
+                        create: { expr: "request.data.ownerId == null && request.data.status == 'open'" },
+                        update: { expr: admin },
+                        delete: { expr: admin }
+                    },
                     accounts: {
                         read: { expr: owned("uid") + " || " + admin },
                         create: {
