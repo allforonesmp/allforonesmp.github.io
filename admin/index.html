@@ -915,6 +915,7 @@
             <nav class="admin-tabs">
                 <button class="admin-tab active" data-tab="accounts" onclick="showTab('accounts')">Accounts</button>
                 <button class="admin-tab" data-tab="applications" onclick="showTab('applications')">Applications</button>
+                <button class="admin-tab" data-tab="bugs" onclick="showTab('bugs')">Bug Reports</button>
                 <button class="admin-tab" data-tab="news" onclick="showTab('news')">News</button>
                 <button class="admin-tab" data-tab="downtime" onclick="showTab('downtime')">Downtime</button>
                 <button class="admin-tab" data-tab="banner" onclick="showTab('banner')">Banner</button>
@@ -967,6 +968,26 @@
                             <button class="btn btn-outline" onclick="loadApplications()">Refresh</button>
                         </div>
                         <div id="applicationList"><div class="empty-state">Loading applications...</div></div>
+                    </div>
+                </section>
+
+                <section class="tab-panel" id="tab-bugs">
+                    <div class="section-title">Bug Reports</div>
+                    <div class="card">
+                        <p class="hint" style="margin-bottom: 1rem">
+                            Bug reports sent from the Report a Bug page. They are not linked to any account or email.
+                            Contact reporters on Discord if you need more details.
+                        </p>
+                        <div class="hidden-add-row" style="margin-bottom: 1rem">
+                            <select id="bugFilter" onchange="renderBugList()">
+                                <option value="open">Open</option>
+                                <option value="fixed">Fixed</option>
+                                <option value="closed">Closed</option>
+                                <option value="all">All</option>
+                            </select>
+                            <button class="btn btn-outline" onclick="loadBugs()">Refresh</button>
+                        </div>
+                        <div id="bugList"><div class="empty-state">Loading bug reports...</div></div>
                     </div>
                 </section>
 
@@ -1299,7 +1320,7 @@
         
         <div id="toast" class="toast"></div>
 
-        <script src="/js/afo-backend.js?v=4"></script>
+        <script src="/js/afo-backend.js?v=5"></script>
         <script>
             "use strict";
 
@@ -1567,6 +1588,76 @@
                 }
             }
 
+            let currentBugs = [];
+            let bugsTimer = null;
+            const BUG_LABELS = { open: "Open", fixed: "Fixed", closed: "Closed" };
+            const BUG_AREAS = { server: "Server", mod: "Mod", website: "Website", other: "Other" };
+
+            window.loadBugs = async function () {
+                try {
+                    bread = bread || (await hub.client());
+                    if (!bread) throw { error: "The backend is not connected." };
+                    currentBugs = await bread.collection("bug_reports").get({ limit: 500, orderBy: "createdAt", order: "desc" });
+                    renderBugList();
+                } catch (e) {
+                    document.getElementById("bugList").innerHTML =
+                        '<div class="empty-state">Could not load bug reports: ' + escapeHtml(hub.errorText(e)) + "</div>";
+                }
+            };
+
+            window.renderBugList = function () {
+                const list = document.getElementById("bugList");
+                const filter = document.getElementById("bugFilter").value;
+                const rows = currentBugs.filter((b) => filter === "all" || (b.status || "open") === filter);
+                list.innerHTML = "";
+                if (!rows.length) {
+                    list.innerHTML = '<div class="empty-state">No bug reports here.</div>';
+                    return;
+                }
+                rows.forEach((b) => {
+                    const status = b.status || "open";
+                    const when = b.submittedAt || b.createdAt;
+                    const date = when && !isNaN(new Date(when)) ? formatDateTime(new Date(when)) : "";
+                    const buttons = [];
+                    if (status !== "fixed") buttons.push('<button class="btn btn-primary btn-small" data-action="fixed">Mark Fixed</button>');
+                    if (status !== "closed") buttons.push('<button class="btn btn-outline btn-small" data-action="closed">Close</button>');
+                    if (status !== "open") buttons.push('<button class="btn btn-outline btn-small" data-action="open">Reopen</button>');
+                    buttons.push('<button class="btn btn-danger" data-action="delete">Delete</button>');
+                    const fields = [
+                        ["Where", BUG_AREAS[b.area] || b.area],
+                        ["Discord", b.discord],
+                        ["Minecraft username", b.minecraftUsername],
+                        ["What happened", b.details],
+                        ["What should have happened", b.expected],
+                        ["Mod version or device", b.version]
+                    ];
+                    const el = document.createElement("div");
+                    el.className = "app-entry";
+                    el.innerHTML = `<div class="app-head"><div class="info"><strong>${escapeHtml(b.title || "(no summary)")}</strong><small>${escapeHtml(BUG_LABELS[status] || status)}${date ? " &middot; " + escapeHtml(date) : ""}</small></div>
+                        <div class="actions">${buttons.join("")}</div></div>
+                        <dl>${fields.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v || "")}</dd>`).join("")}</dl>`;
+                    el.querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => bugAction(b, btn.dataset.action)));
+                    list.appendChild(el);
+                });
+            };
+
+            async function bugAction(bug, action) {
+                const name = bug.title || "this bug report";
+                try {
+                    if (action === "delete") {
+                        if (!confirm(`Delete the bug report "${name}"? This cannot be undone.`)) return;
+                        await bread.collection("bug_reports").delete(bug.id);
+                        showToast("Bug report deleted.", "success");
+                    } else {
+                        await bread.collection("bug_reports").update(bug.id, { status: action, reviewedAt: new Date().toISOString() });
+                        showToast(`Bug report marked as ${BUG_LABELS[action].toLowerCase()}.`, "success");
+                    }
+                    loadBugs();
+                } catch (e) {
+                    showToast("Could not update the bug report: " + hub.errorText(e), "error");
+                }
+            }
+
             window.loadAccounts = async function () {
                 try {
                     currentAccounts = await hub.listAccounts();
@@ -1640,6 +1731,9 @@
                 adminStarted = true;
                 loadAccounts();
                 loadApplications();
+                loadBugs();
+                if (bugsTimer) clearInterval(bugsTimer);
+                bugsTimer = setInterval(loadBugs, 30000);
                 if (applicationsTimer) clearInterval(applicationsTimer);
                 applicationsTimer = setInterval(loadApplications, 30000);
                 if (accountsTimer) clearInterval(accountsTimer);
