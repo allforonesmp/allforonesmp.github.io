@@ -257,6 +257,9 @@
                 height: 16px;
                 cursor: pointer;
             }
+            .field[hidden] {
+                display: none;
+            }
             .choice:has(input:checked) {
                 border-color: var(--primary-blue);
             }
@@ -387,11 +390,24 @@
                         <span class="field-error">Enter a valid Minecraft username (3 to 16 letters, numbers or underscores).</span>
                     </div>
 
-                    <div class="field" id="f-invited">
-                        <label for="invited">Who invited you?<span class="req">*</span></label>
-                        <span class="help">The Discord or Minecraft name of the person who invited you.</span>
-                        <input type="text" id="invited" maxlength="60" autocomplete="off" spellcheck="false" />
-                        <span class="field-error">Tell us who invited you.</span>
+                    <div class="field" id="f-found">
+                        <span class="label">How did you find this server?<span class="req">*</span></span>
+                        <div class="choices">
+                            <label class="choice"><input type="radio" name="found" value="search" /> AI Overview/Google Search</label>
+                            <label class="choice"><input type="radio" name="found" value="chatbot" /> AI Chatbot</label>
+                            <label class="choice"><input type="radio" name="found" value="friend" /> Friend</label>
+                            <label class="choice"><input type="radio" name="found" value="lister" /> SMP lister website (e.g: minecraft.buzz)</label>
+                            <label class="choice"><input type="radio" name="found" value="website" /> Website</label>
+                            <label class="choice"><input type="radio" name="found" value="other" /> Other</label>
+                        </div>
+                        <span class="field-error">Choose how you found the server.</span>
+                    </div>
+
+                    <div class="field" id="f-foundDetail" hidden>
+                        <label for="foundDetail" id="foundDetailLabel">Details<span class="req">*</span></label>
+                        <span class="help" id="foundDetailHelp"></span>
+                        <input type="text" id="foundDetail" maxlength="100" autocomplete="off" spellcheck="false" />
+                        <span class="field-error" id="foundDetailError"></span>
                     </div>
                 </div>
 
@@ -561,6 +577,56 @@
                 el.addEventListener("contextmenu", (e) => e.preventDefault());
             });
 
+            const FOUND_DETAILS = {
+                friend: {
+                    label: "Your friend's Minecraft username",
+                    help: "Spelled exactly as it is in game.",
+                    error: "Enter your friend's Minecraft username (3 to 16 letters, numbers or underscores).",
+                    mono: true
+                },
+                website: {
+                    label: "Which website?",
+                    help: "The name or address of the website where you found the server.",
+                    error: "Tell us which website.",
+                    mono: false
+                },
+                other: {
+                    label: "Where did you find the server?",
+                    help: "Tell us how you found the server.",
+                    error: "Tell us how you found the server.",
+                    mono: false
+                }
+            };
+
+            function foundChoice() {
+                const r = form.querySelector('input[name="found"]:checked');
+                return r ? r.value : "";
+            }
+
+            function updateFoundDetail() {
+                const info = FOUND_DETAILS[foundChoice()];
+                const field = document.getElementById("f-foundDetail");
+                const input = document.getElementById("foundDetail");
+                field.hidden = !info;
+                field.classList.remove("invalid");
+                if (!info) return;
+                document.getElementById("foundDetailLabel").firstChild.textContent = info.label;
+                document.getElementById("foundDetailHelp").textContent = info.help;
+                document.getElementById("foundDetailError").textContent = info.error;
+                input.classList.toggle("mono", info.mono);
+                input.maxLength = info.mono ? 16 : 100;
+                input.value = "";
+            }
+
+            form.querySelectorAll('input[name="found"]').forEach((r) => r.addEventListener("change", updateFoundDetail));
+
+            function foundDetailBad() {
+                const choice = foundChoice();
+                if (!FOUND_DETAILS[choice]) return false;
+                const v = val("foundDetail");
+                return choice === "friend" ? !MC_NAME.test(v) : v.length < 2;
+            }
+
             function setInvalid(fieldId, bad) {
                 document.getElementById(fieldId).classList.toggle("invalid", bad);
                 return bad;
@@ -586,7 +652,8 @@
                 const checks = [
                     setInvalid("f-discord", val("discord").length < 2),
                     setInvalid("f-minecraft", !MC_NAME.test(val("minecraft"))),
-                    setInvalid("f-invited", val("invited").length < 2),
+                    setInvalid("f-found", !foundChoice()),
+                    setInvalid("f-foundDetail", foundDetailBad()),
                     ...ANSWER_IDS.map((id) => {
                         const problem = answerProblem(id);
                         if (problem) setFieldMessage(ANSWER_FIELDS[id], problem);
@@ -647,7 +714,9 @@
                     await submitApplication({
                         discord: val("discord"),
                         minecraftUsername: val("minecraft"),
-                        invitedBy: val("invited"),
+                        foundVia: foundChoice(),
+                        foundDetail: FOUND_DETAILS[foundChoice()] ? val("foundDetail") : "",
+                        invitedBy: foundChoice() === "friend" ? val("foundDetail") : "",
                         reason: val("reason"),
                         shortTermGoals: val("shortGoals"),
                         longTermGoals: val("longGoals"),
@@ -657,6 +726,7 @@
                     });
                     savePrev(ANSWER_IDS.map(val));
                     form.reset();
+                    updateFoundDetail();
                     showSent();
                 } catch (err) {
                     msg.textContent = err.message;
