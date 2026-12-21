@@ -1522,6 +1522,12 @@
             let applicationsTimer = null;
             const APPLICATION_LABELS = { pending: "New", accepted: "Accepted", denied: "Denied" };
             const BEDROCK_LABELS = { yes: "Yes", no: "No", maybe: "Maybe" };
+            const FOUND_LABELS = { search: "AI Overview/Google Search", chatbot: "AI Chatbot", friend: "Friend", lister: "SMP lister website", website: "Website", other: "Other" };
+            function foundText(a) {
+                if (!a.foundVia) return a.invitedBy ? "Invited by " + a.invitedBy : "";
+                const label = FOUND_LABELS[a.foundVia] || a.foundVia;
+                return a.foundDetail ? label + ": " + a.foundDetail : label;
+            }
 
             window.loadApplications = async function () {
                 try {
@@ -1555,7 +1561,7 @@
                     const fields = [
                         ["Discord", a.discord],
                         ["Minecraft username", a.minecraftUsername],
-                        ["Invited by", a.invitedBy],
+                        ["Found the server", foundText(a)],
                         ["Why they want to join", a.reason],
                         ["Short term goals", a.shortTermGoals],
                         ["Long term goals", a.longTermGoals],
