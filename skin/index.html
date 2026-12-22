@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || "")) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <title>Upload a Skin | AllForOne SMP</title>
+        <meta name="description" content="Upload your Minecraft skin and get the command to wear it on the AllForOne SMP server. Not affiliated with One For All SMP." />
+        <link rel="canonical" href="https://allforonesmp.com/skin/" />
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://allforonesmp.com/skin/" />
+        <meta property="og:title" content="Upload a Skin | AllForOne SMP" />
+        <meta property="og:description" content="Upload your Minecraft skin and get the command to wear it on the AllForOne SMP server. Not affiliated with One For All SMP." />
+        <meta property="og:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Upload a Skin | AllForOne SMP" />
+        <meta name="twitter:description" content="Upload your Minecraft skin and get the command to wear it on the AllForOne SMP server. Not affiliated with One For All SMP." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/banner.png" />
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
+            rel="stylesheet" />
+
+        
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme_v2";
+                function getStored() {
+                    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+                }
+                function setStored(v) {
+                    try { localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "dark");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "dark");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+
+        <style>
+            :root {
+                --primary-blue: #4a90e2;
+                --light-blue: #e8f4f8;
+                --lighter-blue: #f5fbfd;
+                --dark-blue: #2c5f8d;
+                --accent-blue: #5ba3f5;
+                --text-dark: #1a2332;
+                --text-medium: #4a5568;
+                --text-light: #718096;
+                --border-color: #d4e8f0;
+                --white: #ffffff;
+                --error: #e74c3c;
+                --success: #27ae60;
+                --shadow-sm: 0 1px 3px rgba(74, 144, 226, 0.08);
+                --shadow-md: 0 4px 12px rgba(74, 144, 226, 0.12);
+                --shadow-lg: 0 10px 30px rgba(74, 144, 226, 0.15);
+                --admin-gold: #f6c90e;
+                --admin-gold-dark: #c9a800;
+                --admin-gradient: linear-gradient(135deg, #f6c90e 0%, #ff8c00 100%);
+            }
+
+            :root[data-theme="dark"] {
+                --primary-blue: #5ba3f5;
+                --light-blue: #1e2a38;
+                --lighter-blue: #141c26;
+                --dark-blue: #7db8f8;
+                --accent-blue: #5ba3f5;
+                --text-dark: #eef2f7;
+                --text-medium: #b7c2cf;
+                --text-light: #8a97a6;
+                --border-color: #2c3b4a;
+                --white: #1a232e;
+                --error: #ff6b5b;
+                --success: #3ecf7e;
+                --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+                --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+                --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.5);
+            }
+
+            html {
+                transition: background-color 0.25s ease;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "DM Sans", sans-serif;
+                background: linear-gradient(135deg, var(--lighter-blue) 0%, var(--light-blue) 100%);
+                color: var(--text-dark);
+                min-height: 100vh;
+                line-height: 1.6;
+                transition: background-color 0.25s ease, color 0.25s ease;
+            }
+
+            .card, .note, footer, .step-num, .copy-box {
+                transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-family: "Spectral", serif;
+                font-weight: 700;
+            }
+
+            .container {
+                max-width: 900px;
+                margin: 1.5rem auto 0;
+                padding: 0 1.25rem 3rem;
+            }
+            .page-title {
+                font-size: 2.2rem;
+                color: var(--primary-blue);
+                text-align: center;
+                margin-bottom: 0.4rem;
+            }
+            .page-lede {
+                text-align: center;
+                color: var(--text-medium);
+                margin-bottom: 1.75rem;
+            }
+            .card {
+                background: var(--white);
+                border-radius: 16px;
+                box-shadow: var(--shadow-md);
+                border: 1px solid var(--border-color);
+                padding: 1.75rem 2rem;
+                margin-bottom: 1.75rem;
+            }
+            .section-title {
+                font-size: 1.55rem;
+                color: var(--dark-blue);
+                margin-bottom: 1.1rem;
+                padding-bottom: 0.6rem;
+                border-bottom: 2px solid var(--border-color);
+            }
+            .section-desc {
+                color: var(--text-medium);
+                margin: -0.4rem 0 1.25rem;
+                font-size: 0.95rem;
+            }
+            .field {
+                margin-bottom: 1.35rem;
+            }
+            .field .label {
+                display: block;
+                font-weight: 600;
+                color: var(--text-dark);
+                margin-bottom: 0.35rem;
+            }
+            .help {
+                display: block;
+                color: var(--text-light);
+                font-size: 0.85rem;
+                margin-bottom: 0.45rem;
+            }
+            .skin-grid {
+                display: grid;
+                grid-template-columns: 1fr 180px;
+                gap: 1.75rem;
+                align-items: start;
+            }
+            .drop {
+                display: block;
+                position: relative;
+                padding: 1.75rem 1rem;
+                text-align: center;
+                background: var(--lighter-blue);
+                border: 2px dashed var(--border-color);
+                border-radius: 10px;
+                color: var(--text-medium);
+                cursor: pointer;
+                overflow-wrap: anywhere;
+            }
+            .drop:hover,
+            .drop.over,
+            .drop:focus-within {
+                border-color: var(--primary-blue);
+            }
+            .drop input {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                opacity: 0;
+                cursor: pointer;
+            }
+            .drop b {
+                display: block;
+                color: var(--text-dark);
+            }
+            .preview {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 290px;
+                background: var(--lighter-blue);
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                color: var(--text-light);
+                font-size: 0.9rem;
+            }
+            .preview canvas {
+                width: 128px;
+                height: 256px;
+                image-rendering: pixelated;
+            }
+            .command-row {
+                display: flex;
+                gap: 0.75rem;
+                align-items: stretch;
+            }
+            .command-row code {
+                flex: 1;
+                min-width: 0;
+                font-family: "Atkinson Hyperlegible Mono", monospace !important;
+                font-size: 0.9rem;
+                background: var(--lighter-blue);
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                padding: 0.65rem 0.85rem;
+                color: var(--text-dark);
+                overflow-wrap: anywhere;
+                user-select: all;
+            }
+            .steps {
+                margin: 1.1rem 0 0 1.25rem;
+                color: var(--text-medium);
+            }
+            [hidden] {
+                display: none !important;
+            }
+            .choices {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+            .choice {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                background: var(--lighter-blue);
+                border: 2px solid var(--border-color);
+                border-radius: 10px;
+                padding: 0.55rem 0.95rem;
+                cursor: pointer;
+                font-weight: 500;
+                color: var(--text-dark);
+            }
+            .choice input {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+            .choice:has(input:checked) {
+                border-color: var(--primary-blue);
+            }
+            .submit-row {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            .submit-btn {
+                background: var(--primary-blue);
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                padding: 0.75rem 1.6rem;
+                font-weight: 700;
+                font-size: 1rem;
+                cursor: pointer;
+                font-family: inherit;
+            }
+            .submit-btn:hover {
+                background: var(--dark-blue);
+            }
+            .submit-btn:disabled {
+                opacity: 0.6;
+                cursor: default;
+            }
+            .form-msg {
+                font-size: 0.95rem;
+                color: var(--text-medium);
+            }
+            .form-msg.error {
+                color: var(--error);
+            }
+            .note {
+                background: var(--light-blue);
+                border-left: 4px solid var(--primary-blue);
+                border-radius: 8px;
+                padding: 1.1rem 1.4rem;
+                color: var(--text-medium);
+                font-size: 0.95rem;
+                margin-bottom: 1.75rem;
+            }
+            .note a {
+                color: var(--primary-blue);
+                font-weight: 600;
+            }
+            footer {
+                background: var(--text-dark);
+                color: #a0aec0;
+                text-align: center;
+                padding: 2rem;
+                font-size: 0.9rem;
+            }
+            :root[data-theme="dark"] footer {
+                background: #0d1319;
+            }
+            @media (max-width: 640px) {
+                .skin-grid {
+                    grid-template-columns: 1fr;
+                }
+                .command-row {
+                    flex-direction: column;
+                }
+                .card {
+                    padding: 1.4rem 1.3rem;
+                }
+                .page-title {
+                    font-size: 1.8rem;
+                }
+                .section-title {
+                    font-size: 1.3rem;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="/css/refresh.css?v=5" />
+        <script src="/js/motion.js?v=2"></script>
+    </head>
+
+    <body class="afo-page">
+        <div class="container" id="page">
+            <h1 class="page-title">Upload a Skin</h1>
+            <p class="page-lede">Upload your skin, copy the command and paste it in game.</p>
+
+            <div class="note" id="signInNote" hidden>
+                You need to <a href="/account/" class="account-link">sign in</a> before you can upload a skin.
+            </div>
+
+            <form class="card" id="skinForm" novalidate>
+                <h2 class="section-title">Your Skin</h2>
+                <div class="skin-grid">
+                    <div>
+                        <div class="field">
+                            <span class="label">Skin file</span>
+                            <span class="help">One .png file, 64x64 or 64x32 pixels. Anyone with the link can view it.</span>
+                            <label class="drop" id="drop">
+                                <input type="file" id="file" accept=".png,image/png" aria-label="Skin file" />
+                                <b id="fileName">Choose a skin</b>
+                                <span id="fileHint">or drop it here</span>
+                            </label>
+                        </div>
+                        <div class="field">
+                            <span class="label" id="modelLabel">Model</span>
+                            <span class="help">Original has arms 4 pixels wide. Slim has arms 3 pixels wide.</span>
+                            <div class="choices" role="radiogroup" aria-labelledby="modelLabel">
+                                <label class="choice"><input type="radio" name="model" value="classic" /> Original</label>
+                                <label class="choice"><input type="radio" name="model" value="slim" /> Slim</label>
+                            </div>
+                        </div>
+                        <div class="submit-row">
+                            <button type="submit" class="submit-btn" id="uploadBtn">Upload Skin</button>
+                            <span class="form-msg" id="formMsg" role="status"></span>
+                        </div>
+                    </div>
+                    <div class="preview">
+                        <span id="previewEmpty">Preview</span>
+                        <canvas id="preview" width="16" height="32" role="img" aria-label="Front of your skin" hidden></canvas>
+                    </div>
+                </div>
+            </form>
+
+            <div class="card" id="result" hidden>
+                <h2 class="section-title">Your Command</h2>
+                <div class="command-row">
+                    <code id="command"></code>
+                    <button type="button" class="submit-btn" id="copyBtn">Copy</button>
+                </div>
+                <ol class="steps">
+                    <li>Join the server and open chat.</li>
+                    <li>Paste the command and press Enter.</li>
+                    <li>Wait a few seconds for your skin to change.</li>
+                </ol>
+            </div>
+        </div>
+
+        <footer>
+            <p>AllForOne SMP &mdash; contact staff with any questions.</p>
+        </footer>
+
+        <script src="/js/afo-backend.js?v=5"></script>
+        <script>
+            "use strict";
+
+            const hub = window.AFO_HUB;
+            const MAX_BYTES = 1024 * 1024;
+            const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
+            const $ = (id) => document.getElementById(id);
+
+            let skin = null;
+            let skinUrl = "";
+            let busy = false;
+            let pick = 0;
+
+            function setMsg(text, isError) {
+                $("formMsg").textContent = text;
+                $("formMsg").classList.toggle("error", !!isError);
+            }
+
+            function model() {
+                const checked = document.querySelector('input[name="model"]:checked');
+                return checked ? checked.value : "";
+            }
+
+            function skinCommand(url, variant) {
+                return "/skin set web " + variant + ' "' + url + '"';
+            }
+
+            function renderCommand() {
+                $("result").hidden = !skinUrl;
+                if (skinUrl) $("command").textContent = skinCommand(skinUrl, model());
+                $("copyBtn").textContent = "Copy";
+            }
+
+            function renderPreview() {
+                $("preview").hidden = !skin;
+                $("previewEmpty").hidden = !!skin;
+                if (!skin) return;
+                const ctx = $("preview").getContext("2d");
+                const img = skin.image;
+                const modern = img.height === 64;
+                const arm = model() === "slim" ? 3 : 4;
+                const part = (sx, sy, w, h, dx, dy) => ctx.drawImage(img, sx, sy, w, h, dx, dy, w, h);
+                const mirrored = (sx, sy, w, h, dx, dy) => {
+                    ctx.save();
+                    ctx.translate(dx + w, dy);
+                    ctx.scale(-1, 1);
+                    ctx.drawImage(img, sx, sy, w, h, 0, 0, w, h);
+                    ctx.restore();
+                };
+                ctx.imageSmoothingEnabled = false;
+                ctx.clearRect(0, 0, 16, 32);
+                part(8, 8, 8, 8, 4, 0);
+                part(20, 20, 8, 12, 4, 8);
+                part(44, 20, arm, 12, 4 - arm, 8);
+                part(4, 20, 4, 12, 4, 20);
+                if (modern) {
+                    part(36, 52, arm, 12, 12, 8);
+                    part(20, 52, 4, 12, 8, 20);
+                    part(20, 36, 8, 12, 4, 8);
+                    part(44, 36, arm, 12, 4 - arm, 8);
+                    part(52, 52, arm, 12, 12, 8);
+                    part(4, 36, 4, 12, 4, 20);
+                    part(4, 52, 4, 12, 8, 20);
+                } else {
+                    mirrored(44, 20, arm, 12, 12, 8);
+                    mirrored(4, 20, 4, 12, 8, 20);
+                }
+                part(40, 8, 8, 8, 4, 0);
+            }
+
+            async function readSkin(file) {
+                if (!/\.png$/i.test(file.name)) throw new Error("Your skin has to be a .png file.");
+                if (file.size > MAX_BYTES) throw new Error("That file is too large to be a skin.");
+                const start = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+                if (!PNG_SIGNATURE.every((b, i) => start[i] === b)) throw new Error("That file is not a real PNG image.");
+                let image;
+                try {
+                    image = await createImageBitmap(file);
+                } catch (_) {
+                    throw new Error("That image could not be opened.");
+                }
+                if (image.width !== 64 || (image.height !== 64 && image.height !== 32)) {
+                    throw new Error("Skins are 64x64 or 64x32 pixels. That image is " + image.width + "x" + image.height + ".");
+                }
+                return { image: image, name: file.name, file: new File([file], "skin.png", { type: "image/png" }) };
+            }
+
+            async function chooseFiles(files) {
+                if (busy || !files.length) return;
+                const current = ++pick;
+                let next = null;
+                let error = "";
+                if (files.length > 1) error = "You can only upload one skin at a time.";
+                else {
+                    try {
+                        next = await readSkin(files[0]);
+                    } catch (e) {
+                        error = e.message;
+                    }
+                }
+                if (current !== pick || busy) return;
+                skin = next;
+                skinUrl = "";
+                setMsg(error, true);
+                $("fileName").textContent = skin ? skin.name : "Choose a skin";
+                $("fileHint").textContent = skin ? "Click to change it" : "or drop it here";
+                renderPreview();
+                renderCommand();
+            }
+
+            async function uploadSkin() {
+                const user = await hub.currentUser();
+                if (!user) {
+                    await refreshSignIn();
+                    throw new Error(hub.getStatus().message || "Sign in before you upload a skin.");
+                }
+                const bread = await hub.client();
+                const res = await bread.files.upload(skin.file);
+                const inner = (res && (res.file || res.data)) || {};
+                const filename = (res && res.filename) || inner.filename || "";
+                const url = (res && (res.fullUrl || res.url)) || inner.fullUrl || inner.url || (filename && bread.files.url(filename));
+                if (!url) throw new Error("The skin was uploaded, but no link came back. Try again.");
+                return new URL(url, hub.ORIGIN).href;
+            }
+
+            async function refreshSignIn() {
+                const c = await hub.client();
+                $("signInNote").hidden = !c || !!(await hub.currentUser());
+            }
+
+            $("file").addEventListener("change", (e) => {
+                const files = Array.from(e.target.files);
+                e.target.value = "";
+                chooseFiles(files);
+            });
+
+            ["dragenter", "dragover"].forEach((type) =>
+                $("drop").addEventListener(type, (e) => {
+                    e.preventDefault();
+                    $("drop").classList.add("over");
+                })
+            );
+            $("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+            $("drop").addEventListener("drop", (e) => {
+                e.preventDefault();
+                $("drop").classList.remove("over");
+                chooseFiles(Array.from(e.dataTransfer.files));
+            });
+
+            document.querySelectorAll('input[name="model"]').forEach((el) =>
+                el.addEventListener("change", () => {
+                    if (!busy) setMsg("");
+                    renderPreview();
+                    renderCommand();
+                })
+            );
+
+            $("skinForm").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (busy) return;
+                if (!skin) return setMsg("Choose your skin file first.", true);
+                if (!model()) return setMsg("Pick Original or Slim.", true);
+                if (skinUrl) return setMsg("This skin is already uploaded. Your command is below.");
+                busy = true;
+                $("file").disabled = true;
+                $("uploadBtn").disabled = true;
+                $("uploadBtn").textContent = "Uploading...";
+                setMsg("");
+                try {
+                    skinUrl = await uploadSkin();
+                    setMsg("Skin uploaded.");
+                    renderCommand();
+                    $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+                } catch (err) {
+                    setMsg(err && err.status === 429 ? "Too many uploads. Wait a minute and try again." : hub.errorText(err), true);
+                } finally {
+                    busy = false;
+                    $("file").disabled = false;
+                    $("uploadBtn").disabled = false;
+                    $("uploadBtn").textContent = "Upload Skin";
+                }
+            });
+
+            $("copyBtn").addEventListener("click", async () => {
+                let copied = false;
+                try {
+                    await navigator.clipboard.writeText($("command").textContent);
+                    copied = true;
+                } catch (_) {
+                    getSelection().selectAllChildren($("command"));
+                    copied = document.execCommand("copy");
+                }
+                $("copyBtn").textContent = copied ? "Copied" : "Press Ctrl+C";
+                setTimeout(() => ($("copyBtn").textContent = "Copy"), 2000);
+            });
+
+            document.querySelector(".account-link").addEventListener("click", (e) => {
+                if (window.parent !== window && window.parent.navigate) {
+                    e.preventDefault();
+                    window.parent.navigate("/account");
+                }
+            });
+
+            window.AFO.onAuth(refreshSignIn);
+            refreshSignIn();
+        </script>
+    </body>
+</html>
