@@ -329,6 +329,42 @@
             .submitted #applyForm {
                 display: none;
             }
+            .discord-card {
+                border: 2px solid var(--primary-blue);
+            }
+            .discord-card p {
+                color: var(--text-medium);
+                margin-bottom: 1.1rem;
+            }
+            .discord-card p b {
+                color: var(--text-dark);
+            }
+            .discord-btn,
+            .done-card a.discord-btn {
+                display: inline-block;
+                background: var(--primary-blue);
+                color: #fff;
+                border-radius: 10px;
+                padding: 0.75rem 1.6rem;
+                font-weight: 700;
+                text-decoration: none;
+            }
+            .discord-btn:hover {
+                background: var(--dark-blue);
+            }
+            .discord-card .field {
+                margin-top: 1.25rem;
+            }
+            .discord-card .field .choice {
+                display: flex;
+                margin-bottom: 0;
+            }
+            .discord-card .field.invalid .choice {
+                border-color: var(--error);
+            }
+            .submitted #introNote {
+                display: none;
+            }
             .hp {
                 position: absolute;
                 left: -9999px;
@@ -365,20 +401,34 @@
     <body class="afo-page">
         <div class="container" id="page">
             <h1 class="page-title">Apply to Play</h1>
-            <p class="page-lede">Fill out this form to be considered for the AllForOne SMP whitelist.</p>
+            <p class="page-lede">Join the Discord server and fill out this form to be considered for the AllForOne SMP whitelist.</p>
 
-            <div class="note">
+            <div class="note" id="introNote">
                 Read the <a href="/rules/" target="_top">rules</a> before applying. This form is anonymous: it is not
-                linked to a website account or an email address. Staff will contact you on Discord.
+                linked to a website account or an email address.
             </div>
 
             <form id="applyForm" novalidate>
+                <div class="card discord-card">
+                    <h2 class="section-title">Join the Discord Server First</h2>
+                    <p>
+                        <b>You must be in our Discord server to join the SMP.</b> Staff contact you there about your
+                        application. If you are not in it, you cannot be accepted, even if you send this form.
+                    </p>
+                    <a class="discord-btn" href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Join the Discord Server</a>
+
+                    <div class="field" id="f-joined">
+                        <label class="choice"><input type="checkbox" id="joinedDiscord" /> <span>I have joined the Discord server<span class="req">*</span></span></label>
+                        <span class="field-error">Join the Discord server, then tick this box.</span>
+                    </div>
+                </div>
+
                 <div class="card">
                     <h2 class="section-title">About You</h2>
 
                     <div class="field" id="f-discord">
                         <label for="discord">Discord username<span class="req">*</span></label>
-                        <span class="help">Your exact Discord username so staff can message you, for example <b>steve_builds</b>.</span>
+                        <span class="help">The exact username of the account you joined our Discord server with, for example <b>steve_builds</b>.</span>
                         <input type="text" id="discord" maxlength="40" autocomplete="off" spellcheck="false" />
                         <span class="field-error">Enter your Discord username.</span>
                     </div>
@@ -464,7 +514,11 @@
 
             <div class="card done-card">
                 <h2>Application Sent</h2>
-                <p>Thanks for applying. Staff will review it and contact you on Discord.</p>
+                <p>
+                    Thanks for applying. Staff will review it and contact you on Discord. Stay in the Discord server: if
+                    you are not in it, you cannot be accepted or join.
+                </p>
+                <p><a class="discord-btn" href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Join the Discord Server</a></p>
                 <p><a href="/join/" target="_top">Back to How to Join</a></p>
             </div>
         </div>
@@ -650,6 +704,7 @@
             function validate() {
                 const bedrock = form.querySelector('input[name="bedrock"]:checked');
                 const checks = [
+                    setInvalid("f-joined", !document.getElementById("joinedDiscord").checked),
                     setInvalid("f-discord", val("discord").length < 2),
                     setInvalid("f-minecraft", !MC_NAME.test(val("minecraft"))),
                     setInvalid("f-found", !foundChoice()),
