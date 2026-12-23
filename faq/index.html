@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
     <head>
         <script>
             (function () {
@@ -13,24 +13,29 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <title>FAQ | AllForOne SMP</title>
-        <meta name="description" content="AllForOne SMP FAQ: getting started, land and claims, PvP, economy and trading, farms, conduct, disputes and appeals. Not affiliated with One For All SMP." />
+        <title>FAQ: Whitelist, Factions, Shops and Claims | AllForOne SMP</title>
+        <meta name="description" content="Answers about AllForOne SMP, a whitelisted Australian Minecraft SMP: joining, land claims, PvP, factions, shops, allowed mods and bans. Not affiliated with One For All SMP." />
         <link rel="canonical" href="https://allforonesmp.com/faq/" />
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AllForOne SMP", "item": "https://allforonesmp.com/"}, {"@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://allforonesmp.com/faq/"}]}</script>
         <meta property="og:site_name" content="AllForOne SMP" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allforonesmp.com/faq/" />
-        <meta property="og:title" content="FAQ | AllForOne SMP" />
-        <meta property="og:description" content="AllForOne SMP FAQ: getting started, land and claims, PvP, economy and trading, farms, conduct, disputes and appeals. Not affiliated with One For All SMP." />
-        <meta property="og:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta property="og:title" content="FAQ: Whitelist, Factions, Shops and Claims | AllForOne SMP" />
+        <meta property="og:description" content="Answers about AllForOne SMP, a whitelisted Australian Minecraft SMP: joining, land claims, PvP, factions, shops, allowed mods and bans. Not affiliated with One For All SMP." />
+        <meta property="og:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The AllForOne SMP city, a whitelisted Australian Minecraft SMP" />
+        <meta property="og:locale" content="en_AU" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="FAQ | AllForOne SMP" />
-        <meta name="twitter:description" content="AllForOne SMP FAQ: getting started, land and claims, PvP, economy and trading, farms, conduct, disputes and appeals. Not affiliated with One For All SMP." />
-        <meta name="twitter:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta name="twitter:title" content="FAQ: Whitelist, Factions, Shops and Claims | AllForOne SMP" />
+        <meta name="twitter:description" content="Answers about AllForOne SMP, a whitelisted Australian Minecraft SMP: joining, land claims, PvP, factions, shops, allowed mods and bans. Not affiliated with One For All SMP." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/og-image.jpg" />
         <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap"
             rel="stylesheet" />
 
         <!-- ── THEME (dark/light) — synced with the site shell via localStorage + postMessage ── -->
@@ -495,8 +500,8 @@
                 }
             }
         </style>
-        <link rel="stylesheet" href="/css/refresh.css?v=5" />
-        <script src="/js/motion.js?v=2"></script>
+        <link rel="stylesheet" href="/css/refresh.css?v=6" />
+        <script src="/js/motion.js?v=3"></script>
     </head>
 
     <body class="afo-page">
@@ -526,6 +531,24 @@
             <div class="card" id="card-getting-started">
                 <h2 class="section-title">Getting Started</h2>
                 <div class="faq-list">
+                    <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Is AllForOne SMP an Australian Minecraft server?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes. AllForOne SMP is hosted in Australia on our own hardware, and it is for Australian players only. It is whitelisted, so an admin approves everyone before they can join.
+                        </div></div></div>
+                    </div>
+                    <div class="faq-item" data-category="Getting Started">
+                        <button class="faq-question" onclick="toggleItem(this)">
+                            <span>Does the server have factions, shops and anti-cheat?</span>
+                            <span class="chevron">▾</span>
+                        </button>
+                        <div class="faq-answer-wrap"><div class="faq-answer-inner"><div class="faq-answer">
+                            Yes, all three. Read about <a href="/factions/" target="_top">factions</a>, <a href="/shops/" target="_top">player shops</a> and the <a href="/anti-cheat/" target="_top">anti-cheat</a>.
+                        </div></div></div>
+                    </div>
                     <div class="faq-item" data-category="Getting Started">
                         <button class="faq-question" onclick="toggleItem(this)">
                             <span>How do I join the AllForOne SMP?</span>
@@ -925,7 +948,19 @@
         </div>
 
         <footer>
-            <p>AllForOne SMP &mdash; contact staff with any questions or disputes.</p>
+            <ul class="footer-links">
+                <li><a href="/" target="_top">Home</a></li>
+                <li><a href="/join/" target="_top">How to join</a></li>
+                <li><a href="/apply/" target="_top">Apply</a></li>
+                <li><a href="/factions/" target="_top">Factions</a></li>
+                <li><a href="/shops/" target="_top">Shops</a></li>
+                <li><a href="/anti-cheat/" target="_top">Anti-cheat</a></li>
+                <li><a href="/rules/" target="_top">Rules</a></li>
+                <li><a href="/faq/" target="_top">FAQ</a></li>
+                <li><a href="/gallery/" target="_top">Gallery</a></li>
+                <li><a href="/info/" target="_top">About</a></li>
+            </ul>
+            <p>AllForOne SMP &copy; 2026. Not affiliated with One For All SMP.</p>
         </footer>
 
         <script>

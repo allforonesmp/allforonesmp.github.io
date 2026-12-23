@@ -1,58 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://allforonesmp.com/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://allforonesmp.com/factions/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://allforonesmp.com/shops/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://allforonesmp.com/anti-cheat/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://allforonesmp.com/apply/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/bug-report/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/faq/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/join/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/mod/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/rules/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/skin/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/social/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/gallery/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-city-night-2.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-city-night.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-garden.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-spawn-garden.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-spawn.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-sunset-boat-dock.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-sunset-city.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-sunset-tree.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://allforonesmp.com/info/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
