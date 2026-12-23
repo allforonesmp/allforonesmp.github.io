@@ -1,4 +1,22 @@
 (function () {
+    if (window.top === window) return;
+    document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest && e.target.closest('a[target="_top"]');
+        if (!a) return;
+        var url = new URL(a.href, location.href);
+        if (url.origin !== location.origin || url.hash || url.search) return;
+        var path = url.pathname.replace(/\/+$/, "") || "/";
+        try {
+            if (typeof window.top.navigate !== "function") return;
+            if (!window.top.document.querySelector('[data-path="' + path + '"]')) return;
+            e.preventDefault();
+            window.top.navigate(path, null);
+        } catch (_) {}
+    });
+})();
+
+(function () {
     var root = document.documentElement;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !("IntersectionObserver" in window)) return;

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
     <head>
         <script>
             (function () {
@@ -13,24 +13,29 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-        <title>Gallery | AllForOne SMP</title>
-        <meta name="description" content="Screenshots and images from the AllForOne SMP Minecraft server. Not affiliated with One For All SMP." />
+        <title>Minecraft City Builds Gallery | AllForOne SMP</title>
+        <meta name="description" content="Screenshots of the AllForOne SMP city, spawn and gardens, built on a whitelisted Australian Minecraft server. Not affiliated with One For All SMP." />
         <link rel="canonical" href="https://allforonesmp.com/gallery/" />
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AllForOne SMP", "item": "https://allforonesmp.com/"}, {"@type": "ListItem", "position": 2, "name": "Gallery", "item": "https://allforonesmp.com/gallery/"}]}</script>
         <meta property="og:site_name" content="AllForOne SMP" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://allforonesmp.com/gallery/" />
-        <meta property="og:title" content="Gallery | AllForOne SMP" />
-        <meta property="og:description" content="Screenshots and images from the AllForOne SMP Minecraft server. Not affiliated with One For All SMP." />
-        <meta property="og:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta property="og:title" content="Minecraft City Builds Gallery | AllForOne SMP" />
+        <meta property="og:description" content="Screenshots of the AllForOne SMP city, spawn and gardens, built on a whitelisted Australian Minecraft server. Not affiliated with One For All SMP." />
+        <meta property="og:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The AllForOne SMP city, a whitelisted Australian Minecraft SMP" />
+        <meta property="og:locale" content="en_AU" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Gallery | AllForOne SMP" />
-        <meta name="twitter:description" content="Screenshots and images from the AllForOne SMP Minecraft server. Not affiliated with One For All SMP." />
-        <meta name="twitter:image" content="https://allforonesmp.com/images/banner.png" />
+        <meta name="twitter:title" content="Minecraft City Builds Gallery | AllForOne SMP" />
+        <meta name="twitter:description" content="Screenshots of the AllForOne SMP city, spawn and gardens, built on a whitelisted Australian Minecraft server. Not affiliated with One For All SMP." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/og-image.jpg" />
         <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght;500;600&family=Atkinson+Hyperlegible+Next:ital,wght,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap"
             rel="stylesheet" />
 
         
@@ -170,15 +175,6 @@
                     transform: translateY(0);
                 }
             }
-            .status {
-                text-align: center;
-                color: var(--text-light);
-                padding: 3rem 1rem;
-                background: var(--white);
-                border: 1px solid var(--border-color);
-                border-radius: 16px;
-                box-shadow: var(--shadow-md);
-            }
             .lightbox {
                 position: fixed;
                 inset: 0;
@@ -273,16 +269,40 @@
                 }
             }
         </style>
-        <link rel="stylesheet" href="/css/refresh.css?v=5" />
-        <script src="/js/motion.js?v=2"></script>
+        <link rel="stylesheet" href="/css/refresh.css?v=6" />
+        <script src="/js/motion.js?v=3"></script>
     </head>
 
     <body class="afo-page">
         <div class="container">
             <h1 class="page-title">Gallery</h1>
-            <p class="page-lede">Images from around the server.</p>
-            <div class="gallery" id="gallery"></div>
-            <div class="status" id="status">Loading images...</div>
+            <p class="page-lede">The city, spawn and gardens on AllForOne SMP, a whitelisted Australian Minecraft server.</p>
+            <div class="gallery" id="gallery">
+                <button class="tile" style="--i: 0" data-file="AllForOne - City Night 2.png" data-full="/images/gallery/allforone-smp-city-night-2.webp" aria-label="Open image: The AllForOne SMP city lit up at night, seen from above">
+                    <img src="/images/gallery/allforone-smp-city-night-2-960.webp" width="960" height="506" loading="eager" decoding="async" alt="The AllForOne SMP city lit up at night, seen from above" />
+                </button>
+                <button class="tile" style="--i: 1" data-file="AllForOne - City Night.png" data-full="/images/gallery/allforone-smp-city-night.webp" aria-label="Open image: Looking up at lit skyscrapers under the stars on AllForOne SMP">
+                    <img src="/images/gallery/allforone-smp-city-night-960.webp" width="960" height="506" loading="eager" decoding="async" alt="Looking up at lit skyscrapers under the stars on AllForOne SMP" />
+                </button>
+                <button class="tile" style="--i: 2" data-file="AllForOne - Garden.png" data-full="/images/gallery/allforone-smp-garden.webp" aria-label="Open image: Red flowers and a fountain in the AllForOne SMP spawn garden">
+                    <img src="/images/gallery/allforone-smp-garden-960.webp" width="960" height="506" loading="eager" decoding="async" alt="Red flowers and a fountain in the AllForOne SMP spawn garden" />
+                </button>
+                <button class="tile" style="--i: 3" data-file="AllForOne - Spawn Garden.png" data-full="/images/gallery/allforone-smp-spawn-garden.webp" aria-label="Open image: Garden paths and towers at spawn on the AllForOne SMP Minecraft server">
+                    <img src="/images/gallery/allforone-smp-spawn-garden-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="Garden paths and towers at spawn on the AllForOne SMP Minecraft server" />
+                </button>
+                <button class="tile" style="--i: 4" data-file="AllForOne - Spawn.jpg" data-full="/images/gallery/allforone-smp-spawn.webp" aria-label="Open image: The AllForOne SMP spawn, a round sunken garden with a beacon and city skyline">
+                    <img src="/images/gallery/allforone-smp-spawn-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="The AllForOne SMP spawn, a round sunken garden with a beacon and city skyline" />
+                </button>
+                <button class="tile" style="--i: 5" data-file="AllForOne - Sunset Boat Dock.png" data-full="/images/gallery/allforone-smp-sunset-boat-dock.webp" aria-label="Open image: A raised road leading out over the water at sunset on AllForOne SMP">
+                    <img src="/images/gallery/allforone-smp-sunset-boat-dock-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="A raised road leading out over the water at sunset on AllForOne SMP" />
+                </button>
+                <button class="tile" style="--i: 6" data-file="AllForOne - Sunset City.png" data-full="/images/gallery/allforone-smp-sunset-city.webp" aria-label="Open image: The AllForOne SMP Minecraft city from above at sunset">
+                    <img src="/images/gallery/allforone-smp-sunset-city-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="The AllForOne SMP Minecraft city from above at sunset" />
+                </button>
+                <button class="tile" style="--i: 7" data-file="AllForOne - Sunset Tree.png" data-full="/images/gallery/allforone-smp-sunset-tree.webp" aria-label="Open image: City towers beside the water at sunset on AllForOne SMP">
+                    <img src="/images/gallery/allforone-smp-sunset-tree-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="City towers beside the water at sunset on AllForOne SMP" />
+                </button>
+            </div>
         </div>
 
         <div class="lightbox" id="lightbox">
@@ -293,7 +313,19 @@
         </div>
 
         <footer>
-            <p>AllForOne SMP &mdash; contact staff with any questions.</p>
+            <ul class="footer-links">
+                <li><a href="/" target="_top">Home</a></li>
+                <li><a href="/join/" target="_top">How to join</a></li>
+                <li><a href="/apply/" target="_top">Apply</a></li>
+                <li><a href="/factions/" target="_top">Factions</a></li>
+                <li><a href="/shops/" target="_top">Shops</a></li>
+                <li><a href="/anti-cheat/" target="_top">Anti-cheat</a></li>
+                <li><a href="/rules/" target="_top">Rules</a></li>
+                <li><a href="/faq/" target="_top">FAQ</a></li>
+                <li><a href="/gallery/" target="_top">Gallery</a></li>
+                <li><a href="/info/" target="_top">About</a></li>
+            </ul>
+            <p>AllForOne SMP &copy; 2026. Not affiliated with One For All SMP.</p>
         </footer>
 
         <script>
@@ -306,7 +338,6 @@
                 const CACHE_MS = 10 * 60 * 1000;
                 const EXT = /\.(png|jpe?g|gif|webp|avif|bmp)$/i;
                 const grid = document.getElementById("gallery");
-                const status = document.getElementById("status");
                 const lb = document.getElementById("lightbox");
                 const lbImg = document.getElementById("lbImg");
                 let images = [];
@@ -343,27 +374,36 @@
                 function niceName(n) {
                     return n.replace(EXT, "").replace(/[-_]+/g, " ").trim();
                 }
-                function render(files) {
-                    images = files.map((n) => ({ src: "/" + FOLDER + "/" + encodeURIComponent(n), alt: niceName(n) }));
-                    if (!images.length) {
-                        status.textContent = "No images yet. Check back soon.";
-                        return;
-                    }
-                    status.remove();
-                    images.forEach((img, i) => {
-                        const b = document.createElement("button");
-                        b.className = "tile";
-                        b.style.setProperty("--i", Math.min(i, 20));
-                        b.setAttribute("aria-label", "Open " + img.alt);
-                        const el = document.createElement("img");
-                        el.src = img.src;
-                        el.alt = img.alt;
-                        el.loading = "lazy";
-                        el.decoding = "async";
-                        b.appendChild(el);
-                        b.addEventListener("click", () => openAt(i));
-                        grid.appendChild(b);
+                function addTile(img) {
+                    const b = document.createElement("button");
+                    b.className = "tile";
+                    b.dataset.file = img.file;
+                    b.setAttribute("aria-label", "Open image: " + img.alt);
+                    const el = document.createElement("img");
+                    el.src = img.src;
+                    el.alt = img.alt;
+                    el.loading = "lazy";
+                    el.decoding = "async";
+                    b.appendChild(el);
+                    grid.appendChild(b);
+                }
+                function syncImages() {
+                    images = Array.from(grid.querySelectorAll(".tile")).map((b) => {
+                        const el = b.querySelector("img");
+                        return { src: b.dataset.full || el.getAttribute("src"), alt: el.alt };
                     });
+                }
+                function render(files) {
+                    if (!files.length) return;
+                    const known = new Set();
+                    grid.querySelectorAll(".tile").forEach((b) => {
+                        if (files.includes(b.dataset.file)) known.add(b.dataset.file);
+                        else b.remove();
+                    });
+                    files
+                        .filter((n) => !known.has(n))
+                        .forEach((n) => addTile({ file: n, src: "/" + FOLDER + "/" + encodeURIComponent(n), alt: niceName(n) }));
+                    syncImages();
                 }
                 function show() {
                     lbImg.src = images[current].src;
@@ -399,11 +439,14 @@
                     else if (e.key === "ArrowLeft") step(-1);
                     else if (e.key === "ArrowRight") step(1);
                 });
+                grid.addEventListener("click", (e) => {
+                    const b = e.target.closest(".tile");
+                    if (b) openAt(Array.from(grid.querySelectorAll(".tile")).indexOf(b));
+                });
+                syncImages();
                 loadList()
                     .then(render)
-                    .catch(() => {
-                        status.textContent = "Could not load the gallery right now. Try again in a few minutes.";
-                    });
+                    .catch(() => {});
             })();
         </script>
     </body>

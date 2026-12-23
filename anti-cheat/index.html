@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || "")) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <title>Minecraft SMP With Strict Anti-Cheat | AllForOne SMP</title>
+        <meta name="description" content="How a whitelisted Australian Minecraft SMP keeps cheaters out: approved players only, live cheat checks, item tracking and bans. Not affiliated with One For All SMP." />
+        <link rel="canonical" href="https://allforonesmp.com/anti-cheat/" />
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AllForOne SMP", "item": "https://allforonesmp.com/"}, {"@type": "ListItem", "position": 2, "name": "Anti-Cheat", "item": "https://allforonesmp.com/anti-cheat/"}]}</script>
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://allforonesmp.com/anti-cheat/" />
+        <meta property="og:title" content="Minecraft SMP With Strict Anti-Cheat | AllForOne SMP" />
+        <meta property="og:description" content="How a whitelisted Australian Minecraft SMP keeps cheaters out: approved players only, live cheat checks, item tracking and bans. Not affiliated with One For All SMP." />
+        <meta property="og:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The AllForOne SMP city, a whitelisted Australian Minecraft SMP" />
+        <meta property="og:locale" content="en_AU" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Minecraft SMP With Strict Anti-Cheat | AllForOne SMP" />
+        <meta name="twitter:description" content="How a whitelisted Australian Minecraft SMP keeps cheaters out: approved players only, live cheat checks, item tracking and bans. Not affiliated with One For All SMP." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap"
+            rel="stylesheet" />
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme_v2";
+                function getStored() {
+                    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+                }
+                function setStored(v) {
+                    try { localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "dark");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "dark");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+        <link rel="stylesheet" href="/css/refresh.css?v=6" />
+        <link rel="stylesheet" href="/css/feature.css?v=1" />
+        <script src="/js/motion.js?v=3"></script>
+    </head>
+
+    <body class="afo-page feature-page">
+        <header class="feature-hero">
+            <img
+                src="/images/gallery/allforone-smp-city-night-2.webp"
+                srcset="/images/gallery/allforone-smp-city-night-2-960.webp 960w, /images/gallery/allforone-smp-city-night-2.webp 2048w"
+                sizes="100vw"
+                width="2048"
+                height="1080"
+                fetchpriority="high"
+                alt="The AllForOne SMP city lit up at night, seen from above" />
+            <div class="feature-hero-text">
+                <h1>Strict anti-cheat behind a whitelist</h1>
+                <p>An admin approves every player on AllForOne SMP, and the server checks for cheating the whole time you play.</p>
+            </div>
+        </header>
+
+        <main class="feature-body">
+            <article class="feature-copy">
+                <h2>The whitelist comes first</h2>
+                <p>Nobody gets on without an accepted application. An admin reads each one, and short or low effort answers are denied. Once you are in, you set a password and use it every time you join, so nobody else can play as you.</p>
+                <h2>What the server checks for</h2>
+                <ul>
+                    <li>Flying and speed hacks</li>
+                    <li>Extra reach in fights</li>
+                    <li>Breaking blocks too fast</li>
+                    <li>X-ray mining</li>
+                    <li>Chat spam</li>
+                    <li>Money abuse</li>
+                </ul>
+                <p>Anything suspicious is flagged for the admins, and the anti-cheat can kick a player on the spot. Tracking also logs stolen items and exploits, so admins can look back at what happened and remove anything stolen or duplicated.</p>
+                <h2>What happens to cheaters</h2>
+                <p>Minor offences get one or two warnings. Serious or repeated ones skip the warnings and go straight to a ban. Hacking the server or leaking the world seed is a permanent ban, and it covers our Discord as well.</p>
+                <p>Logging out in the middle of a fight kills your character and gets you a 2 to 3 day ban.</p>
+                <h2>Mods you can use</h2>
+                <p>Fullbright, minimaps, shaders and similar mods are fine. X-ray, hacked clients, smart autoclickers and anything that changes how AFK works are not allowed.</p>
+                <h2>Admins have rules too</h2>
+                <p>Admins play on the server, but they can't use admin powers to get ahead. If they see a hidden base or a stash while spectating, they can't use it for their own gain.</p>
+                <p>Read the <a href="/rules/" target="_top">full rules</a> before you apply.</p>
+            </article>
+            <aside class="feature-side">
+                <h2>At a glance</h2>
+                <dl class="afo-facts">
+                    <div><dt>Access</dt><dd>Approved players only</dd></div>
+                    <div><dt>Accounts</dt><dd>Password protected</dd></div>
+                    <div><dt>Hacking the server</dt><dd>Permanent ban</dd></div>
+                    <div><dt>Combat logging</dt><dd>2 to 3 day ban</dd></div>
+                </dl>
+                <div class="feature-actions">
+                    <a class="feature-btn primary" href="/apply/" target="_top">Apply for the whitelist</a>
+                    <a class="feature-btn" href="/join/" target="_top">How to join</a>
+                </div>
+            </aside>
+        </main>
+
+        <section class="feature-next">
+            <h2>More about the server</h2>
+            <div class="afo-panels">
+                <a class="afo-panel" href="/factions/" target="_top">
+                    <img src="/images/gallery/allforone-smp-sunset-tree-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="City towers beside the water at sunset on the AllForOne SMP server" />
+                    <div class="afo-panel-text">
+                        <h3>Factions</h3>
+                        <p>Share land, a treasury and shops with your team, and level the faction up together.</p>
+                        <span class="afo-panel-link">How factions work</span>
+                    </div>
+                </a>
+                <a class="afo-panel" href="/shops/" target="_top">
+                    <img src="/images/gallery/allforone-smp-spawn-960.webp" width="960" height="506" loading="lazy" decoding="async" alt="Spawn garden and city skyline by day on the AllForOne SMP server" />
+                    <div class="afo-panel-text">
+                        <h3>Player shops</h3>
+                        <p>Open your own shop, set your prices and sell to everyone on the server.</p>
+                        <span class="afo-panel-link">How shops work</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <ul class="footer-links">
+                <li><a href="/" target="_top">Home</a></li>
+                <li><a href="/join/" target="_top">How to join</a></li>
+                <li><a href="/apply/" target="_top">Apply</a></li>
+                <li><a href="/factions/" target="_top">Factions</a></li>
+                <li><a href="/shops/" target="_top">Shops</a></li>
+                <li><a href="/anti-cheat/" target="_top">Anti-cheat</a></li>
+                <li><a href="/rules/" target="_top">Rules</a></li>
+                <li><a href="/faq/" target="_top">FAQ</a></li>
+                <li><a href="/gallery/" target="_top">Gallery</a></li>
+                <li><a href="/info/" target="_top">About</a></li>
+            </ul>
+            <p>AllForOne SMP &copy; 2026. Not affiliated with One For All SMP.</p>
+        </footer>
+    </body>
+</html>

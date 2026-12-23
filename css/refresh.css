@@ -754,3 +754,25 @@ nav:has(.nav-inner),
         translate: 0 0;
     }
 }
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1.25rem;
+    max-width: 760px;
+    margin: 0 auto 1rem;
+    padding: 0;
+    list-style: none;
+}
+footer .footer-links a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: #cbd5e1;
+    text-decoration: none;
+}
+footer .footer-links a:hover {
+    color: #f8fafc;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
