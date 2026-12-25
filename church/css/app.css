@@ -532,6 +532,8 @@ h1:focus {
 }
 
 .reel {
+  position: relative;
+  will-change: transform;
   max-width: 34em;
   margin: 0 auto;
   padding: 0 var(--side) 0 max(8px, env(safe-area-inset-left));
@@ -541,8 +543,9 @@ h1:focus {
   cursor: pointer;
 }
 
-.partial {
-  min-height: 1.4em;
+.tail {
+  display: inline-block;
+  width: 0;
 }
 
 .button.to-live {
@@ -888,6 +891,15 @@ progress::-moz-progress-bar {
   gap: 2px;
 }
 
+.option.voice {
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+}
+
+.option.voice.speaking .icon {
+  color: var(--ribbon);
+}
+
 .option strong {
   font-size: 1.3rem;
   line-height: 1.2;
@@ -1125,7 +1137,7 @@ textarea {
 
 @media (min-width: 620px) {
   .home-links {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .home-links .button {

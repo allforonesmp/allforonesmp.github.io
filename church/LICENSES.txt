@@ -16,6 +16,14 @@ llama-tokenizer-js vocabulary (models/vocab.json)
 Copyright (c) 2023 belladore.ai
 MIT License
 
+Kokoro 82M voice model and voices (models/voice/kokoro.*.bin, models/voice/*.bin)
+Copyright hexgrad
+Apache License 2.0, full text in lib/misaki/LICENSE
+
+misaki-js pronunciation code and data (lib/misaki, models/voice/words)
+Copyright 2026 Crealika, a port of misaki by hexgrad
+Apache License 2.0, notices in lib/misaki
+
 Besley (fonts/besley.woff2)
 Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type) Besley-Italic[wght].ttf: Copyright 2020 The Besley Project Authors (https://github.com/indestructible-type)
 SIL Open Font License 1.1

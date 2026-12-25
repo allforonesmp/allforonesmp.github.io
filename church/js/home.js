@@ -49,6 +49,7 @@ export async function homePage({ start }) {
       "nav",
       { class: "home-links", "aria-label": "Settings" },
       el("a", { class: "button quiet", href: "#/look" }, el("span", {}, "Text and colours")),
+      el("a", { class: "button quiet", href: "#/voice" }, el("span", {}, "Reading voice")),
       el("a", { class: "button quiet", href: "#/tips" }, el("span", {}, "Tips for church")),
       el("a", { class: "button quiet", href: "#/helper" }, el("span", {}, "Settings for a helper"))
     )

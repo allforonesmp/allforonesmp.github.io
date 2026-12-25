@@ -1,3 +1,5 @@
+import { australian } from "./spelling.js";
+
 const BOOKS = [
   "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth",
   "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah",
@@ -86,6 +88,32 @@ export function findReadings(text) {
   return found;
 }
 
+const SPOKEN_ORDER = { 1: "First", 2: "Second", 3: "Third" };
+
+const PLAIN_BOOKS = [...new Set(BOOKS.map((name) => name.replace(/^\d /, "")))].join("|");
+const SPOKEN_VERSE = new RegExp(`\\b(${PLAIN_BOOKS}) (\\d+):(\\d+)(?:-(\\d+))?`, "g");
+const SPOKEN_BOOK = new RegExp(`\\b([123]) (${PLAIN_BOOKS})(?=,? (?:chapter )?\\d)`, "g");
+
+export function speakable(text) {
+  return text
+    .replace(SPOKEN_VERSE, (_, book, chapter, verse, last) => `${book} ${book === "Psalm" ? "" : "chapter "}${chapter}, ${last ? `verses ${verse} to ${last}` : `verse ${verse}`}`)
+    .replace(SPOKEN_BOOK, (_, order, book) => `${SPOKEN_ORDER[order]} ${book}`);
+}
+
+const LONG_PIECE = 170;
+
+export function speakingPieces(text) {
+  if (text.length <= LONG_PIECE) return [text];
+  const middle = text.length / 2;
+  const breaks = [...text.matchAll(/[,;:] | (?=(?:and|but|because|which|who|that|so) )/g)]
+    .map((match) => match.index + (match[0].trim() ? 1 : 0))
+    .filter((index) => index > 40 && index < text.length - 40)
+    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
+  const cut = breaks[0];
+  if (!cut) return [text];
+  return [...speakingPieces(text.slice(0, cut).trim()), ...speakingPieces(text.slice(cut).trim())];
+}
+
 const NAMES = [
   "God", "Jesus", "Christ", "Lord", "Holy Spirit", "Holy Ghost", "Bible", "Scripture", "Messiah", "Saviour", "Christian", "Christians",
   "Israel", "Jerusalem", "Bethlehem", "Nazareth", "Galilee", "Egypt", "Judea", "Moses", "Abraham", "Isaac", "Jacob", "David", "Solomon",
@@ -94,7 +122,9 @@ const NAMES = [
   "January", "February", "April", "June", "July", "August", "September", "October", "November", "December",
   "Genesis", "Exodus", "Leviticus", "Deuteronomy", "Joshua", "Ruth", "Nehemiah", "Esther", "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
   "Jonah", "Malachi", "Matthew", "Luke", "John", "Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "Thessalonians",
-  "Timothy", "Titus", "Hebrews", "James"
+  "Timothy", "Titus", "Hebrews", "James",
+  "Australia", "Australian", "Australians", "Aussie", "Aussies", "Sydney", "Melbourne", "Brisbane", "Adelaide", "Hobart", "Canberra", "Queensland", "Tasmania", "New South Wales", "New Zealand",
+  "Anzac Day", "Anzac", "Uniting Church", "Anglican", "Catholic", "Baptist", "Salvation Army", "Aboriginal", "Torres Strait"
 ];
 const nameByLower = new Map(NAMES.map((name) => [name.toLowerCase(), name]));
 const NAME_PATTERN = new RegExp(`\\b(${NAMES.map((name) => name.toLowerCase()).sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
@@ -167,7 +197,7 @@ function dropLoops(text) {
 export function tidy(raw) {
   let text = dropLoops(raw.replace(/\s+/g, " ").trim());
   if (!/[\p{L}\p{N}]/u.test(text)) return "";
-  text = writeReadings(text);
+  text = australian(writeReadings(text));
   const inside = (text.match(/[.!?,](?=\s|$)/g) || []).length;
   if (inside === 0 || (inside === 1 && wordCount(text) > 30)) return punctuate(text.replace(/[.](?=\s|$)/g, ""));
   text = upperFirst(capitals(text));
@@ -176,7 +206,7 @@ export function tidy(raw) {
 }
 
 export function tidyLive(raw) {
-  const text = writeReadings(raw.replace(/\s+/g, " ").trim());
+  const text = australian(writeReadings(raw.replace(/\s+/g, " ").trim()));
   return upperFirst(capitals(text));
 }
 

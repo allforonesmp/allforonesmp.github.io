@@ -1,4 +1,5 @@
 import { canKeepScreenOn, keepScreenOn } from "./device.js";
+import { makeFeeder } from "./feeder.js";
 import { applyLook, stepSize } from "./look.js";
 import { makeScroller } from "./scroller.js";
 import { listen } from "./speech/index.js";
@@ -43,7 +44,9 @@ export function livePage({ leave }) {
 
   const status = el("p", { class: "status", role: "status" });
   const meter = el("span", { class: "meter", "aria-hidden": "true" }, el("i"));
-  const partial = el("p", { class: "line now partial" });
+  const spoken = document.createTextNode("");
+  const tail = el("i", { class: "tail" });
+  const partial = el("p", { class: "line now partial", hidden: true }, spoken, tail);
   const content = el("div", { class: "reel" }, partial);
   const view = el("div", { class: "captions reader", tabindex: "0", role: "region", "aria-label": "What is being said" }, content);
   const live = button("Back to live", () => scroller.goLive(), { kind: "to-live", symbol: "down", hidden: true });
@@ -53,9 +56,20 @@ export function livePage({ leave }) {
 
   const scroller = makeScroller(view, content, {
     position: settings.look.position,
+    newest() {
+      if (partial.hidden) return { node: lines[lines.length - 1]?.node, filled: 1 };
+      const left = parseFloat(getComputedStyle(partial).paddingLeft);
+      return { node: partial, filled: Math.min(1, Math.max(0, (tail.offsetLeft - left) / (partial.clientWidth - left))) };
+    },
     onFollow: (on) => {
       live.hidden = on;
     }
+  });
+
+  const feeder = makeFeeder((text) => {
+    spoken.data = text;
+    partial.hidden = !text;
+    scroller.nudge();
   });
 
   const describe = () => {
@@ -115,7 +129,7 @@ export function livePage({ leave }) {
   const mark = () => {
     const marked = [];
     const last = lines[lines.length - 1];
-    const speaking = partial.textContent.trim();
+    const speaking = feeder.text();
     if (last && !last.marked && (!speaking || wordCount(speaking) < 6)) {
       setMark(last, true);
       marked.push(last);
@@ -157,7 +171,7 @@ export function livePage({ leave }) {
 
   const onFinal = ({ text, start, end, sure }) => {
     const clean = tidy(text);
-    partial.textContent = "";
+    feeder.clear();
     partial.classList.remove("marked");
     partial.classList.add("now");
     if (!clean) return;
@@ -189,8 +203,8 @@ export function livePage({ leave }) {
 
   const onPartial = (text) => {
     const next = tidyLive(text);
-    if (next === partial.textContent) return;
-    partial.textContent = next;
+    if (next === feeder.text()) return;
+    feeder.feed(next);
     if (next) {
       heardAt = performance.now();
       lines[lines.length - 1]?.node.classList.toggle("now", wordCount(next) < 3);
@@ -231,7 +245,7 @@ export function livePage({ leave }) {
     const size = (direction) => () => {
       if (!stepSize(direction)) toast(direction > 0 ? "That is the biggest size." : "That is the smallest size.");
       applyLook(node);
-      scroller.nudge();
+      scroller.layout();
     };
     bar.className = "bar";
     bar.replaceChildren(

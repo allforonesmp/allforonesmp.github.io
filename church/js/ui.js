@@ -19,6 +19,7 @@ const SHAPES = {
   mic: '<rect x="9" y="2.5" width="6" height="11.5" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/>',
   share: '<path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M6 11.5H4.5v9h15v-9H18"/>',
   tick: '<path d="m4.5 12.5 5 5 10-11"/>',
+  sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
   down: '<path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5"/>'
 };
 

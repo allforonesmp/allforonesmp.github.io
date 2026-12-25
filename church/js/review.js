@@ -1,6 +1,8 @@
-import { settings, deleteService, loadService, restoreService, saveLine, saveService } from "./store.js";
+import { settings, deleteService, loadService, restoreService, saveLine, saveService, saveSettings } from "./store.js";
 import { applyLook } from "./look.js";
+import { canRead, canSpeakNaturally, naturalReady, naturalSize, readAloud, unloadVoice } from "./reading.js";
 import { findReadings } from "./text.js";
+import { downloadVoice, voiceProblem, voiceProgress } from "./voice.js";
 import { ask, button, clockTime, count, el, icon, longDate, page, toast } from "./ui.js";
 
 function asText(service, lines) {
@@ -11,47 +13,6 @@ function asText(service, lines) {
   }
   parts.push(`Everything that was said\n${lines.map((line) => (line.break ? `\n${line.text}` : line.text)).join("\n")}`);
   return parts.join("\n\n");
-}
-
-function makeReader(getLines, onChange) {
-  let reading = false;
-  const synth = globalThis.speechSynthesis;
-  const clear = () => document.querySelectorAll(".being-read").forEach((node) => node.classList.remove("being-read"));
-  const stop = () => {
-    reading = false;
-    synth?.cancel();
-    clear();
-    onChange(false);
-  };
-  const start = () => {
-    const queue = getLines();
-    if (!queue.length) return;
-    synth.cancel();
-    reading = true;
-    onChange(true);
-    const voices = synth.getVoices();
-    const voice = ["en-AU", "en-GB", "en"].map((code) => voices.find((item) => item.lang.replace("_", "-").startsWith(code) && item.localService)).find(Boolean);
-    const next = () => {
-      clear();
-      if (!reading) return;
-      const item = queue.shift();
-      if (!item) {
-        stop();
-        return;
-      }
-      item.node?.classList.add("being-read");
-      item.node?.scrollIntoView({ block: "center", behavior: "smooth" });
-      const speech = new SpeechSynthesisUtterance(item.text);
-      if (voice) speech.voice = voice;
-      speech.lang = voice?.lang || "en-AU";
-      speech.rate = 0.9;
-      speech.onend = next;
-      speech.onerror = () => reading && stop();
-      synth.speak(speech);
-    };
-    next();
-  };
-  return { available: Boolean(synth), toggle: () => (reading ? stop() : start()), stop };
 }
 
 export async function reviewPage(id, { leave }) {
@@ -66,13 +27,99 @@ export async function reviewPage(id, { leave }) {
   const look = { ...settings.look, size: Math.min(44, Math.max(24, Math.round(settings.look.size * 0.66))), fade: false, theme: "paper" };
   applyLook(list, look);
 
-  const listenButton = el("span");
-  const reader = makeReader(
-    () => lines.filter((line) => view === "all" || line.marked),
-    (on) => {
-      listenButton.textContent = on ? "Stop reading" : "Read it to me";
+  const listenLabel = el("span");
+  const listenArea = el("div", { class: "stack" });
+  const progress = voiceProgress();
+  let voice = null;
+  let left = false;
+  let natural = canSpeakNaturally && (await naturalReady());
+
+  const label = (text) => {
+    listenLabel.textContent = text;
+  };
+  const unlight = () => list.querySelectorAll(".being-read").forEach((item) => item.classList.remove("being-read"));
+  const reader = {
+    stop() {
+      voice?.stop();
     }
-  );
+  };
+
+  const speak = (lifelike) => {
+    const items = lines.filter((line) => view === "all" || line.marked);
+    if (!items.length) return;
+    const done = () => {
+      voice = null;
+      unlight();
+      label("Read it to me");
+    };
+    label(lifelike ? "Getting ready. Press to stop" : "Stop reading");
+    voice = readAloud(items, lifelike, {
+      onItem(line) {
+        label("Stop reading");
+        unlight();
+        line.node?.classList.add("being-read");
+        line.node?.scrollIntoView({ block: "center", behavior: "smooth" });
+      },
+      onEnd: done,
+      onProblem() {
+        done();
+        if (!lifelike) {
+          toast("This phone could not read it aloud.");
+          return;
+        }
+        saveSettings({ voice: "phone" });
+        toast("The natural voice did not work, so this is the phone's own voice.");
+        speak(false);
+      }
+    });
+  };
+
+  const getVoice = async () => {
+    const job = downloadVoice();
+    job.listeners.add(progress.show);
+    progress.show(job);
+    listenArea.replaceChildren(...progress.nodes);
+    try {
+      await job.promise;
+      natural = true;
+      if (!left) toast(settings.voice === "phone" ? "This phone is too slow for the natural voice, so it will use its own." : "The natural voice is ready. Press Read it to me.");
+    } catch (error) {
+      if (!left) toast(voiceProblem(error));
+    }
+    drawListen();
+  };
+
+  const toggleReading = async () => {
+    if (voice) {
+      voice.stop();
+      return;
+    }
+    if (settings.voice === "phone" || !canSpeakNaturally) {
+      speak(false);
+      return;
+    }
+    if (natural) {
+      speak(true);
+      return;
+    }
+    const wanted = await ask({
+      title: "Get a natural voice?",
+      text: `It sounds much more like a real person. It is one download of about ${naturalSize} MB, so use Wi-Fi.`,
+      yes: "Download it",
+      no: "Use the plain voice"
+    });
+    if (wanted) getVoice();
+    else speak(false);
+  };
+
+  const drawListen = () => {
+    listenArea.replaceChildren(
+      el("button", { type: "button", class: "button primary wide", onclick: toggleReading }, icon("sound"), listenLabel),
+      el("a", { class: "button quiet", href: "#/voice" }, el("span", {}, "Change the voice"))
+    );
+  };
+  label("Read it to me");
+  drawListen();
 
   const saveMarks = () => {
     service.marks = lines.filter((line) => line.marked).length;
@@ -248,7 +295,7 @@ export async function reviewPage(id, { leave }) {
   const node = page(
     service.title,
     el("p", { class: "facts" }, `${longDate(service.startedAt)} at ${clockTime(service.startedAt)}. ${count(lines.length, "sentence")} saved.`),
-    reader.available && el("button", { type: "button", class: "button primary wide", onclick: reader.toggle }, listenButton),
+    canRead && listenArea,
     readings.length > 0 && el("section", { class: "readings" }, el("h2", {}, "Bible readings mentioned"), el("ul", {}, readings.map((reading) => el("li", {}, reading)))),
     tabs,
     list,
@@ -262,6 +309,12 @@ export async function reviewPage(id, { leave }) {
       button("Delete this service", remove, { kind: "danger-quiet wide" })
     )
   );
-  listenButton.textContent = "Read it to me";
-  return { node, leave: () => reader.stop() };
+  return {
+    node,
+    leave: () => {
+      left = true;
+      reader.stop();
+      unloadVoice();
+    }
+  };
 }

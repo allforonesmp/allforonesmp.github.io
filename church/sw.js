@@ -1,4 +1,4 @@
-const VERSION = "church-shell-2";
+const VERSION = "church-shell-4";
 const SHELL = [
   "./",
   "css/app.css",
@@ -10,16 +10,21 @@ const SHELL = [
   "manifest.webmanifest",
   "js/app.js",
   "js/device.js",
+  "js/feeder.js",
   "js/helper.js",
   "js/home.js",
   "js/live.js",
   "js/look.js",
+  "js/reading.js",
   "js/review.js",
   "js/scroller.js",
   "js/setup.js",
+  "js/spelling.js",
   "js/store.js",
   "js/text.js",
   "js/ui.js",
+  "js/voice.js",
+  "js/voices.js",
   "js/speech/index.js",
   "js/speech/local.js",
   "js/speech/local.worker.js",
@@ -29,12 +34,20 @@ const SHELL = [
   "js/speech/online.js",
   "js/speech/phone.js",
   "js/speech/steady.js",
+  "js/speech/voice.worker.js",
+  "lib/misaki/bart.js",
+  "lib/misaki/g2p.js",
+  "lib/misaki/index.js",
+  "lib/misaki/lexicon.js",
+  "lib/misaki/normalize.js",
+  "lib/misaki/num2words-en.js",
+  "lib/misaki/tagger.js",
+  "lib/misaki/tokenizer.js",
   "lib/ort/ort.wasm.min.mjs",
   "lib/ort/ort-wasm-simd-threaded.mjs"
 ];
 const scope = new URL("./", self.location.href);
 const known = new Set(SHELL.map((path) => new URL(path, scope).pathname));
-const isolates = !/iPhone|iPad|iPod/.test(self.navigator.userAgent);
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -55,7 +68,7 @@ self.addEventListener("activate", (event) => {
 });
 
 function isolate(response) {
-  if (!isolates || !response || response.type === "opaque" || !response.ok) return response;
+  if (!response || response.type === "opaque" || !response.ok) return response;
   const headers = new Headers(response.headers);
   headers.set("Cross-Origin-Opener-Policy", "same-origin");
   headers.set("Cross-Origin-Embedder-Policy", "require-corp");

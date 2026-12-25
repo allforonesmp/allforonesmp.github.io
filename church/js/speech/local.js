@@ -7,7 +7,7 @@ let loaded = null;
 let loading = null;
 let listener = () => {};
 
-function discard() {
+export function unloadLocal() {
   worker?.terminate();
   worker = null;
   loaded = null;
@@ -17,12 +17,12 @@ function discard() {
 export function loadLocal(kind) {
   if (loaded === kind) return Promise.resolve();
   if (loading?.kind === kind) return loading.promise;
-  discard();
+  unloadLocal();
   const mine = new Worker(new URL("./local.worker.js", import.meta.url), { type: "module" });
   worker = mine;
   const promise = new Promise((resolve, reject) => {
     const fail = (message) => {
-      if (worker === mine) discard();
+      if (worker === mine) unloadLocal();
       reject(new Error(message));
       listener({ type: "error", message });
     };

@@ -16,6 +16,9 @@ const DEFAULTS = {
   engine: "auto",
   key: "",
   speed: {},
+  voice: "",
+  voiceSpeed: 0,
+  voiceTrying: false,
   setupDone: false
 };
 

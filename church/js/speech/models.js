@@ -7,6 +7,15 @@ const shared = [
   { path: "models/vocab.json", size: 307260 }
 ];
 
+export const voiceParts = [
+  { path: "models/voice/kokoro.0.bin", size: 17825792 },
+  { path: "models/voice/kokoro.1.bin", size: 17825792 },
+  { path: "models/voice/kokoro.2.bin", size: 17825792 },
+  { path: "models/voice/kokoro.3.bin", size: 17825792 },
+  { path: "models/voice/kokoro.4.bin", size: 17825792 },
+  { path: "models/voice/kokoro.5.bin", size: 3232156 }
+];
+
 const files = {
   base: [
     { path: "models/base/encoder.onnx", size: 20513063 },
@@ -17,6 +26,25 @@ const files = {
     { path: "models/tiny/encoder.onnx", size: 7937661 },
     { path: "models/tiny/decoder.onnx", size: 20243286 },
     ...shared
+  ],
+  voice: [
+    ...voiceParts,
+    { path: "models/voice/sounds.json", size: 917 },
+    { path: "models/voice/bf_emma.bin", size: 522240 },
+    { path: "models/voice/bm_george.bin", size: 522240 },
+    { path: "models/voice/af_heart.bin", size: 522240 },
+    { path: "models/voice/am_michael.bin", size: 522240 },
+    { path: "models/voice/words/spacy-tokenizer.json", size: 79986 },
+    { path: "models/voice/words/tagger.json", size: 9585015 },
+    { path: "models/voice/words/gb_gold.json", size: 2838552 },
+    { path: "models/voice/words/gb_silver.json", size: 3663898 },
+    { path: "models/voice/words/bart-gb.json", size: 4699 },
+    { path: "models/voice/words/bart-gb.bin", size: 3006204 },
+    { path: "models/voice/words/us_gold.json", size: 3000469 },
+    { path: "models/voice/words/us_silver.json", size: 3099517 },
+    { path: "models/voice/words/bart-us.json", size: 4710 },
+    { path: "models/voice/words/bart-us.bin", size: 3006204 },
+    shared[0]
   ]
 };
 
@@ -79,8 +107,14 @@ export async function downloadModel(kind, onProgress) {
   }
 }
 
-export async function removeModels() {
-  await caches.delete(CACHE);
+export async function removeModels(kinds) {
+  const kept = new Set();
+  for (const kind of Object.keys(files)) {
+    if (!kinds.includes(kind) && (await modelReady(kind))) files[kind].forEach((file) => kept.add(file.path));
+  }
+  const cache = await caches.open(CACHE);
+  const going = kinds.flatMap((kind) => files[kind]).filter((file) => !kept.has(file.path));
+  await Promise.all(going.map((file) => cache.delete(address(file.path))));
 }
 
 export async function readModel(path) {

@@ -12,6 +12,11 @@ export function threadCount() {
   return Math.min(4, Math.max(1, Math.floor((navigator.hardwareConcurrency || 2) / 2)));
 }
 
+export function voiceThreads() {
+  if (!self.crossOriginIsolated) return 1;
+  return Math.min(isApple ? 2 : 4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1));
+}
+
 let lock = null;
 let wanted = false;
 
