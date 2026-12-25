@@ -1,3 +1,5 @@
+import { australian } from "./spelling.js";
+
 const BOOKS = [
   "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth",
   "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra", "Nehemiah",
@@ -120,7 +122,9 @@ const NAMES = [
   "January", "February", "April", "June", "July", "August", "September", "October", "November", "December",
   "Genesis", "Exodus", "Leviticus", "Deuteronomy", "Joshua", "Ruth", "Nehemiah", "Esther", "Isaiah", "Jeremiah", "Ezekiel", "Daniel",
   "Jonah", "Malachi", "Matthew", "Luke", "John", "Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "Thessalonians",
-  "Timothy", "Titus", "Hebrews", "James"
+  "Timothy", "Titus", "Hebrews", "James",
+  "Australia", "Australian", "Australians", "Aussie", "Aussies", "Sydney", "Melbourne", "Brisbane", "Adelaide", "Hobart", "Canberra", "Queensland", "Tasmania", "New South Wales", "New Zealand",
+  "Anzac Day", "Anzac", "Uniting Church", "Anglican", "Catholic", "Baptist", "Salvation Army", "Aboriginal", "Torres Strait"
 ];
 const nameByLower = new Map(NAMES.map((name) => [name.toLowerCase(), name]));
 const NAME_PATTERN = new RegExp(`\\b(${NAMES.map((name) => name.toLowerCase()).sort((a, b) => b.length - a.length).join("|")})\\b`, "g");
@@ -193,7 +197,7 @@ function dropLoops(text) {
 export function tidy(raw) {
   let text = dropLoops(raw.replace(/\s+/g, " ").trim());
   if (!/[\p{L}\p{N}]/u.test(text)) return "";
-  text = writeReadings(text);
+  text = australian(writeReadings(text));
   const inside = (text.match(/[.!?,](?=\s|$)/g) || []).length;
   if (inside === 0 || (inside === 1 && wordCount(text) > 30)) return punctuate(text.replace(/[.](?=\s|$)/g, ""));
   text = upperFirst(capitals(text));
@@ -202,7 +206,7 @@ export function tidy(raw) {
 }
 
 export function tidyLive(raw) {
-  const text = writeReadings(raw.replace(/\s+/g, " ").trim());
+  const text = australian(writeReadings(raw.replace(/\s+/g, " ").trim()));
   return upperFirst(capitals(text));
 }
 

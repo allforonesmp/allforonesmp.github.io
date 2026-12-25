@@ -97,7 +97,7 @@ export function startPhone({ onPartial, onFinal, onHearing, onTrouble, onSteady 
       if (!active || running) return;
       const mine = new Recognition();
       recogniser = mine;
-      mine.lang = /^en/i.test(navigator.language) ? navigator.language : "en-AU";
+      mine.lang = "en-AU";
       mine.continuous = true;
       mine.interimResults = true;
       mine.maxAlternatives = 1;

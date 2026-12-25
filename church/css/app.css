@@ -532,6 +532,8 @@ h1:focus {
 }
 
 .reel {
+  position: relative;
+  will-change: transform;
   max-width: 34em;
   margin: 0 auto;
   padding: 0 var(--side) 0 max(8px, env(safe-area-inset-left));
@@ -541,8 +543,9 @@ h1:focus {
   cursor: pointer;
 }
 
-.partial {
-  min-height: 1.4em;
+.tail {
+  display: inline-block;
+  width: 0;
 }
 
 .button.to-live {

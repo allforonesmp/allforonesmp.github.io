@@ -1,4 +1,4 @@
-const VERSION = "church-shell-3";
+const VERSION = "church-shell-4";
 const SHELL = [
   "./",
   "css/app.css",
@@ -10,6 +10,7 @@ const SHELL = [
   "manifest.webmanifest",
   "js/app.js",
   "js/device.js",
+  "js/feeder.js",
   "js/helper.js",
   "js/home.js",
   "js/live.js",
@@ -18,6 +19,7 @@ const SHELL = [
   "js/review.js",
   "js/scroller.js",
   "js/setup.js",
+  "js/spelling.js",
   "js/store.js",
   "js/text.js",
   "js/ui.js",
