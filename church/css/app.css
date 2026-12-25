@@ -888,6 +888,15 @@ progress::-moz-progress-bar {
   gap: 2px;
 }
 
+.option.voice {
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+}
+
+.option.voice.speaking .icon {
+  color: var(--ribbon);
+}
+
 .option strong {
   font-size: 1.3rem;
   line-height: 1.2;
@@ -1125,7 +1134,7 @@ textarea {
 
 @media (min-width: 620px) {
   .home-links {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .home-links .button {

@@ -5,7 +5,9 @@ import { lookPage } from "./look.js";
 import { reviewPage } from "./review.js";
 import { setupPage } from "./setup.js";
 import { checkStorage, closeUnfinished } from "./store.js";
+import { checkLastTime } from "./reading.js";
 import { clearToast, page, toast } from "./ui.js";
+import { voicePage } from "./voice.js";
 
 const app = document.getElementById("app");
 const themeColour = document.querySelector('meta[name="theme-color"]');
@@ -42,6 +44,7 @@ function pick(name, id) {
   if (name === "look") return lookPage();
   if (name === "setup") return setupPage({ start });
   if (name === "helper") return helperPage();
+  if (name === "voice") return voicePage();
   if (name === "tips") return tipsPage(page);
   if (name === "live") history.replaceState(null, "", "#/");
   return homePage({ start });
@@ -88,6 +91,7 @@ window.addEventListener("pointerdown", () => {
   touched = true;
 });
 
+checkLastTime();
 await checkStorage();
 await closeUnfinished().catch(() => {});
 await show();

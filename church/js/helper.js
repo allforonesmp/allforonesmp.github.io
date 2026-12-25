@@ -81,7 +81,7 @@ export async function helperPage() {
             async () => {
               const sure = await ask({ title: "Remove the download?", text: "It will need internet to listen until you download it again. Saved services are kept.", yes: "Remove it", no: "Keep it", kind: "danger" });
               if (!sure) return;
-              await removeModels();
+              await removeModels(["base", "tiny"]);
               saveSettings({ speed: {}, setupDone: false });
               toast("Download removed.");
               location.hash = "#/";

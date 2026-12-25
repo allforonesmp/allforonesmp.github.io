@@ -86,6 +86,32 @@ export function findReadings(text) {
   return found;
 }
 
+const SPOKEN_ORDER = { 1: "First", 2: "Second", 3: "Third" };
+
+const PLAIN_BOOKS = [...new Set(BOOKS.map((name) => name.replace(/^\d /, "")))].join("|");
+const SPOKEN_VERSE = new RegExp(`\\b(${PLAIN_BOOKS}) (\\d+):(\\d+)(?:-(\\d+))?`, "g");
+const SPOKEN_BOOK = new RegExp(`\\b([123]) (${PLAIN_BOOKS})(?=,? (?:chapter )?\\d)`, "g");
+
+export function speakable(text) {
+  return text
+    .replace(SPOKEN_VERSE, (_, book, chapter, verse, last) => `${book} ${book === "Psalm" ? "" : "chapter "}${chapter}, ${last ? `verses ${verse} to ${last}` : `verse ${verse}`}`)
+    .replace(SPOKEN_BOOK, (_, order, book) => `${SPOKEN_ORDER[order]} ${book}`);
+}
+
+const LONG_PIECE = 170;
+
+export function speakingPieces(text) {
+  if (text.length <= LONG_PIECE) return [text];
+  const middle = text.length / 2;
+  const breaks = [...text.matchAll(/[,;:] | (?=(?:and|but|because|which|who|that|so) )/g)]
+    .map((match) => match.index + (match[0].trim() ? 1 : 0))
+    .filter((index) => index > 40 && index < text.length - 40)
+    .sort((a, b) => Math.abs(a - middle) - Math.abs(b - middle));
+  const cut = breaks[0];
+  if (!cut) return [text];
+  return [...speakingPieces(text.slice(0, cut).trim()), ...speakingPieces(text.slice(cut).trim())];
+}
+
 const NAMES = [
   "God", "Jesus", "Christ", "Lord", "Holy Spirit", "Holy Ghost", "Bible", "Scripture", "Messiah", "Saviour", "Christian", "Christians",
   "Israel", "Jerusalem", "Bethlehem", "Nazareth", "Galilee", "Egypt", "Judea", "Moses", "Abraham", "Isaac", "Jacob", "David", "Solomon",
