@@ -1,4 +1,4 @@
-const VERSION = "church-shell-1";
+const VERSION = "church-shell-2";
 const SHELL = [
   "./",
   "css/app.css",
