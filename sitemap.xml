@@ -2,72 +2,180 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://allforonesmp.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/factions/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/shops/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/anti-cheat/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/apply/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/bug-report/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/faq/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/join/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/mod/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/guide/</loc>
     <lastmod>2026-12-27</lastmod>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/join-code.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/password.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/menu-key.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/keep-inventory.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/tutorial.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/menu.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/sidebar.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/balance.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/sell.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/shop-search.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/shop-buy.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/shop-create.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/shop-category.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/shop-add-item.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/my-shop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/orders.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/order-new.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/jobs.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/job-post.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/claim-map.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/trust.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/homes.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/warps.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/faction-create.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/faction-invite.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/faction.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/pvp.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/bounties.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/mail-send.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/mail-read.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/trade.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/vein-mining.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/achievements.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/settings.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/sidebar-settings.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://allforonesmp.com/images/guide/report.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://allforonesmp.com/rules/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/skin/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/social/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://allforonesmp.com/gallery/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.6</priority>
     <image:image>
       <image:loc>https://allforonesmp.com/images/gallery/allforone-smp-city-night-2.webp</image:loc>
@@ -96,7 +204,7 @@
   </url>
   <url>
     <loc>https://allforonesmp.com/info/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
