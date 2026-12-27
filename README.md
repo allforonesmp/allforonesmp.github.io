@@ -1,2 +1,2 @@
 # allforonesmp.github.io
-Website for AllForOne SMP, a whitelisted Minecraft Java Edition survival server. Not affiliated with One For All SMP.
+Website for AllForOne SMP, a premium offline mode Minecraft Java Edition survival server with a whitelist.
