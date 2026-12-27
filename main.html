@@ -151,7 +151,6 @@
             }
 
             body,
-            .carousel-wrapper,
             .card,
             .status-pill,
             .agree-gate,
@@ -362,219 +361,318 @@
                 margin-bottom: 3rem;
             }
 
-            /* ── NEWS CAROUSEL ── */
+            /* ── NEWS ── */
             .news-section {
-                margin-bottom: 3rem;
+                margin-bottom: 3.5rem;
             }
-            .carousel-wrapper {
-                position: relative;
-                background: var(--white);
-                border-radius: 20px;
-                box-shadow: var(--shadow-lg);
-                border: 1px solid var(--border-color);
-                overflow: hidden;
-            }
-            .news-section .carousel-wrapper {
-                background: none;
-                border: none;
-                border-radius: 0;
-                box-shadow: none;
-                overflow: visible;
-            }
-            .news-section .carousel-track-container {
-                overflow: hidden;
-                border-radius: 0;
-                padding: 0.75rem 0 1rem;
-                touch-action: pan-y;
-            }
-            .carousel-track {
+            .news-layout {
                 display: grid;
-                grid-template-rows: auto;
-                transform: none;
-                transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+                grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+                gap: 2.25rem;
+                align-items: start;
             }
-            .carousel-slide {
-                grid-area: 1 / 1;
-                justify-self: center;
-                align-self: start;
-                width: var(--card-w, min(560px, 88%));
+            .news-story,
+            .news-rail {
+                min-width: 0;
+            }
+            .news-layout.is-single {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .news-media {
+                margin-bottom: 1.25rem;
+            }
+            .news-track {
                 display: flex;
-                flex-direction: column;
-                background: var(--surface);
-                border: 1px solid var(--line);
-                border-radius: 16px;
-                overflow: hidden;
-                cursor: pointer;
-                transform: translateX(calc(var(--offset, 0) * 88%)) scale(var(--scale, 1));
-                opacity: var(--fade, 1);
-                z-index: var(--layer, 1);
-                transition:
-                    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                    box-shadow 0.7s ease;
-                will-change: transform, opacity;
-            }
-            .carousel-slide.is-active {
-                cursor: default;
-                box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-            }
-            .carousel-slide.is-hidden {
-                visibility: hidden;
-                pointer-events: none;
-                transition:
-                    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                    visibility 0s linear 0.7s;
-            }
-            .carousel-slide:not(.is-active) .carousel-media,
-            .carousel-slide:not(.is-active) .carousel-info a {
-                pointer-events: none;
-            }
-            .carousel-media {
-                width: 100%;
-                height: 100%;
-                aspect-ratio: auto;
-                object-fit: cover;
-                background: var(--lighter-blue);
-                display: block;
-            }
-            img.carousel-media {
-                object-fit: contain;
+                overflow-x: auto;
+                overscroll-behavior-x: contain;
+                scroll-snap-type: x mandatory;
+                scrollbar-width: none;
+                border-radius: var(--radius);
                 background: var(--well);
             }
-            .carousel-media-empty {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                background: var(--well);
+            .news-track::-webkit-scrollbar {
+                display: none;
             }
-            .carousel-media-empty img {
-                width: 96px;
-                height: 96px;
-                opacity: 0.35;
-            }
-            .carousel-media-count {
-                position: absolute;
-                top: 1rem;
-                right: 1rem;
-                background: rgba(26, 35, 50, 0.55);
-                color: white;
-                font-size: 0.78rem;
-                font-weight: 600;
-                padding: 0.3rem 0.65rem;
-                border-radius: 20px;
-                z-index: 2;
-                pointer-events: none;
-            }
-            .carousel-media-wrap {
+            .news-frame {
                 position: relative;
-                flex: 0 0 auto;
-                height: var(--media-h, auto);
+                flex: 0 0 100%;
                 aspect-ratio: 16 / 9;
+                overflow: hidden;
+                scroll-snap-align: start;
+                scroll-snap-stop: always;
+                background: var(--well);
             }
-            .carousel-media-wrap > .carousel-media-empty {
-                height: 100%;
-            }
-            .carousel-slide .carousel-info {
-                flex: 1 1 auto;
-            }
-            .carousel-wrapper.is-row .carousel-slide {
-                flex-direction: row;
-                min-height: var(--card-h, 0);
-            }
-            .carousel-wrapper.is-row .carousel-media-wrap {
-                width: 56%;
-                height: auto;
-                aspect-ratio: auto;
-            }
-            .carousel-wrapper.is-row .carousel-media-wrap > .carousel-media {
+            .news-frame > :is(img, video, iframe) {
                 position: absolute;
                 inset: 0;
+                width: 100%;
+                height: 100%;
+                border: 0;
+                object-fit: cover;
             }
-            .carousel-wrapper.is-row .carousel-info {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                padding: 1.25rem 1.4rem;
+            .news-frame > video,
+            .news-frame.is-odd > .news-img {
+                object-fit: contain;
             }
-            .carousel-wrapper.is-row .carousel-info h3 {
-                font-size: 1.3rem;
+            .news-frame > .news-backdrop {
+                filter: blur(28px) brightness(0.55);
+                scale: 1.15;
             }
-            .carousel-wrapper.is-row .carousel-info p {
-                font-size: 0.97rem;
+            .news-fallback {
+                display: grid;
+                place-items: center;
+                position: absolute;
+                inset: 0;
+                background: var(--well);
             }
-            .carousel-info {
-                padding: 1rem 1.15rem 1.2rem;
+            .news-fallback img {
+                width: 40%;
+                max-width: 88px;
+                height: auto;
+                opacity: 0.4;
             }
-            .carousel-info h3 {
-                font-size: 1.12rem;
-                line-height: 1.3;
-                color: var(--text-dark);
-                margin-bottom: 0.45rem;
-            }
-            .carousel-info p {
-                color: var(--text-medium);
-                font-size: 0.92rem;
-                line-height: 1.55;
-                white-space: pre-wrap;
-                word-break: break-word;
-            }
-            .carousel-info p a {
-                color: var(--primary-blue);
-                font-weight: 600;
-                text-decoration: underline;
-                text-underline-offset: 2px;
-            }
-            .carousel-controls {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 1rem;
-                padding: 0.25rem 1rem 0;
-                border-top: none;
-            }
-            .carousel-btn {
-                background: var(--primary-blue);
-                color: white;
-                border: none;
-                border-radius: 50%;
-                width: 42px;
-                height: 42px;
-                font-size: 1.2rem;
+            .news-play {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                width: 100%;
+                border: 0;
+                background: rgba(8, 13, 25, 0.25);
                 cursor: pointer;
-                transition: all 0.2s ease;
+            }
+            .news-play:focus-visible {
+                outline-offset: -4px;
+            }
+            .news-play span {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.6rem;
+                min-height: 52px;
+                padding: 0 1.4rem 0 1.1rem;
+                border-radius: 10px;
+                background: var(--accent);
+                color: var(--on-accent);
+                font-size: 1.05rem;
+                font-weight: 600;
+                transition: background-color 0.16s ease;
+            }
+            .news-play:hover span {
+                background: var(--accent-hover);
+            }
+            .news-section svg {
+                width: 22px;
+                height: 22px;
+                flex: none;
+            }
+            .news-media-bar {
                 display: flex;
                 align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
+                justify-content: space-between;
+                gap: 1rem;
+                margin-top: 0.6rem;
+                color: var(--body);
             }
-            .carousel-btn:hover {
-                background: var(--dark-blue);
-                transform: scale(1.08);
-            }
-            .carousel-dots {
+            .news-media-bar > div {
                 display: flex;
                 gap: 0.5rem;
-                flex-wrap: wrap;
-                justify-content: center;
             }
-            .carousel-dot {
-                width: 10px;
-                height: 10px;
-                border-radius: 50%;
-                background: var(--border-color);
-                border: none;
+            .news-step {
+                display: grid;
+                place-items: center;
+                width: 48px;
+                height: 44px;
+                border: 1px solid var(--line-strong);
+                border-radius: 10px;
+                background: none;
+                color: var(--heading);
                 cursor: pointer;
-                transition: background 0.2s;
+                transition:
+                    background-color 0.16s ease,
+                    border-color 0.16s ease;
             }
-            .carousel-dot.active {
-                background: var(--primary-blue);
+            .news-step:hover:not(:disabled) {
+                border-color: var(--accent);
+                background: var(--accent-tint);
             }
-            .news-empty {
-                padding: 4rem 2rem;
-                text-align: center;
-                color: var(--text-light);
-                font-size: 1.1rem;
+            .news-step:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
+            .news-title {
+                max-width: 36ch;
+                font-size: 2rem;
+                line-height: 1.15;
+                overflow-wrap: anywhere;
+            }
+            .news-date {
+                display: block;
+                margin-top: 0.4rem;
+                color: var(--body);
+                font-size: 0.95rem;
+            }
+            .news-text {
+                max-width: 68ch;
+                margin-top: 0.85rem;
+                color: var(--body);
+                font-size: 1.08rem;
+                line-height: 1.65;
+                white-space: pre-wrap;
+                overflow-wrap: anywhere;
+            }
+            .news-text.is-clamped {
+                max-height: 9.9em;
+                overflow: hidden;
+            }
+            .news-text.is-clamped.is-cut {
+                -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+                mask-image: linear-gradient(to bottom, #000 55%, transparent);
+            }
+            .news-text a {
+                color: var(--accent-text);
+                font-weight: 600;
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .news-toggle {
+                min-height: 44px;
+                border: 0;
+                background: none;
+                color: var(--accent-text);
+                font-size: 1.05rem;
+                font-weight: 600;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                cursor: pointer;
+            }
+            .news-rail {
+                display: grid;
+                gap: 0.35rem;
+                list-style: none;
+            }
+            .news-pick {
+                display: grid;
+                grid-template-columns: 124px minmax(0, 1fr);
+                gap: 0.9rem;
+                align-items: center;
+                width: 100%;
+                padding: 0.5rem;
+                border: 0;
+                border-radius: var(--radius);
+                background: none;
+                color: var(--body);
+                text-align: left;
+                cursor: pointer;
+                transition: background-color 0.16s ease;
+            }
+            .news-pick:hover {
+                background: var(--surface);
+            }
+            .news-pick[aria-current="true"] {
+                background: var(--surface);
+            }
+            .news-pick .news-frame {
+                display: block;
+                border-radius: 4px;
+            }
+            .news-pick[aria-current="true"] .news-frame {
+                outline: 3px solid var(--heading);
+                outline-offset: 1px;
+            }
+            .news-pick b {
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                -webkit-line-clamp: 2;
+                overflow: hidden;
+                color: var(--heading);
+                font-size: 1rem;
+                font-weight: 600;
+                line-height: 1.3;
+                overflow-wrap: anywhere;
+            }
+            .news-pick small {
+                display: block;
+                margin-top: 0.2rem;
+                font-size: 0.88rem;
+            }
+            .news-more {
+                width: 100%;
+                margin-top: 0.75rem;
+                background: none;
+                font-size: 1rem;
+                cursor: pointer;
+            }
+            .news-message {
+                max-width: 60ch;
+                font-size: 1.08rem;
+            }
+            .news-message a {
+                color: var(--accent-text);
+                font-weight: 600;
+                text-underline-offset: 3px;
+            }
+            .news-section [hidden] {
+                display: none;
+            }
+
+            @media (min-width: 900px) {
+                .news-story:not(.is-current) {
+                    display: none;
+                }
+                .news-side {
+                    position: sticky;
+                    top: 1.25rem;
+                }
+                .news-layout.is-single .news-side {
+                    display: none;
+                }
+                .news-layout.is-single .news-story.has-media {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+                    gap: 2.25rem;
+                    align-items: center;
+                }
+            }
+
+            @media (max-width: 899px) {
+                .news-layout {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 1.5rem;
+                }
+                .news-stories {
+                    display: grid;
+                    gap: 2.75rem;
+                }
+                .news-rail {
+                    display: none;
+                }
+                .news-title {
+                    font-size: clamp(1.45rem, 1.1rem + 1.6vw, 1.9rem);
+                }
+                .news-media {
+                    margin-bottom: 1rem;
+                }
+            }
+
+            @media (max-width: 599px) {
+                .news-track {
+                    margin-inline: -1.25rem;
+                    border-radius: 0;
+                }
+            }
+            @media (max-width: 480px) {
+                .news-track {
+                    margin-inline: -0.85rem;
+                }
+            }
+
+            @media (min-width: 600px) and (max-width: 899px) and (max-height: 520px) {
+                .news-story.has-media {
+                    display: grid;
+                    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+                    gap: 1.5rem;
+                    align-items: start;
+                }
             }
 
             /* ── JOIN SECTION ── */
@@ -1199,11 +1297,6 @@
                 .hero-actions > a {
                     flex: 1 1 auto;
                 }
-                .carousel-btn {
-                    width: 38px;
-                    height: 38px;
-                    font-size: 1.05rem;
-                }
                 .play-now-btn {
                     width: 100%;
                     padding: 0.9rem 1.5rem;
@@ -1340,21 +1433,17 @@
                 </ul>
             </section>
 
-            <section class="news-section">
-                <h2 class="section-title">Latest News</h2>
-                <div class="carousel-wrapper" id="newsCarouselWrapper">
-                    <div id="newsLoadingSpinner"><div class="spinner"></div></div>
-                    <div id="newsCarouselInner" style="display: none">
-                        <div class="carousel-track-container">
-                            <div class="carousel-track" id="carouselTrack"></div>
-                        </div>
-                        <div class="carousel-controls">
-                            <button class="carousel-btn" aria-label="Previous news" onclick="carouselPrev()">&#8592;</button>
-                            <div class="carousel-dots" id="carouselDots"></div>
-                            <button class="carousel-btn" aria-label="Next news" onclick="carouselNext()">&#8594;</button>
-                        </div>
+            <section class="news-section" aria-labelledby="newsHeading">
+                <h2 class="section-title" id="newsHeading">Latest news</h2>
+                <div id="newsLoading"><div class="spinner"></div></div>
+                <p class="news-message" id="newsEmpty" hidden>There's no news right now. You can also follow announcements on <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener noreferrer">our Discord</a>.</p>
+                <p class="news-message" id="newsFailed" hidden>The news didn't load. This page keeps trying by itself, or you can read announcements on <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener noreferrer">our Discord</a>.</p>
+                <div class="news-layout" id="newsLayout" hidden>
+                    <div class="news-stories" id="newsStories"></div>
+                    <div class="news-side">
+                        <ul class="news-rail" id="newsRail" aria-label="All news"></ul>
+                        <button type="button" class="feature-btn news-more" id="newsMore">Show older news</button>
                     </div>
-                    <div id="newsEmpty" class="news-empty" style="display: none">No news yet – check back soon!</div>
                 </div>
             </section>
 
@@ -1605,49 +1694,17 @@
             }
 
             
-            const NEWS_QUEUE_KEY = "afo_news_queue";
-            let carouselIndex = 0;
-            let slides = [];
+            const NEWS_PAGE_SIZE = 5;
+            const NEWS_ICONS = {
+                play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+                prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+                next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'
+            };
             let newsItems = [];
-
-            function pickStartStoryId(items) {
-                if (items.length === 0) return null;
-                if (items.length === 1) return items[0].id;
-
-                const ids = items.map((i) => i.id);
-
-                let queue = [];
-                try {
-                    const stored = localStorage.getItem(NEWS_QUEUE_KEY);
-                    if (stored) queue = JSON.parse(stored).filter((id) => ids.includes(id));
-                } catch (_) {}
-
-                if (queue.length === 0) {
-                    let lastShown = null;
-                    try {
-                        lastShown = localStorage.getItem(NEWS_QUEUE_KEY + "_last");
-                    } catch (_) {}
-
-                    const shuffled = [...ids];
-                    for (let i = shuffled.length - 1; i > 0; i--) {
-                        const j = Math.floor(Math.random() * (i + 1));
-                        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-                    }
-                    if (shuffled.length > 1 && shuffled[0] === lastShown) {
-                        shuffled.push(shuffled.shift());
-                    }
-                    queue = shuffled;
-                }
-
-                const chosenId = queue.shift();
-
-                try {
-                    localStorage.setItem(NEWS_QUEUE_KEY, JSON.stringify(queue));
-                    localStorage.setItem(NEWS_QUEUE_KEY + "_last", chosenId);
-                } catch (_) {}
-
-                return chosenId;
-            }
+            let newsSignature = "";
+            let newsVisible = NEWS_PAGE_SIZE;
+            let newsCurrentId = null;
+            const newsExpanded = new Set();
 
             window.copyServerIp = function () {
                 const text = document.getElementById("serverIpValue").textContent.trim();
@@ -1664,21 +1721,27 @@
                 });
             };
 
-            function loadNews() {
-                window.AFO.watch("news", (docs) => {
-                    if (!docs) {
-                        if (!newsItems.length) {
-                            document.getElementById("newsLoadingSpinner").style.display = "none";
-                            document.getElementById("newsEmpty").style.display = "block";
-                        }
-                        return;
-                    }
-                    newsItems = docs;
-                    renderCarousel();
+            function showNewsState(id) {
+                ["newsLoading", "newsEmpty", "newsFailed", "newsLayout"].forEach((name) => {
+                    document.getElementById(name).hidden = name !== id;
                 });
             }
 
-            function toYouTubeEmbed(url) {
+            function loadNews() {
+                window.AFO.watch("news", (docs) => {
+                    if (!docs) {
+                        if (!newsItems.length) showNewsState("newsFailed");
+                        return;
+                    }
+                    const signature = JSON.stringify(docs);
+                    if (signature === newsSignature) return;
+                    newsSignature = signature;
+                    newsItems = docs.slice();
+                    renderNews();
+                });
+            }
+
+            function toYouTubeId(url) {
                 if (!url) return null;
                 const patterns = [
                     /youtu\.be\/([a-zA-Z0-9_-]+)/,
@@ -1688,7 +1751,7 @@
                 ];
                 for (const p of patterns) {
                     const m = url.match(p);
-                    if (m) return `https://www.youtube.com/embed/${m[1]}`;
+                    if (m) return m[1];
                 }
                 return null;
             }
@@ -1724,18 +1787,24 @@
                 return raw;
             }
 
-            function emptyMedia(wrap, el) {
-                const box = document.createElement("div");
-                box.className = "carousel-media carousel-media-empty";
-                const logo = document.createElement("img");
+            function newsEl(tag, className, text) {
+                const el = document.createElement(tag);
+                if (className) el.className = className;
+                if (text !== undefined) el.textContent = text;
+                return el;
+            }
+
+            function showNewsFallback(frame) {
+                frame.classList.remove("is-odd");
+                const box = newsEl("span", "news-fallback");
+                const logo = newsEl("img");
                 logo.src = "https://allforonesmp.com/images/logo.png";
                 logo.alt = "";
                 box.appendChild(logo);
-                if (el && el.parentNode === wrap) wrap.replaceChild(box, el);
-                else wrap.appendChild(box);
+                frame.replaceChildren(box);
             }
 
-            function attachMediaFallback(el, wrap, m) {
+            function attachMediaFallback(el, frame) {
                 let retried = false;
                 el.addEventListener("error", async function () {
                     const failed = el.currentSrc || el.src;
@@ -1750,317 +1819,297 @@
                     } else {
                         console.warn("[news] media failed to load:", failed);
                     }
-                    emptyMedia(wrap, el);
+                    showNewsFallback(frame);
                 });
             }
 
-            function buildSlideMedia(item) {
+            function addNewsImage(frame, url, alt, lazy) {
+                const img = newsEl("img", "news-img");
+                img.alt = alt;
+                img.decoding = "async";
+                if (lazy) img.loading = "lazy";
+                attachMediaFallback(img, frame);
+                img.addEventListener("load", () => {
+                    const ratio = img.naturalWidth / img.naturalHeight;
+                    if (frame.classList.contains("is-odd") || (ratio > 1.65 && ratio < 1.92)) return;
+                    frame.classList.add("is-odd");
+                    const backdrop = newsEl("img", "news-backdrop");
+                    backdrop.alt = "";
+                    backdrop.src = img.currentSrc || img.src;
+                    frame.prepend(backdrop);
+                });
+                img.src = url;
+                frame.appendChild(img);
+            }
+
+            function addYouTubePoster(frame, id, lazy) {
+                const img = newsEl("img");
+                img.alt = "";
+                img.decoding = "async";
+                if (lazy) img.loading = "lazy";
+                const small = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+                const large = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+                const useSmall = () => {
+                    if (img.src !== small) img.src = small;
+                };
+                img.addEventListener("error", useSmall);
+                img.addEventListener("load", () => {
+                    if (img.src === large && img.naturalWidth <= 120) useSmall();
+                });
+                img.src = large;
+                frame.appendChild(img);
+            }
+
+            function fillYouTubeFrame(frame, id, title, lazy) {
+                frame.replaceChildren();
+                addYouTubePoster(frame, id, lazy);
+                const play = newsEl("button", "news-play");
+                play.type = "button";
+                play.setAttribute("aria-label", `Play video: ${title}`);
+                play.innerHTML = `<span>${NEWS_ICONS.play}Play video</span>`;
+                play.addEventListener("click", () => {
+                    const iframe = newsEl("iframe");
+                    iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+                    iframe.title = title;
+                    iframe.allow =
+                        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.allowFullscreen = true;
+                    frame.replaceChildren(iframe);
+                    iframe.focus();
+                });
+                frame.appendChild(play);
+                frame.stopMedia = () => {
+                    if (frame.querySelector("iframe")) fillYouTubeFrame(frame, id, title, lazy);
+                };
+            }
+
+            function newsMediaList(item) {
                 const media = Array.isArray(item.media) ? item.media : [];
-                if (media.length === 0) {
-                    if (item.imageUrl) return [{ type: "image", url: item.imageUrl }];
-                    return [{ type: "image", url: null }];
+                const list = media.length ? media : [{ type: "image", url: item.imageUrl }];
+                return list.filter((m) => m && resolveMediaUrl(m));
+            }
+
+            function buildNewsFrame(m, title, label, lazy) {
+                const frame = newsEl("div", "news-frame");
+                const url = resolveMediaUrl(m);
+                const youTubeId = m.type === "video-link" ? toYouTubeId(m.url) : null;
+                if (youTubeId) {
+                    fillYouTubeFrame(frame, youTubeId, title, lazy);
+                } else if (m.type === "video-link") {
+                    const link = newsEl("a", "news-play");
+                    link.href = url;
+                    link.target = "_blank";
+                    link.rel = "noopener noreferrer";
+                    link.innerHTML = `<span>${NEWS_ICONS.play}Watch video</span>`;
+                    frame.appendChild(link);
+                } else if (m.type === "video-file") {
+                    const video = newsEl("video");
+                    video.controls = true;
+                    video.playsInline = true;
+                    video.preload = "metadata";
+                    video.setAttribute("aria-label", title);
+                    attachMediaFallback(video, frame);
+                    video.src = url;
+                    frame.stopMedia = () => video.pause();
+                    frame.appendChild(video);
+                } else {
+                    addNewsImage(frame, url, label, lazy);
                 }
+                return frame;
+            }
+
+            function buildNewsMedia(list, title, lazy) {
+                const media = newsEl("div", "news-media");
+                const track = newsEl("div", "news-track");
+                const frames = list.map((m, i) =>
+                    buildNewsFrame(m, title, list.length > 1 ? `${title}, ${i + 1} of ${list.length}` : title, lazy || i > 0)
+                );
+                track.append(...frames);
+                media.appendChild(track);
+                if (frames.length < 2) return media;
+
+                const bar = newsEl("div", "news-media-bar");
+                const count = newsEl("span", "", `1 of ${frames.length}`);
+                count.setAttribute("aria-live", "polite");
+                const steps = newsEl("div");
+                const prev = newsEl("button", "news-step");
+                const next = newsEl("button", "news-step");
+                prev.type = next.type = "button";
+                prev.setAttribute("aria-label", "Previous picture or video");
+                next.setAttribute("aria-label", "Next picture or video");
+                prev.innerHTML = NEWS_ICONS.prev;
+                next.innerHTML = NEWS_ICONS.next;
+                prev.disabled = true;
+                let index = 0;
+                const go = (to) =>
+                    track.scrollTo({ left: to * track.clientWidth, behavior: newsReduceMotion.matches ? "auto" : "smooth" });
+                prev.addEventListener("click", () => go(index - 1));
+                next.addEventListener("click", () => go(index + 1));
+                track.addEventListener(
+                    "scroll",
+                    () => {
+                        if (!track.clientWidth) return;
+                        const now = Math.min(frames.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+                        if (now === index) return;
+                        if (frames[index].stopMedia) frames[index].stopMedia();
+                        index = now;
+                        count.textContent = `${index + 1} of ${frames.length}`;
+                        prev.disabled = index === 0;
+                        next.disabled = index === frames.length - 1;
+                    },
+                    { passive: true }
+                );
+                steps.append(prev, next);
+                bar.append(count, steps);
+                media.appendChild(bar);
                 return media;
             }
 
-            function renderCarousel() {
-                const spinner = document.getElementById("newsLoadingSpinner");
-                const inner = document.getElementById("newsCarouselInner");
-                const empty = document.getElementById("newsEmpty");
-                const track = document.getElementById("carouselTrack");
-                const dots = document.getElementById("carouselDots");
+            const newsReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const newsTextObserver =
+                "ResizeObserver" in window
+                    ? new ResizeObserver((entries) => entries.forEach((entry) => updateNewsToggle(entry.target)))
+                    : null;
 
-                spinner.style.display = "none";
+            function updateNewsToggle(text) {
+                if (!text.clientHeight || !text.classList.contains("is-clamped")) return;
+                const cut = text.scrollHeight > text.clientHeight + 2;
+                text.classList.toggle("is-cut", cut);
+                text.nextElementSibling.hidden = !cut;
+            }
 
-                if (newsItems.length === 0) {
-                    inner.style.display = "none";
-                    empty.style.display = "block";
+            function newsDate(item) {
+                const date = new Date(item.createdAt || NaN);
+                if (isNaN(date)) return null;
+                return {
+                    iso: date.toISOString(),
+                    text: date.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" })
+                };
+            }
+
+            function buildNewsStory(item, i) {
+                const title = item.title || "Untitled";
+                const story = newsEl("article", "news-story");
+                story.dataset.newsId = item.id;
+                const list = newsMediaList(item);
+                if (list.length) {
+                    story.classList.add("has-media");
+                    story.appendChild(buildNewsMedia(list, title, i > 0));
+                }
+                const body = newsEl("div", "news-body");
+                body.appendChild(newsEl("h3", "news-title", title));
+                const date = newsDate(item);
+                if (date) {
+                    const time = newsEl("time", "news-date", date.text);
+                    time.dateTime = date.iso;
+                    body.appendChild(time);
+                }
+                if (item.description) {
+                    const text = newsEl("p", "news-text");
+                    text.innerHTML = linkify(item.description);
+                    const toggle = newsEl("button", "news-toggle");
+                    toggle.type = "button";
+                    const setOpen = (open) => {
+                        text.classList.toggle("is-clamped", !open);
+                        toggle.textContent = open ? "Show less" : "Read more";
+                        toggle.setAttribute("aria-expanded", String(open));
+                    };
+                    const open = newsExpanded.has(item.id);
+                    setOpen(open);
+                    toggle.hidden = !open;
+                    toggle.addEventListener("click", () => {
+                        const opening = !newsExpanded.has(item.id);
+                        if (opening) newsExpanded.add(item.id);
+                        else newsExpanded.delete(item.id);
+                        setOpen(opening);
+                        if (!opening) story.scrollIntoView({ block: "nearest" });
+                    });
+                    body.append(text, toggle);
+                    if (newsTextObserver) newsTextObserver.observe(text);
+                    else setOpen(true);
+                }
+                story.appendChild(body);
+                return story;
+            }
+
+            function buildNewsPick(item) {
+                const row = newsEl("li");
+                const pick = newsEl("button", "news-pick");
+                pick.type = "button";
+                pick.dataset.newsId = item.id;
+                const thumb = newsEl("span", "news-frame");
+                const list = newsMediaList(item);
+                const m = list.find((x) => x.type === "image") || list[0];
+                const youTubeId = m && m.type === "video-link" ? toYouTubeId(m.url) : null;
+                if (youTubeId) addYouTubePoster(thumb, youTubeId, true);
+                else if (m && m.type === "image") addNewsImage(thumb, resolveMediaUrl(m), "", true);
+                else showNewsFallback(thumb);
+                const label = newsEl("span");
+                label.appendChild(newsEl("b", "", item.title || "Untitled"));
+                const date = newsDate(item);
+                if (date) label.appendChild(newsEl("small", "", date.text));
+                pick.append(thumb, label);
+                pick.addEventListener("click", () => {
+                    selectNews(item.id);
+                    document.getElementById("newsStories").scrollIntoView({ block: "nearest" });
+                });
+                row.appendChild(pick);
+                return row;
+            }
+
+            function selectNews(id) {
+                newsCurrentId = id;
+                document.querySelectorAll("#newsStories .news-story").forEach((story) => {
+                    const current = story.dataset.newsId === String(id);
+                    if (!current && story.classList.contains("is-current")) {
+                        story.querySelectorAll(".news-frame").forEach((frame) => frame.stopMedia && frame.stopMedia());
+                    }
+                    story.classList.toggle("is-current", current);
+                });
+                document.querySelectorAll("#newsRail .news-pick").forEach((pick) => {
+                    pick.setAttribute("aria-current", String(pick.dataset.newsId === String(id)));
+                });
+            }
+
+            function appendNews(from, to) {
+                const stories = document.getElementById("newsStories");
+                const rail = document.getElementById("newsRail");
+                newsItems.slice(from, to).forEach((item, i) => {
+                    stories.appendChild(buildNewsStory(item, from + i));
+                    rail.appendChild(buildNewsPick(item));
+                });
+                document.getElementById("newsMore").hidden = newsVisible >= newsItems.length;
+            }
+
+            function renderNews() {
+                if (newsTextObserver) newsTextObserver.disconnect();
+                document.getElementById("newsStories").replaceChildren();
+                document.getElementById("newsRail").replaceChildren();
+                if (!newsItems.length) {
+                    showNewsState("newsEmpty");
                     return;
                 }
-                inner.style.display = "block";
-                empty.style.display = "none";
-                track.innerHTML = "";
-                dots.innerHTML = "";
-
-                slides = [];
-                newsItems.forEach((item) => {
-                    const mediaList = buildSlideMedia(item);
-                    mediaList.forEach((m, mIdx) => {
-                        slides.push({
-                            newsId: item.id,
-                            title: item.title || "Untitled",
-                            description: item.description || "",
-                            media: m,
-                            mediaIndex: mIdx,
-                            mediaCount: mediaList.length
-                        });
-                    });
-                });
-
-                slides.forEach((slide) => {
-                    const el = document.createElement("div");
-                    el.className = "carousel-slide";
-
-                    const wrap = document.createElement("div");
-                    wrap.className = "carousel-media-wrap";
-
-                    const mediaUrl = resolveMediaUrl(slide.media);
-                    if (slide.media.type === "video-file" && mediaUrl) {
-                        const video = document.createElement("video");
-                        video.className = "carousel-media";
-                        attachMediaFallback(video, wrap, slide.media);
-                        video.src = mediaUrl;
-                        video.controls = true;
-                        video.playsInline = true;
-                        video.preload = "metadata";
-                        wrap.appendChild(video);
-                    } else if (slide.media.type === "video-link" && slide.media.url) {
-                        const embedUrl = toYouTubeEmbed(slide.media.url);
-                        if (embedUrl) {
-                            const iframe = document.createElement("iframe");
-                            iframe.className = "carousel-media";
-                            iframe.src = embedUrl;
-                            iframe.style.border = "0";
-                            iframe.allow =
-                                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-                            iframe.allowFullscreen = true;
-                            wrap.appendChild(iframe);
-                        } else {
-                            const a = document.createElement("a");
-                            a.className = "carousel-media";
-                            a.href = slide.media.url;
-                            a.target = "_blank";
-                            a.rel = "noopener noreferrer";
-                            a.style.display = "flex";
-                            a.style.alignItems = "center";
-                            a.style.justifyContent = "center";
-                            a.style.background = "var(--light-blue)";
-                            a.style.color = "var(--primary-blue)";
-                            a.style.fontWeight = "600";
-                            a.textContent = "Watch video";
-                            wrap.appendChild(a);
-                        }
-                    } else if (mediaUrl) {
-                        const img = document.createElement("img");
-                        img.className = "carousel-media";
-                        img.alt = slide.title;
-                        img.decoding = "async";
-                        attachMediaFallback(img, wrap, slide.media);
-                        img.src = mediaUrl;
-                        wrap.appendChild(img);
-                    } else {
-                        emptyMedia(wrap);
-                    }
-
-                    if (slide.mediaCount > 1) {
-                        const badge = document.createElement("div");
-                        badge.className = "carousel-media-count";
-                        badge.textContent = `${slide.mediaIndex + 1} / ${slide.mediaCount}`;
-                        wrap.appendChild(badge);
-                    }
-
-                    el.appendChild(wrap);
-
-                    const info = document.createElement("div");
-                    info.className = "carousel-info";
-                    info.innerHTML = `<h3>${escapeHtml(slide.title)}</h3><p>${linkify(slide.description)}</p>`;
-                    el.appendChild(info);
-
-                    track.appendChild(el);
-                });
-
-                slides.forEach((_, i) => {
-                    const dot = document.createElement("button");
-                    dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-                    dot.setAttribute("aria-label", `Show news ${i + 1} of ${slides.length}`);
-                    dot.onclick = () => userMove(i);
-                    dots.appendChild(dot);
-                });
-
-                let startIdx = -1;
-                if (currentSlideKey) {
-                    startIdx = slides.findIndex(
-                        (s) => s.newsId === currentSlideKey.newsId && s.mediaIndex === currentSlideKey.mediaIndex
-                    );
-                    if (startIdx === -1) startIdx = slides.findIndex((s) => s.newsId === currentSlideKey.newsId);
-                }
-                if (startIdx === -1) {
-                    const startStoryId = pickStartStoryId(newsItems);
-                    startIdx = Math.max(
-                        0,
-                        slides.findIndex((s) => s.newsId === startStoryId)
-                    );
-                }
-                fitCarousel();
-                goToSlide(startIdx);
-                startAutoCycle();
+                document.getElementById("newsLayout").classList.toggle("is-single", newsItems.length === 1);
+                appendNews(0, newsVisible);
+                const shown = newsItems.slice(0, newsVisible);
+                selectNews((shown.find((item) => item.id === newsCurrentId) || shown[0]).id);
+                showNewsState("newsLayout");
             }
 
-            let currentSlideKey = null;
-            function goToSlide(idx) {
-                if (slides.length === 0) return;
-                carouselIndex = (idx + slides.length) % slides.length;
-                currentSlideKey = { newsId: slides[carouselIndex].newsId, mediaIndex: slides[carouselIndex].mediaIndex };
-                layoutSlides();
-                document
-                    .querySelectorAll(".carousel-dot")
-                    .forEach((d, i) => d.classList.toggle("active", i === carouselIndex));
-            }
+            document.getElementById("newsMore").addEventListener("click", () => {
+                const from = newsVisible;
+                newsVisible += NEWS_PAGE_SIZE;
+                appendNews(from, newsVisible);
+                selectNews(newsCurrentId);
+                const wide = window.matchMedia("(min-width: 900px)").matches;
+                const first = wide
+                    ? document.querySelectorAll("#newsRail .news-pick")[from]
+                    : document.querySelectorAll("#newsStories .news-title")[from];
+                if (!first) return;
+                if (!wide) first.tabIndex = -1;
+                first.focus({ preventScroll: true });
+            });
 
-            function fitCarousel() {
-                const wrapper = document.getElementById("newsCarouselWrapper");
-                const container = wrapper && wrapper.querySelector(".carousel-track-container");
-                if (!container || !container.clientWidth) return;
-                const vw = container.clientWidth;
-                const vh = window.innerHeight;
-                const title = document.querySelector(".news-section .section-title");
-                const controls = wrapper.querySelector(".carousel-controls");
-                const titleH = title ? title.offsetHeight + 24 : 0;
-                const controlsH = controls ? controls.offsetHeight : 56;
-                const avail = Math.max(240, vh - titleH - controlsH - 48);
-                const st = wrapper.style;
-
-                const infos = () => wrapper.querySelectorAll(".carousel-slide .carousel-info");
-                const tallestInfo = () => {
-                    let m = 0;
-                    infos().forEach((el) => (m = Math.max(m, el.scrollHeight)));
-                    return m;
-                };
-
-                const rowW = Math.min(vw * 0.82, 900);
-                const useRow = rowW >= 600 && vw / vh > 1.1;
-                if (useRow) {
-                    const cardH = Math.round(Math.max(220, Math.min(rowW * 0.44, avail)));
-                    wrapper.classList.add("is-row");
-                    st.setProperty("--card-w", Math.round(rowW) + "px");
-                    st.setProperty("--card-h", cardH + "px");
-                    st.removeProperty("--media-h");
-                } else {
-                    const cardW = Math.min(vw * 0.9, 620);
-                    wrapper.classList.remove("is-row");
-                    st.setProperty("--card-w", Math.round(cardW) + "px");
-                    st.removeProperty("--card-h");
-                    const infoH = tallestInfo();
-                    const fullMedia = (cardW * 9) / 16;
-                    const mediaH = Math.round(Math.max(110, Math.min(fullMedia, avail - infoH)));
-                    st.setProperty("--media-h", mediaH + "px");
-                }
-                if (slides.length) layoutSlides();
-            }
-
-            (function watchCarouselSize() {
-                let t = null;
-                const run = () => {
-                    clearTimeout(t);
-                    t = setTimeout(fitCarousel, 120);
-                };
-                window.addEventListener("resize", run);
-                window.addEventListener("orientationchange", run);
-                if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
-                if (window.visualViewport) window.visualViewport.addEventListener("resize", run);
-            })();
-
-            function layoutSlides() {
-                const els = document.querySelectorAll("#carouselTrack .carousel-slide");
-                const n = els.length;
-                els.forEach((el, i) => {
-                    let o = i - carouselIndex;
-                    if (n > 2) {
-                        if (o > n / 2) o -= n;
-                        if (o < -n / 2) o += n;
-                    }
-                    const d = Math.abs(o);
-                    const shown = d <= 1;
-                    const step = d <= 1 ? o : Math.sign(o) * 1.6;
-                    el.style.setProperty("--offset", step);
-                    el.style.setProperty("--scale", d === 0 ? 1 : 0.84);
-                    el.style.setProperty("--fade", d === 0 ? 1 : shown ? 0.45 : 0);
-                    el.style.setProperty("--layer", 10 - Math.min(d, 9));
-                    el.classList.toggle("is-active", d === 0);
-                    el.classList.toggle("is-hidden", !shown);
-                    el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
-                    if (d !== 0) {
-                        const v = el.querySelector("video");
-                        if (v && !v.paused) v.pause();
-                    }
-                });
-                const track = document.getElementById("carouselTrack");
-                const active = track.querySelector(".carousel-slide.is-active");
-                if (active) track.style.height = active.offsetHeight + "px";
-            }
-
-            function userMove(idx) {
-                stopAutoCycle();
-                goToSlide(idx);
-            }
-
-            window.carouselPrev = () => userMove(carouselIndex - 1);
-            window.carouselNext = () => userMove(carouselIndex + 1);
-
-            let autoCycleTimer = null;
-            let autoCycleStopped = false;
-            let carouselHovered = false;
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            function stopAutoCycle() {
-                autoCycleStopped = true;
-                clearInterval(autoCycleTimer);
-                autoCycleTimer = null;
-            }
-
-            function startAutoCycle() {
-                if (autoCycleTimer || autoCycleStopped || reduceMotion) return;
-                autoCycleTimer = setInterval(() => {
-                    if (slides.length < 2 || carouselHovered || document.hidden) return;
-                    const active = document.querySelector("#carouselTrack .carousel-slide.is-active");
-                    if (active && active.querySelector("video, iframe")) return;
-                    goToSlide(carouselIndex + 1);
-                }, 6000);
-            }
-
-            (function setupCarouselInput() {
-                const track = document.getElementById("carouselTrack");
-                const container = track.parentElement;
-                track.addEventListener("click", (e) => {
-                    const slide = e.target.closest(".carousel-slide");
-                    if (!slide || slide.classList.contains("is-active")) return;
-                    const idx = Array.prototype.indexOf.call(track.children, slide);
-                    if (idx >= 0) userMove(idx);
-                });
-                container.addEventListener("mouseenter", () => (carouselHovered = true));
-                container.addEventListener("mouseleave", () => (carouselHovered = false));
-                container.addEventListener("focusin", () => (carouselHovered = true));
-                container.addEventListener("focusout", () => (carouselHovered = false));
-                let startX = null;
-                let startY = null;
-                container.addEventListener(
-                    "touchstart",
-                    (e) => {
-                        startX = e.touches[0].clientX;
-                        startY = e.touches[0].clientY;
-                    },
-                    { passive: true }
-                );
-                container.addEventListener(
-                    "touchend",
-                    (e) => {
-                        if (startX === null) return;
-                        const dx = e.changedTouches[0].clientX - startX;
-                        const dy = e.changedTouches[0].clientY - startY;
-                        startX = null;
-                        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-                            userMove(carouselIndex + (dx < 0 ? 1 : -1));
-                        }
-                    },
-                    { passive: true }
-                );
-                container.addEventListener("keydown", (e) => {
-                    if (e.key === "ArrowLeft") window.carouselPrev();
-                    if (e.key === "ArrowRight") window.carouselNext();
-                });
-            })();
-
-            
             let serverOnline = true;
             let countdownInterval = null;
 
