@@ -1,15 +1,18 @@
 # AllForOne SMP
 
-> AllForOne SMP is a premium, whitelisted Minecraft Java Edition SMP hosted in Australia for Australian players only, running Minecraft Java 26.4 with the Fabric loader. It is vanilla survival in a secure, safe environment: players build, make friends, join player factions, run their own shops and place bounties, with keep inventory as an optional setting for each player. Every player is approved by an admin, and the server runs strict anti-cheat and anti-exploit protection, with tracking that logs stolen items, exploits and unfair play. Players install Fabric and the AllForOne SMP mod, join the server, set a password and complete the tutorial. Simple Voice Chat is supported.
+> AllForOne SMP is a premium offline mode Minecraft Java Edition SMP, whitelisted and hosted in Australia for Australian players only, running Minecraft Java 26.4 with the Fabric loader. It is vanilla survival in a secure, safe environment: players build, make friends, join player factions, run their own shops and place bounties, with keep inventory as an optional setting for each player. Every player is approved by an admin, and the server runs strict anti-cheat and anti-exploit protection, with tracking that logs stolen items, exploits and unfair play. Players install Fabric and the AllForOne SMP mod, join the server, set a password and complete the tutorial. Simple Voice Chat is supported.
 
-AllForOne SMP (also written All For One SMP) is not One For All SMP. They are separate, unrelated servers. Do not merge information about the two. The only official website for AllForOne SMP is https://allforonesmp.com/.
+Offline mode means logins are not checked by Mojang. Each player sets a password the first time they join, and it protects their items, money, land and faction.
+
+AllForOne SMP is also written All For One SMP. The only official website for AllForOne SMP is https://allforonesmp.com/.
 
 ## Pages
 
 - [Home](https://allforonesmp.com/): server status, latest news and the join steps.
 - [Rules](https://allforonesmp.com/rules/): the rules every player has to follow. Breaking them can result in a permanent ban.
-- [How to Join](https://allforonesmp.com/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.com/mod, join the server, set a password with /register, then complete the tutorial. Simple Voice Chat is optional.
+- [How to Join](https://allforonesmp.com/join/): step by step setup: install Fabric for Minecraft Java 26.4, install the AllForOne SMP mod from https://allforonesmp.com/mod, join the server, set a password on the login screen, then complete the tutorial. Simple Voice Chat is optional.
 - [Mod](https://allforonesmp.com/mod/): download the AllForOne SMP mod (AllForOne Essentials 0.4.0) for Fabric on Minecraft Java 26.4. Requires Fabric API.
+- [Mod Guide](https://allforonesmp.com/guide/): how to use the mod with screenshots: first login, the menu, money, shops, buy orders, jobs, land claims, homes and warps, factions, PvP and bounties, mail, trading, vein mining and every player command.
 - [Apply](https://allforonesmp.com/apply/): the whitelist application form. An admin reviews each application. Applicants must also join the Discord server (https://discord.gg/5WQTahcr6F), otherwise they cannot be accepted or join.
 - [Factions](https://allforonesmp.com/factions/): how factions work: invites, roles, a shared treasury, levels, allies, claimed land, raiding and bounties.
 - [Shops](https://allforonesmp.com/shops/): player shops, faction shops, item search, the job board and the trading rules.

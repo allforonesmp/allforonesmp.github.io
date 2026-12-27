@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en-AU">
+    <head>
+        <script>
+            (function () {
+                if (window.top !== window) return;
+                if (navigator.webdriver || /bot|crawl|spider|slurp|google|bing|duckduck|yandex|baidu|facebookexternalhit|facebot|embedly|discord|slack|telegram|whatsapp|twitter|linkedin|pinterest|applebot|claude|anthropic|gpt|openai|perplexity|cohere|bytespider|ccbot|amazonbot|headless|lighthouse|preview|fetch|python|curl|wget|httpclient|axios|go-http|java\//i.test(navigator.userAgent || "")) return;
+                var p = location.pathname.replace(/\/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "");
+                if (p === "" || p === "/main") p = "/";
+                location.replace(p === "/" ? "/" + location.hash : "/?p=" + encodeURIComponent(p) + location.hash);
+            })();
+        </script>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <title>Mod Guide With Pictures | AllForOne SMP</title>
+        <meta name="description" content="How to use the AllForOne SMP mod, with pictures. Join, set your password, claim land, open a shop, start a faction and more." />
+        <link rel="canonical" href="https://allforonesmp.com/guide/" />
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AllForOne SMP", "item": "https://allforonesmp.com/"}, {"@type": "ListItem", "position": 2, "name": "Mod Guide", "item": "https://allforonesmp.com/guide/"}]}</script>
+        <meta property="og:site_name" content="AllForOne SMP" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://allforonesmp.com/guide/" />
+        <meta property="og:title" content="Mod Guide With Pictures | AllForOne SMP" />
+        <meta property="og:description" content="How to use the AllForOne SMP mod, with pictures. Join, set your password, claim land, open a shop, start a faction and more." />
+        <meta property="og:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="The AllForOne SMP city, a premium offline mode Minecraft SMP in Australia" />
+        <meta property="og:locale" content="en_AU" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Mod Guide With Pictures | AllForOne SMP" />
+        <meta name="twitter:description" content="How to use the AllForOne SMP mod, with pictures. Join, set your password, claim land, open a shop, start a faction and more." />
+        <meta name="twitter:image" content="https://allforonesmp.com/images/og-image.jpg" />
+        <link rel="icon" type="image/x-icon" href="https://allforonesmp.com/images/logo.png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@500;600&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Chakra+Petch:wght@600;700&display=swap"
+            rel="stylesheet" />
+
+        
+        <script>
+            (function () {
+                var STORAGE_KEY = "afo_theme_v2";
+                function getStored() {
+                    try { return localStorage.getItem(STORAGE_KEY); } catch (_) { return null; }
+                }
+                function setStored(v) {
+                    try { localStorage.setItem(STORAGE_KEY, v); } catch (_) {}
+                }
+                function apply(theme) {
+                    document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+                    var input = document.getElementById("themeToggleInput");
+                    if (input) input.checked = theme === "dark";
+                }
+                window.__setTheme = function (theme) {
+                    setStored(theme);
+                    apply(theme);
+                    try {
+                        if (window.parent && window.parent !== window) {
+                            window.parent.postMessage({ type: "afo-theme", theme: theme }, "*");
+                        }
+                    } catch (_) {}
+                };
+                apply(getStored() || "dark");
+                document.addEventListener("DOMContentLoaded", function () {
+                    apply(getStored() || "dark");
+                });
+                window.addEventListener("message", function (e) {
+                    if (e.data && e.data.type === "afo-theme") {
+                        setStored(e.data.theme);
+                        apply(e.data.theme);
+                    }
+                });
+            })();
+        </script>
+
+        <link rel="stylesheet" href="/css/refresh.css?v=6" />
+        <link rel="stylesheet" href="/css/guide.css?v=1" />
+        <script src="/js/motion.js?v=3"></script>
+    </head>
+
+    <body class="afo-page">
+        <div class="guide" data-no-reveal>
+            <header class="guide-top" data-no-reveal>
+                <h1>How to use the mod</h1>
+                <p>Pick what you want to do. The numbers on each picture match the steps under it.</p>
+                <input type="search" id="q" placeholder="Search the guide, like shop, home or password" aria-label="Search the guide" autocomplete="off" />
+            </header>
+            <nav class="picks" id="picks" aria-label="Topics" data-no-reveal><a class="pick" href="#first-join"><b>First time joining</b><span>Log in, set your password and pick your settings.</span></a><a class="pick" href="#menu"><b>The menu</b><span>Everything in the mod starts here.</span></a><a class="pick" href="#money"><b>Earning money</b><span>Daily rewards, selling items and more.</span></a><a class="pick" href="#buying"><b>Buying from shops</b><span>Find an item and buy it from anywhere.</span></a><a class="pick" href="#selling"><b>Opening your own shop</b><span>Sell your items to other players, no chests needed.</span></a><a class="pick" href="#orders"><b>Buy orders</b><span>Ask for items and let players sell them to you.</span></a><a class="pick" href="#jobs"><b>Jobs</b><span>Get paid to help, or hire someone.</span></a><a class="pick" href="#land"><b>Claiming land</b><span>Stop other players building or opening chests at your base.</span></a><a class="pick" href="#travel"><b>Homes, warps and teleporting</b><span>Get around without walking.</span></a><a class="pick" href="#factions"><b>Factions</b><span>Share land, money and shops with a team.</span></a><a class="pick" href="#pvp"><b>PvP and bounties</b><span>Choose if you want to fight.</span></a><a class="pick" href="#mail"><b>Mail and trading</b><span>Send gifts, or swap items safely.</span></a><a class="pick" href="#vein"><b>Vein mining</b><span>Break a whole ore vein or tree at once.</span></a><a class="pick" href="#achievements"><b>Achievements</b><span>Finish goals for money and titles.</span></a><a class="pick" href="#settings"><b>Settings and sidebar</b><span>Change your key, password and sidebar.</span></a><a class="pick" href="#report"><b>Reporting a player</b><span>Tell staff when someone breaks the rules.</span></a><a class="pick" href="#commands"><b>All commands</b><span>Everything you can type in chat.</span></a><a class="pick" href="#help"><b>Fixing problems</b><span>Quick answers when something goes wrong.</span></a></nav>
+            <div class="guide-body" data-no-reveal>
+                <nav class="toc" aria-label="On this page"><ul><li><a href="#first-join">First time joining</a></li><li><a href="#menu">The menu</a></li><li><a href="#money">Earning money</a></li><li><a href="#buying">Buying from shops</a></li><li><a href="#selling">Opening your own shop</a></li><li><a href="#orders">Buy orders</a></li><li><a href="#jobs">Jobs</a></li><li><a href="#land">Claiming land</a></li><li><a href="#travel">Homes, warps and teleporting</a></li><li><a href="#factions">Factions</a></li><li><a href="#pvp">PvP and bounties</a></li><li><a href="#mail">Mail and trading</a></li><li><a href="#vein">Vein mining</a></li><li><a href="#achievements">Achievements</a></li><li><a href="#settings">Settings and sidebar</a></li><li><a href="#report">Reporting a player</a></li><li><a href="#commands">All commands</a></li><li><a href="#help">Fixing problems</a></li></ul></nav>
+                <main class="topics">
+                <section class="card topic" id="first-join">
+                    <h2 class="section-title">First time joining</h2>
+                    <p class="topic-desc">Log in, set your password and pick your settings.</p>
+                    
+                    <div class="part"><p>You need the mod installed first. If you haven't done that, follow <a href="/join/" target="_top">How to Join</a>, then come back here.</p></div><div class="part"><h3>Enter your join code</h3><figure class="shot"><a href="/images/guide/join-code.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/join-code.webp" width="1168" height="626" loading="lazy" decoding="async" alt="The join code screen with a code typed in" /><span class="mark" aria-hidden="true" style="left:79.28%;top:39.94%">1</span><span class="mark" aria-hidden="true" style="left:45.03%;top:88.66%">2</span></a></figure><ol class="how"><li>Type the code an admin gave you.</li><li>Press <b>Continue</b>.</li></ol><p class="tip"><b>Good to know:</b> Not asked for a code? Skip this step. If you are asked and don't have one, message staff on Discord. A code only works once.</p></div><div class="part"><h3>Make your password</h3><figure class="shot"><a href="/images/guide/password.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/password.webp" width="1168" height="872" loading="lazy" decoding="async" alt="The create a password screen with every requirement ticked green" /><span class="mark" aria-hidden="true" style="left:79.28%;top:41.06%">1</span><span class="mark" aria-hidden="true" style="left:79.28%;top:49.20%">2</span><span class="mark" aria-hidden="true" style="left:45.03%;top:92.66%">3</span></a></figure><ol class="how"><li>Type a password with at least 8 characters, using letters and numbers.</li><li>Type the same password again.</li><li>When every line is green, press <b>Create password</b>.</li></ol><p class="tip"><b>Good to know:</b> The server runs in offline mode, so this password is what protects your items, money and land. You type it each time you join. Don't share it, staff will never ask for it.</p></div><div class="part"><h3>Pick your menu key</h3><figure class="shot"><a href="/images/guide/menu-key.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/menu-key.webp" width="1110" height="775" loading="lazy" decoding="async" alt="The welcome screen asking for a menu key" /><span class="mark" aria-hidden="true" style="left:63.51%;top:63.87%">1</span><span class="mark" aria-hidden="true" style="left:93.69%;top:90.32%">2</span></a></figure><ol class="how"><li>Press the key you want to open the menu with, then press <b>Confirm</b>.</li><li>Or press <b>Use default (Z)</b>. This guide uses Z.</li></ol></div><div class="part"><h3>Choose PvP and keep inventory</h3><figure class="shot"><a href="/images/guide/keep-inventory.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/keep-inventory.webp" width="1110" height="712" loading="lazy" decoding="async" alt="The screen asking if you want to keep your inventory when you die" /><span class="mark" aria-hidden="true" style="left:44.14%;top:91.01%">1</span><span class="mark" aria-hidden="true" style="left:93.69%;top:91.01%">2</span></a></figure><ol class="how"><li><b>Yes</b> keeps your items when you die, but some things cost you more.</li><li><b>No</b> drops your items like normal, with normal prices.</li></ol><p class="tip"><b>Good to know:</b> You are asked about PvP just before this. If you only want to build, choose <b>No, PvP off</b>. You can change both later.</p></div><div class="part"><h3>Do the tutorial</h3><figure class="shot"><a href="/images/guide/tutorial.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/tutorial.webp" width="1166" height="684" loading="lazy" decoding="async" alt="The tutorial showing the server rules" /><span class="mark" aria-hidden="true" style="left:91.94%;top:90.20%">1</span></a></figure><ol class="how"><li>Read each page, then press the blue button. On the rules page it says <b>I accept</b>.</li></ol><p class="tip"><b>Good to know:</b> You can play the tutorial again from the menu: Settings, then Replay the tutorial.</p></div>
+                </section>
+                <section class="card topic" id="menu">
+                    <h2 class="section-title">The menu</h2>
+                    <p class="topic-desc">Everything in the mod starts here.</p>
+                    <p class="open"><span>How to open it</span>Press Z</p>
+                    <div class="part"><figure class="shot"><a href="/images/guide/menu.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/menu.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The main menu with a tile for every page" /><span class="mark" aria-hidden="true" style="left:93.75%;top:18.17%">1</span><span class="mark" aria-hidden="true" style="left:24.06%;top:32.17%">2</span><span class="mark" aria-hidden="true" style="left:4.88%;top:38.94%">3</span><span class="mark" aria-hidden="true" style="left:86.00%;top:5.19%">4</span></a></figure><ol class="how"><li>Type what you want, like <b>home</b> or <b>diamond</b>, and press Enter. It searches every page and every shop.</li><li>Or click a tile to open that page.</li><li>These icons are on every page, so you can switch without going back.</li><li>Stuck on a page? The <b>question mark</b> shows you how that page works.</li></ol><p class="tip"><b>Good to know:</b> Press Backspace to go back one page and Z to close the menu.</p></div><div class="part"><h3>Your sidebar</h3><p>The panel on the right shows your balance, faction, PvP, keep inventory and whose land you are standing on. You can move or hide it, see <a href="#settings">Settings</a>.</p><figure class="shot"><a href="/images/guide/sidebar.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/sidebar.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The game with the AllForOne sidebar on the right" /></a></figure></div>
+                </section>
+                <section class="card topic" id="money">
+                    <h2 class="section-title">Earning money</h2>
+                    <p class="topic-desc">Daily rewards, selling items and more.</p>
+                    <p class="open"><span>How to open it</span>Z, then Balance or Sell</p>
+                    <div class="part"><h3>Check your balance</h3><figure class="shot"><a href="/images/guide/balance.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/balance.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The balance page with daily rewards and the richest players" /><span class="mark" aria-hidden="true" style="left:38.12%;top:35.21%">1</span><span class="mark" aria-hidden="true" style="left:40.00%;top:52.60%">2</span><span class="mark" aria-hidden="true" style="left:80.62%;top:23.81%">3</span></a></figure><ol class="how"><li>Your money and your rank.</li><li>Your daily reward. Join every day and it goes up. Miss a day and it starts again.</li><li>The richest players on the server.</li></ol><p class="tip"><b>Good to know:</b> You also earn a little money just for playing.</p></div><div class="part"><h3>Sell items to the server</h3><figure class="shot"><a href="/images/guide/sell.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/sell.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The sell page listing items and prices" /><span class="mark" aria-hidden="true" style="left:35.00%;top:25.62%">1</span><span class="mark" aria-hidden="true" style="left:95.62%;top:32.62%">2</span><span class="mark" aria-hidden="true" style="left:96.56%;top:22.91%">3</span></a></figure><ol class="how"><li>Search for an item, or scroll. Items you are carrying come first.</li><li>Press <b>1</b>, <b>16</b> or <b>All</b> to sell that many.</li><li><b>Sell everything</b> sells every item in your inventory that the server buys. Check what you are carrying first.</li></ol><p class="tip"><b>Good to know:</b> Prices drop when lots of an item is sold, then recover. Player shops usually pay better.</p></div><div class="part"><h3>Send money to a friend</h3><p>Open chat and type <code>/pay Steve 100</code>. New players may need to play for a while before they can send money.</p></div>
+                </section>
+                <section class="card topic" id="buying">
+                    <h2 class="section-title">Buying from shops</h2>
+                    <p class="topic-desc">Find an item and buy it from anywhere.</p>
+                    <p class="open"><span>How to open it</span>Z, then Browse shops</p>
+                    <div class="part"><h3>Find an item</h3><figure class="shot"><a href="/images/guide/shop-search.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/shop-search.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Searching every shop for oak" /><span class="mark" aria-hidden="true" style="left:73.75%;top:18.17%">1</span><span class="mark" aria-hidden="true" style="left:75.00%;top:27.09%">2</span></a></figure><ol class="how"><li>Type the item you want.</li><li>Compare the prices, then click one to open that shop.</li></ol></div><div class="part"><h3>Buy it</h3><figure class="shot"><a href="/images/guide/shop-buy.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/shop-buy.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Buying a stack of glass from a player shop" /><span class="mark" aria-hidden="true" style="left:26.56%;top:33.18%">1</span><span class="mark" aria-hidden="true" style="left:76.88%;top:42.66%">2</span><span class="mark" aria-hidden="true" style="left:56.56%;top:90.07%">3</span><span class="mark" aria-hidden="true" style="left:95.62%;top:92.78%">4</span></a></figure><ol class="how"><li>Pick a category, or stay on All items.</li><li>Click the item.</li><li>Choose how many: <b>1</b>, <b>16</b>, <b>Stack</b> or type a number.</li><li>Press <b>Buy</b>. The items go straight into your inventory.</li></ol><p class="tip"><b>Good to know:</b> You can buy even when the shop owner is offline. Make sure you have room in your inventory.</p></div>
+                </section>
+                <section class="card topic" id="selling">
+                    <h2 class="section-title">Opening your own shop</h2>
+                    <p class="topic-desc">Sell your items to other players, no chests needed.</p>
+                    <p class="open"><span>How to open it</span>Z, then My shop</p>
+                    <div class="part"><h3>1. Create the shop</h3><figure class="shot"><a href="/images/guide/shop-create.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/shop-create.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The form for creating a shop" /><span class="mark" aria-hidden="true" style="left:63.12%;top:22.35%">1</span><span class="mark" aria-hidden="true" style="left:63.12%;top:34.42%">2</span><span class="mark" aria-hidden="true" style="left:82.62%;top:29.35%">3</span><span class="mark" aria-hidden="true" style="left:95.62%;top:92.78%">4</span></a></figure><ol class="how"><li>Give your shop a name.</li><li>Write a short description if you like.</li><li>Click an item to use as the icon. You keep the item.</li><li>Press <b>Create shop</b>.</li></ol></div><div class="part"><h3>2. Add a category</h3><figure class="shot"><a href="/images/guide/shop-category.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/shop-category.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The form for adding a shop category" /><span class="mark" aria-hidden="true" style="left:63.12%;top:22.35%">1</span><span class="mark" aria-hidden="true" style="left:82.62%;top:29.35%">2</span><span class="mark" aria-hidden="true" style="left:95.62%;top:92.78%">3</span></a></figure><ol class="how"><li>Press <b>Add category</b> in your shop, then name it, like Wood or Food.</li><li>Click an item for the icon.</li><li>Press <b>Add category</b>.</li></ol></div><div class="part"><h3>3. Put items up for sale</h3><figure class="shot"><a href="/images/guide/shop-add-item.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/shop-add-item.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Putting 64 oak logs up for sale" /><span class="mark" aria-hidden="true" style="left:21.88%;top:29.57%">1</span><span class="mark" aria-hidden="true" style="left:17.19%;top:55.30%">2</span><span class="mark" aria-hidden="true" style="left:65.00%;top:21.44%">3</span><span class="mark" aria-hidden="true" style="left:95.31%;top:21.44%">4</span><span class="mark" aria-hidden="true" style="left:87.50%;top:39.16%">5</span><span class="mark" aria-hidden="true" style="left:95.62%;top:92.78%">6</span></a></figure><ol class="how"><li>Press <b>Add item</b> in your shop, then click the item you want to sell.</li><li>Choose how many.</li><li>Set the price for one.</li><li>Set a price for a full stack too, if you want to give a discount.</li><li>Pick the category.</li><li>Press <b>Put up for sale</b>.</li></ol></div><div class="part"><h3>4. Look after your shop</h3><figure class="shot"><a href="/images/guide/my-shop.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/my-shop.webp" width="1600" height="886" loading="lazy" decoding="async" alt="A finished shop with three items for sale" /><span class="mark" aria-hidden="true" style="left:70.62%;top:15.58%">1</span><span class="mark" aria-hidden="true" style="left:96.75%;top:15.58%">2</span><span class="mark" aria-hidden="true" style="left:78.12%;top:36.12%">3</span></a></figure><ol class="how"><li><b>Preview</b> shows your shop the way customers see it.</li><li><b>Add item</b> puts more things up for sale.</li><li>Click an item to restock it, take some out or change the price.</li></ol></div>
+                </section>
+                <section class="card topic" id="orders">
+                    <h2 class="section-title">Buy orders</h2>
+                    <p class="topic-desc">Ask for items and let players sell them to you.</p>
+                    <p class="open"><span>How to open it</span>Z, then Buy orders</p>
+                    <div class="part"><h3>Sell to someone else's order</h3><figure class="shot"><a href="/images/guide/orders.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/orders.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The list of buy orders" /><span class="mark" aria-hidden="true" style="left:56.25%;top:28.22%">1</span><span class="mark" aria-hidden="true" style="left:96.75%;top:15.58%">2</span></a></figure><ol class="how"><li>Click an order to sell that item to the player. They have already put the money in.</li><li>Press <b>New buy order</b> to make your own.</li></ol></div><div class="part"><h3>Make your own order</h3><figure class="shot"><a href="/images/guide/order-new.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/order-new.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Making a buy order for 64 bricks" /><span class="mark" aria-hidden="true" style="left:21.88%;top:29.57%">1</span><span class="mark" aria-hidden="true" style="left:95.62%;top:22.23%">2</span><span class="mark" aria-hidden="true" style="left:95.62%;top:33.75%">3</span><span class="mark" aria-hidden="true" style="left:95.62%;top:88.04%">4</span></a></figure><ol class="how"><li>Click the item you want. You need one in your inventory to pick it.</li><li>Type what you pay for each.</li><li>Type how many you want.</li><li>Press <b>Create buy order</b>. The money is taken now.</li></ol><p class="tip"><b>Good to know:</b> What players sell you waits on this page until you press <b>Collect</b>.</p></div>
+                </section>
+                <section class="card topic" id="jobs">
+                    <h2 class="section-title">Jobs</h2>
+                    <p class="topic-desc">Get paid to help, or hire someone.</p>
+                    <p class="open"><span>How to open it</span>Z, then Jobs</p>
+                    <div class="part"><h3>Take a job</h3><figure class="shot"><a href="/images/guide/jobs.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/jobs.webp" width="1600" height="886" loading="lazy" decoding="async" alt="A job offering $100 to build a wall" /><span class="mark" aria-hidden="true" style="left:35.00%;top:29.57%">1</span><span class="mark" aria-hidden="true" style="left:95.62%;top:88.04%">2</span><span class="mark" aria-hidden="true" style="left:44.38%;top:15.58%">3</span></a></figure><ol class="how"><li>Click a job to read it.</li><li>Press <b>Take job</b>. The reward is already set aside for you.</li><li>Want to hire someone? Press <b>Post a job</b>.</li></ol></div><div class="part"><h3>Post a job</h3><figure class="shot"><a href="/images/guide/job-post.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/job-post.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The form for posting a job" /><span class="mark" aria-hidden="true" style="left:95.62%;top:18.28%">1</span><span class="mark" aria-hidden="true" style="left:95.62%;top:25.73%">2</span><span class="mark" aria-hidden="true" style="left:60.00%;top:48.08%">3</span><span class="mark" aria-hidden="true" style="left:95.62%;top:88.60%">4</span></a></figure><ol class="how"><li>Say what you need.</li><li>Add the details.</li><li>Set the reward.</li><li>Press <b>Post job</b>. The reward is held until the job is done.</li></ol><p class="tip"><b>Good to know:</b> Click <b>Type</b> to switch between a task and a delivery. A delivery pays for each item handed in.</p></div>
+                </section>
+                <section class="card topic" id="land">
+                    <h2 class="section-title">Claiming land</h2>
+                    <p class="topic-desc">Stop other players building or opening chests at your base.</p>
+                    <p class="open"><span>How to open it</span>Z, then Claim map</p>
+                    <div class="part"><h3>Claim your base</h3><figure class="shot"><a href="/images/guide/claim-map.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/claim-map.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The claim map with nine chunks picked around the player" /><span class="mark" aria-hidden="true" style="left:40.62%;top:52.14%">1</span><span class="mark" aria-hidden="true" style="left:92.81%;top:24.60%">2</span><span class="mark" aria-hidden="true" style="left:96.56%;top:68.28%">3</span><span class="mark" aria-hidden="true" style="left:96.56%;top:76.52%">4</span></a></figure><ol class="how"><li>Drag over the squares your base covers. Each square is one chunk, 16 by 16 blocks. Yellow means picked, blue means yours.</li><li>Check how many free chunks you have left. After that, each one costs money.</li><li>Press <b>Claim</b>.</li><li>To give land back, pick your own squares and press <b>Unclaim</b>.</li></ol><p class="tip"><b>Good to know:</b> Claim as soon as you have a base. <b>Center on me</b> takes the map back to where you are standing.</p></div><div class="part"><h3>Let a friend build</h3><figure class="shot"><a href="/images/guide/trust.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/trust.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The trusted players page" /><span class="mark" aria-hidden="true" style="left:28.44%;top:27.09%">1</span><span class="mark" aria-hidden="true" style="left:41.38%;top:24.60%">2</span><span class="mark" aria-hidden="true" style="left:50.94%;top:24.60%">3</span><span class="mark" aria-hidden="true" style="left:26.88%;top:36.12%">4</span></a></figure><ol class="how"><li>Open <b>Trusted players</b> and type their name.</li><li>Click the role to change it. <b>Builder</b> can build on your land.</li><li>Press <b>Add</b>.</li><li>Click a player in the list to change exactly what they can do.</li></ol><p class="tip"><b>Good to know:</b> Only trust people you know. They can use all of your land.</p></div>
+                </section>
+                <section class="card topic" id="travel">
+                    <h2 class="section-title">Homes, warps and teleporting</h2>
+                    <p class="topic-desc">Get around without walking.</p>
+                    <p class="open"><span>How to open it</span>Z, then Homes or Warps</p>
+                    <div class="part"><h3>Save a home</h3><figure class="shot"><a href="/images/guide/homes.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/homes.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The homes page with two saved homes" /><span class="mark" aria-hidden="true" style="left:69.38%;top:92.78%">1</span><span class="mark" aria-hidden="true" style="left:96.75%;top:92.78%">2</span><span class="mark" aria-hidden="true" style="left:62.50%;top:24.27%">3</span></a></figure><ol class="how"><li>Stand where you want the home and type a name.</li><li>Press <b>Set home here</b>.</li><li>Click a home in the list to teleport to it.</li></ol></div><div class="part"><h3>Use warps</h3><figure class="shot"><a href="/images/guide/warps.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/warps.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The warps page" /><span class="mark" aria-hidden="true" style="left:35.00%;top:16.14%">1</span><span class="mark" aria-hidden="true" style="left:65.31%;top:16.14%">2</span><span class="mark" aria-hidden="true" style="left:96.75%;top:16.14%">3</span><span class="mark" aria-hidden="true" style="left:62.50%;top:41.76%">4</span></a></figure><ol class="how"><li><b>Spawn</b> takes you back to the start.</li><li><b>Back</b> takes you to your last spot, also after you die.</li><li><b>Random spot</b> drops you somewhere wild. Good for finding a place to build.</li><li>Click any warp to go there. The price is on the right.</li></ol><p class="tip"><b>Good to know:</b> Stand still while you teleport. Moving or fighting can stop it.</p></div><div class="part"><h3>Teleport to a friend</h3><ol class="how"><li>Type <code>/tpa Steve</code> in chat.</li><li>They type <code>/tpaccept</code> to let you, or <code>/tpdeny</code> to say no.</li></ol></div>
+                </section>
+                <section class="card topic" id="factions">
+                    <h2 class="section-title">Factions</h2>
+                    <p class="topic-desc">Share land, money and shops with a team.</p>
+                    <p class="open"><span>How to open it</span>Z, then My faction</p>
+                    <div class="part"><h3>Start a faction</h3><figure class="shot"><a href="/images/guide/faction-create.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/faction-create.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The form for starting a faction" /><span class="mark" aria-hidden="true" style="left:49.38%;top:29.80%">1</span><span class="mark" aria-hidden="true" style="left:64.06%;top:29.80%">2</span><span class="mark" aria-hidden="true" style="left:96.75%;top:29.80%">3</span></a></figure><ol class="how"><li>Type a name.</li><li>Type a short tag. It shows next to your name.</li><li>Press <b>Create</b>.</li></ol><p class="tip"><b>Good to know:</b> Been invited? The invite shows up on this same page. Click it to join.</p></div><div class="part"><h3>Invite your friends</h3><figure class="shot"><a href="/images/guide/faction-invite.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/faction-invite.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Inviting a player on the members tab" /><span class="mark" aria-hidden="true" style="left:31.13%;top:21.22%">1</span><span class="mark" aria-hidden="true" style="left:74.38%;top:31.72%">2</span><span class="mark" aria-hidden="true" style="left:96.75%;top:31.72%">3</span></a></figure><ol class="how"><li>Open the <b>Members</b> tab.</li><li>Type their name.</li><li>Press <b>Invite</b>.</li></ol></div><div class="part"><h3>Level it up</h3><figure class="shot"><a href="/images/guide/faction.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/faction.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The faction overview page" /><span class="mark" aria-hidden="true" style="left:68.75%;top:35.89%">1</span><span class="mark" aria-hidden="true" style="left:57.00%;top:21.22%">2</span><span class="mark" aria-hidden="true" style="left:96.75%;top:84.54%">3</span></a></figure><ol class="how"><li>The bar shows how close you are to the next level.</li><li>Put money in from the <b>Treasury</b> tab. Every deposit helps you level up.</li><li><b>Claim land</b> opens the map so you can claim for the faction.</li></ol><p class="tip"><b>Good to know:</b> Higher levels give you more members, land and shops, then a faction home, your own roles and a faction warp.</p></div>
+                </section>
+                <section class="card topic" id="pvp">
+                    <h2 class="section-title">PvP and bounties</h2>
+                    <p class="topic-desc">Choose if you want to fight.</p>
+                    <p class="open"><span>How to open it</span>Z, then PvP or Bounties</p>
+                    <div class="part"><h3>Turn PvP on or off</h3><figure class="shot"><a href="/images/guide/pvp.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/pvp.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The PvP page" /><span class="mark" aria-hidden="true" style="left:39.38%;top:56.21%">1</span><span class="mark" aria-hidden="true" style="left:86.12%;top:56.21%">2</span></a></figure><ol class="how"><li>Turn PvP on or off. With it off, nobody can hurt you.</li><li>Turn keep inventory on or off.</li></ol><p class="tip"><b>Good to know:</b> There is a wait before you can switch again, and the richest players always have PvP on.</p></div><div class="part"><h3>Put a bounty on someone</h3><figure class="shot"><a href="/images/guide/bounties.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/bounties.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The bounties page with an active bounty" /><span class="mark" aria-hidden="true" style="left:96.56%;top:28.33%">1</span><span class="mark" aria-hidden="true" style="left:96.56%;top:40.63%">2</span><span class="mark" aria-hidden="true" style="left:96.75%;top:49.32%">3</span><span class="mark" aria-hidden="true" style="left:56.25%;top:27.09%">4</span></a></figure><ol class="how"><li>Type the player's name.</li><li>Type how much. It is taken from you right away.</li><li>Press <b>Place bounty</b>. Whoever kills them gets the money.</li><li>Everyone with a bounty is listed here.</li></ol><p class="tip"><b>Good to know:</b> You can only put a bounty on a player who has PvP on.</p></div>
+                </section>
+                <section class="card topic" id="mail">
+                    <h2 class="section-title">Mail and trading</h2>
+                    <p class="topic-desc">Send gifts, or swap items safely.</p>
+                    <p class="open"><span>How to open it</span>Z, then Mail</p>
+                    <div class="part"><h3>Send mail</h3><figure class="shot"><a href="/images/guide/mail-send.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/mail-send.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Sending a cake and $10 by mail" /><span class="mark" aria-hidden="true" style="left:77.19%;top:18.28%">1</span><span class="mark" aria-hidden="true" style="left:95.62%;top:25.73%">2</span><span class="mark" aria-hidden="true" style="left:71.56%;top:33.18%">3</span><span class="mark" aria-hidden="true" style="left:72.50%;top:53.05%">4</span><span class="mark" aria-hidden="true" style="left:95.62%;top:89.95%">5</span></a></figure><ol class="how"><li>Press <b>New mail</b> and type the player's name. They can be offline.</li><li>Write a message.</li><li>Add money if you want.</li><li>Click any items you want to send.</li><li>Press <b>Send</b>.</li></ol></div><div class="part"><h3>Open your mail</h3><figure class="shot"><a href="/images/guide/mail-read.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/mail-read.webp" width="1600" height="886" loading="lazy" decoding="async" alt="Reading a mail with a cake and money in it" /><span class="mark" aria-hidden="true" style="left:40.00%;top:29.57%">1</span><span class="mark" aria-hidden="true" style="left:69.69%;top:88.04%">2</span></a></figure><ol class="how"><li>Click a mail to read it.</li><li>Press <b>Claim</b> to take the items and money.</li></ol></div><div class="part"><h3>Trade face to face</h3><figure class="shot"><a href="/images/guide/trade.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/trade.webp" width="1284" height="872" loading="lazy" decoding="async" alt="The trade window with money on one side and a pickaxe on the other" /><span class="mark" aria-hidden="true" style="left:71.26%;top:67.20%">1</span><span class="mark" aria-hidden="true" style="left:48.29%;top:35.44%">2</span><span class="mark" aria-hidden="true" style="left:24.14%;top:44.50%">3</span><span class="mark" aria-hidden="true" style="left:47.90%;top:44.50%">4</span></a></figure><ol class="how"><li>Type <code>/trade Steve</code>. When they accept, click the items you want to offer.</li><li>Or type an amount of money and press <b>Set</b>.</li><li>Check both sides, then press <b>Ready</b>.</li><li>When you are both ready, press <b>Confirm</b>.</li></ol><p class="tip"><b>Good to know:</b> If anyone changes the offer, you both have to agree again, so nobody can swap an item at the last second.</p></div>
+                </section>
+                <section class="card topic" id="vein">
+                    <h2 class="section-title">Vein mining</h2>
+                    <p class="topic-desc">Break a whole ore vein or tree at once.</p>
+                    <p class="open"><span>How to open it</span>Hold sneak while mining</p>
+                    <div class="part"><figure class="shot"><a href="/images/guide/vein-mining.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/vein-mining.webp" width="1600" height="745" loading="lazy" decoding="async" alt="A vein of six iron ore outlined in blue" /></a></figure><ol class="how"><li>Hold the right tool, like a pickaxe for ore or an axe for trees.</li><li>Hold <b>sneak</b> and look at the block. A blue outline shows what will break.</li><li>Keep holding sneak and mine it. The whole vein breaks.</li></ol><p class="tip"><b>Good to know:</b> You can turn this off in Settings.</p></div>
+                </section>
+                <section class="card topic" id="achievements">
+                    <h2 class="section-title">Achievements</h2>
+                    <p class="topic-desc">Finish goals for money and titles.</p>
+                    <p class="open"><span>How to open it</span>Z, then Achievements</p>
+                    <div class="part"><figure class="shot"><a href="/images/guide/achievements.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/achievements.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The achievements page showing progress and rewards" /><span class="mark" aria-hidden="true" style="left:31.25%;top:22.12%">1</span><span class="mark" aria-hidden="true" style="left:86.25%;top:33.86%">2</span></a></figure><ol class="how"><li>Switch tabs to see server goals, your season stats and past winners.</li><li>Each box shows the goal, your progress and the reward.</li></ol><p class="tip"><b>Good to know:</b> Some achievements give you a title. Click a finished one to wear it.</p></div>
+                </section>
+                <section class="card topic" id="settings">
+                    <h2 class="section-title">Settings and sidebar</h2>
+                    <p class="topic-desc">Change your key, password and sidebar.</p>
+                    <p class="open"><span>How to open it</span>Z, then Settings</p>
+                    <div class="part"><h3>Settings</h3><p>Click a button to change it. This is where you change your language, menu key or password, and turn vein mining on or off.</p><figure class="shot"><a href="/images/guide/settings.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/settings.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The settings page" /></a></figure><p class="tip"><b>Good to know:</b> If the menu key clashes with another mod, change it here.</p></div><div class="part"><h3>Move or hide the sidebar</h3><figure class="shot"><a href="/images/guide/sidebar-settings.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/sidebar-settings.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The sidebar settings page with a preview" /><span class="mark" aria-hidden="true" style="left:47.00%;top:24.27%">1</span><span class="mark" aria-hidden="true" style="left:47.00%;top:32.28%">2</span><span class="mark" aria-hidden="true" style="left:47.00%;top:40.41%">3</span><span class="mark" aria-hidden="true" style="left:43.12%;top:72.23%">4</span></a></figure><ol class="how"><li>Open <b>Sidebar settings</b>. Show or hide the whole sidebar here.</li><li>Change which side it sits on.</li><li>Make it bigger or smaller.</li><li>Click a row to show or hide it.</li></ol><p class="tip"><b>Good to know:</b> It only changes your own screen.</p></div>
+                </section>
+                <section class="card topic" id="report">
+                    <h2 class="section-title">Reporting a player</h2>
+                    <p class="topic-desc">Tell staff when someone breaks the rules.</p>
+                    <p class="open"><span>How to open it</span>Z, then Report</p>
+                    <div class="part"><figure class="shot"><a href="/images/guide/report.webp" target="_blank" rel="noopener" data-zoom>
+                            <img src="/images/guide/report.webp" width="1600" height="886" loading="lazy" decoding="async" alt="The report page with a player picked" /><span class="mark" aria-hidden="true" style="left:31.25%;top:27.77%">1</span><span class="mark" aria-hidden="true" style="left:96.56%;top:31.72%">2</span><span class="mark" aria-hidden="true" style="left:95.62%;top:51.35%">3</span><span class="mark" aria-hidden="true" style="left:97.50%;top:92.66%">4</span></a></figure><ol class="how"><li>Type the name or click the player.</li><li>Pick the reason.</li><li>Say what happened, where and when.</li><li>Press <b>Send report</b>.</li></ol><p class="tip"><b>Good to know:</b> Staff also get a replay of the last moments near that player. For bugs, use the <b>Bug or idea</b> tab.</p></div>
+                </section>
+                <section class="card topic" id="commands">
+                    <h2 class="section-title">All commands</h2>
+                    <p class="topic-desc">Everything you can type in chat.</p>
+                    <p class="open"><span>How to open it</span>Z, then Commands</p>
+                    <div class="part"><p>You never have to use these, the menu does the same things. In game, click a command on the Commands page to put it in chat.</p><table class="cmds"><tbody><tr><td><code>/menu</code></td><td>Open the menu</td></tr><tr><td><code>/changepassword</code></td><td>Change your password</td></tr><tr><td><code>/rules</code></td><td>Read the rules</td></tr><tr><td><code>/language</code></td><td>Pick English or Spanish</td></tr><tr><td><code>/report [player]</code></td><td>Report a player</td></tr><tr><td><code>/bugreport</code></td><td>Send a bug or idea</td></tr><tr><td><code>/tip</code></td><td>Show a random tip</td></tr><tr><td><code>/pay &lt;player&gt; &lt;amount&gt;</code></td><td>Send money</td></tr><tr><td><code>/baltop</code></td><td>See the richest players</td></tr><tr><td><code>/sell</code></td><td>Sell items to the server</td></tr><tr><td><code>/shops</code></td><td>Browse player shops</td></tr><tr><td><code>/shop create</code></td><td>Make your own shop</td></tr><tr><td><code>/orders</code></td><td>Open buy orders</td></tr><tr><td><code>/trade &lt;player&gt;</code></td><td>Trade with a player</td></tr><tr><td><code>/jobs</code></td><td>Open the job board</td></tr><tr><td><code>/mail</code></td><td>Open your mailbox</td></tr><tr><td><code>/claim</code></td><td>Open the claim map</td></tr><tr><td><code>/claim here</code></td><td>Claim the chunk you are in</td></tr><tr><td><code>/claim info</code></td><td>See who owns this chunk</td></tr><tr><td><code>/claim trust &lt;player&gt;</code></td><td>Let someone use your land</td></tr><tr><td><code>/claim untrust &lt;player&gt;</code></td><td>Stop them using your land</td></tr><tr><td><code>/unclaim</code></td><td>Give up the chunk you are in</td></tr><tr><td><code>/claims</code></td><td>List all your claims</td></tr><tr><td><code>/spawn</code></td><td>Go to spawn</td></tr><tr><td><code>/home [name]</code></td><td>Go home</td></tr><tr><td><code>/sethome [name]</code></td><td>Save a home</td></tr><tr><td><code>/delhome &lt;name&gt;</code></td><td>Delete a home</td></tr><tr><td><code>/warp &lt;name&gt;</code></td><td>Go to a warp</td></tr><tr><td><code>/warps</code></td><td>List all warps</td></tr><tr><td><code>/rtp</code></td><td>Go to a random spot</td></tr><tr><td><code>/back</code></td><td>Go back to your last spot</td></tr><tr><td><code>/tpa &lt;player&gt;</code></td><td>Ask to teleport to someone</td></tr><tr><td><code>/tpahere &lt;player&gt;</code></td><td>Ask someone to come to you</td></tr><tr><td><code>/tpaccept</code></td><td>Accept a teleport request</td></tr><tr><td><code>/tpdeny</code></td><td>Say no to a request</td></tr><tr><td><code>/tptoggle</code></td><td>Block or allow requests</td></tr><tr><td><code>/faction</code></td><td>Open your faction</td></tr><tr><td><code>/factions</code></td><td>List all factions</td></tr><tr><td><code>/faction invite &lt;player&gt;</code></td><td>Invite a player</td></tr><tr><td><code>/faction join &lt;name&gt;</code></td><td>Accept an invite</td></tr><tr><td><code>/faction deposit &lt;amount&gt;</code></td><td>Put money in the treasury</td></tr><tr><td><code>/faction home</code></td><td>Go to the faction home</td></tr><tr><td><code>/fc &lt;message&gt;</code></td><td>Faction chat</td></tr><tr><td><code>/pvp on</code></td><td>Turn PvP on, or use off</td></tr><tr><td><code>/keepinv on</code></td><td>Turn keep inventory on, or use off</td></tr><tr><td><code>/bounty place &lt;player&gt; &lt;amount&gt;</code></td><td>Put a bounty on someone</td></tr><tr><td><code>/bounties</code></td><td>List all bounties</td></tr><tr><td><code>/season</code></td><td>Season stats and goals</td></tr><tr><td><code>/achievements</code></td><td>Achievements and titles</td></tr></tbody></table></div>
+                </section>
+                <section class="card topic" id="help">
+                    <h2 class="section-title">Fixing problems</h2>
+                    <p class="topic-desc">Quick answers when something goes wrong.</p>
+                    
+                    <div class="part"><dl class="fix"><div><dt>It says I need the AllForOne mod</dt><dd>Download the <a href="/mod/" target="_top">latest version</a> and put it in your mods folder. Delete the old one if there is one.</dd></div><div><dt>I forgot my password</dt><dd>Ask an admin to reset it. You make a new one the next time you join.</dd></div><div><dt>It kicked me while I was logging in</dt><dd>You get about a minute and a half to log in. Join again and have your password ready.</dd></div><div><dt>The menu doesn't open</dt><dd>Type <code>/menu</code> in chat, then go to Settings and change your menu key.</dd></div><div><dt>It asks me to remove a mod</dt><dd>That mod isn't allowed. Take it out of your mods folder. See the <a href="/rules/" target="_top">rules</a> for what you can use.</dd></div><div><dt>It says an admin needs to review a mod</dt><dd>Remove the mod to join now, or wait for staff to look at it.</dd></div></dl><p>Still stuck? Ask on <a href="https://discord.gg/5WQTahcr6F" target="_blank" rel="noopener">Discord</a> or <a href="/bug-report/" target="_top">report a bug</a>.</p></div>
+                </section>
+                    <p class="none" id="none" hidden>Nothing found. Try a shorter word.</p>
+                    <p class="small">Pictures are from version 0.4.0. Prices and limits in them are examples and can be different on the server.</p>
+                </main>
+            </div>
+            <a class="to-top" href="#picks">All topics</a>
+        </div>
+
+        <dialog class="zoom" id="zoom"><button type="button" aria-label="Close picture">Close</button><div id="zoomBody"></div></dialog>
+
+        <footer>
+            <ul class="footer-links">
+                <li><a href="/" target="_top">Home</a></li>
+                <li><a href="/join/" target="_top">How to join</a></li>
+                <li><a href="/guide/" target="_top">Mod guide</a></li>
+                <li><a href="/apply/" target="_top">Apply</a></li>
+                <li><a href="/factions/" target="_top">Factions</a></li>
+                <li><a href="/shops/" target="_top">Shops</a></li>
+                <li><a href="/anti-cheat/" target="_top">Anti-cheat</a></li>
+                <li><a href="/rules/" target="_top">Rules</a></li>
+                <li><a href="/faq/" target="_top">FAQ</a></li>
+                <li><a href="/gallery/" target="_top">Gallery</a></li>
+                <li><a href="/info/" target="_top">About</a></li>
+            </ul>
+            <p>AllForOne SMP &copy; 2026.</p>
+        </footer>
+
+        <script src="/js/guide.js?v=1"></script>
+    </body>
+</html>
